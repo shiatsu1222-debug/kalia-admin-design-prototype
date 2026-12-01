@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "date": "2026-12-01",
   "basis": "此前授权采集的原后台界面；仅保留字段与结构，不含原始图片、真实内容或凭据",
   "boundaries": [
@@ -5671,7 +5671,36 @@
         "sub-tool-video-tab-2",
         "sub-tool-scenemix-tab-1"
       ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "肖像与人设生成",
+      "field": "personaBindingMode",
+      "label": "人设绑定来源",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=generation",
+      "saveScope": "当前工具草稿",
+      "condition": "inherit沿用业务绑定，独立值保留",
+      "evidence": [
+        "workflow1配置归属整理，非新增服务端规则"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "肖像与人设生成",
+      "field": "portraitBindingMode",
+      "label": "肖像绑定来源",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=generation",
+      "saveScope": "当前工具草稿",
+      "condition": "inherit沿用业务绑定，独立值保留",
+      "evidence": [
+        "workflow1配置归属整理，非新增服务端规则"
+      ]
     }
   ],
-  "completionReference": "DETAIL-COMPLETION-COVERAGE.json"
+  "completionReference": "DETAIL-COMPLETION-COVERAGE.json",
+  "workflowReference": "CONFIGURATION-WORKFLOW-HANDOFF.json"
 }

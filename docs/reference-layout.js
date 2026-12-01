@@ -14,7 +14,7 @@ window.KaliaReferenceLayout={controlHeight:32,tableRowHeight:62,mediaWidth:152,m
       const label=el.closest('.field,.series-switch,.switch-line')?.querySelector('label,strong');
       if(label&&!/本地|原型|演示|此页|当前浏览器|保存范围/.test(el.textContent)){const info=button('?','info');info.className='ref-field-info';info.dataset.refInfo=el.textContent;info.title=el.textContent;info.setAttribute('aria-label',label.textContent+'说明');label.append(info)}if(el.id)root.querySelectorAll('[aria-describedby="'+el.id+'"]').forEach(control=>control.removeAttribute('aria-describedby'));el.remove();
     });
-    root.querySelectorAll('.ws-settings-section>p,.series-section-body>p.help,.series-section-body>p.muted,.modal-foot>span,.ws-modal-body>p.help,.aux-body>p.help,.confirm-dialog .muted,.ws-health-strip>span:not(.badge)').forEach(el=>el.remove());
+    root.querySelectorAll('.ws-settings-section>p,.series-section-body>p.help,.series-section-body>p.muted,.modal-foot>span:not(.wf-save-scope),.ws-modal-body>p.help,.aux-body>p.help,.confirm-dialog .muted,.ws-health-strip>span:not(.badge)').forEach(el=>el.remove());
     root.querySelectorAll('.ws-settings>.surface-head>.badge').forEach(el=>el.remove());
     root.querySelectorAll('.ws-error,.series-error-text').forEach(el=>{if(!el.textContent.trim())el.hidden=true;else el.hidden=false});
     root.querySelectorAll('.ws-media-grid img,.avatar,.series-cover-small,.preview-art img,.series-cover-choices img,.ws-media-comparison img,.asset-grid img,.ws-asset-preview,.preview-art img').forEach(img=>{if(img.getAttribute('src')!==placeholder){img.dataset.originalMedia=img.getAttribute('src');img.src=placeholder;img.alt='媒体占位'}});
@@ -26,7 +26,7 @@ window.KaliaReferenceLayout={controlHeight:32,tableRowHeight:62,mediaWidth:152,m
       if(id==='discovery')return;
       const actions=$('.actions',head);if(actions){actions.classList.add('ref-filter-actions');actions.querySelectorAll('[data-ws-action="export"]').forEach(el=>el.remove());form.append(actions)}
       head.remove();
-      if(id!=='audit'&&!id.endsWith('logs'))form.querySelectorAll('.field>label').forEach(label=>label.classList.add('sr-only'));
+      if(id!=='audit'&&!id.endsWith('logs'))form.querySelectorAll('.field>label').forEach(label=>label.classList.remove('sr-only'));
     });
     if(id==='assets'){
       main.querySelectorAll('[data-ws-action="toggle-grid"]').forEach(el=>el.remove());

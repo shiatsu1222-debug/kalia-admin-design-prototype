@@ -10,16 +10,18 @@
 
 本轮（details1）补齐角色直播九组子配置、相册增删改与批选、角色展示/解锁/背景字段、模板批量操作和素材维护、用户权益/账本与管理员批量操作。范围与仍待核对项见 [DETAIL-COMPLETION-COVERAGE.json](DETAIL-COMPLETION-COVERAGE.json)；不宣称原后台全部功能已完成验收。
 
+本轮（workflow1）按十步方案整理配置来源、字段类型、保存范围与对象关联：模板素材合并、工具导航压缩、角色规则显式继承、模型目录改名同步引用、操作权限预览、支付依赖及语言邮件预览。交接清单见 [CONFIGURATION-WORKFLOW-HANDOFF.json](CONFIGURATION-WORKFLOW-HANDOFF.json)。
+
 ## 在线查看
 
-- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/workspace?module=overview)
-- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/workspace?module=discovery)
-- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/tools?tool=templates)
-- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/workspace?module=support)
+- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/workspace?module=overview)
+- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/workspace?module=discovery)
+- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/tools?tool=templates)
+- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/workspace?module=support)
 
-- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/series)
+- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/series)
 
-- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/workspace?module=map)
+- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/workspace?module=map)
 - [角色编辑](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/characters?edit=celia&tab=base)
 - [交易详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/orders?order=DEMO-1024)
 - [创作工具配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/tools?tool=video&tab=generation)

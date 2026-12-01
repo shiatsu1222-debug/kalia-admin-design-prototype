@@ -1,0 +1,4301 @@
+{
+  "version": "workflow1",
+  "date": "2026-12-01",
+  "scope": "运营后台本地交互原型；不连接生产服务",
+  "notClaimed": "不代表原后台所有业务规则已经服务端验收",
+  "preserved": {
+    "primaryIcons": 8,
+    "compactSidebarWidth": 64,
+    "templateCardDesktop": [
+      190,
+      330
+    ],
+    "discoveryCardDesktop": [
+      152,
+      294
+    ],
+    "independentOverviewFilters": [
+      "核心",
+      "逐日",
+      "趋势"
+    ],
+    "pricingLayers": [
+      "规格默认价",
+      "模板覆盖价",
+      "双人视频档位价",
+      "混剪阶梯价"
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "基线清单",
+      "implementation": "入口和字段映射，保留原功能去向",
+      "acceptance": "33主入口及附属页面登记",
+      "status": "原型已实现，见验收记录"
+    },
+    {
+      "step": 2,
+      "name": "配置归属与生效规则",
+      "implementation": "显式继承、独立值、旧值待核对",
+      "acceptance": "冲突不自动覆盖；待核实规则单列",
+      "status": "界面已实现；服务端优先级仍待确认"
+    },
+    {
+      "step": 3,
+      "name": "AI目录及价格关系",
+      "implementation": "共享目录、引用编号、改名同步、停用影响",
+      "acceptance": "模型/规格/工具引用一致",
+      "status": "原型已实现，见验收记录"
+    },
+    {
+      "step": 4,
+      "name": "字段类型和校验",
+      "implementation": "按能力显示字段、按媒体限制素材、画幅多选",
+      "acceptance": "不匹配不能新建；隐藏值保留",
+      "status": "原型已实现，见验收记录"
+    },
+    {
+      "step": 5,
+      "name": "保存与反馈",
+      "implementation": "角色统一草稿、模板单条、价格逐行、剧集草稿/发布",
+      "acceptance": "取消、失败、刷新保留语义",
+      "status": "原型已实现，见验收记录"
+    },
+    {
+      "step": 6,
+      "name": "内容重复区合并",
+      "implementation": "模板素材单一组件、角色删除唯一入口、关联剧集定位",
+      "acceptance": "原功能保留且无重复编辑",
+      "status": "原型已实现，见验收记录"
+    },
+    {
+      "step": 7,
+      "name": "首屏布局",
+      "implementation": "工具紧凑导航、选择后批量动作、筛选标签",
+      "acceptance": "1183x747可见完整190x330卡片",
+      "status": "原型已实现，见验收记录"
+    },
+    {
+      "step": 8,
+      "name": "业务关联",
+      "implementation": "任务到用户、用户到业务、订单到用户、报表带日期",
+      "acceptance": "返回保留查询和分页",
+      "status": "原型已实现，见验收记录"
+    },
+    {
+      "step": 9,
+      "name": "系统配置",
+      "implementation": "支付依赖、操作权限预览、审计字段差异、语言邮件预览",
+      "acceptance": "父开关保留子值；模板预览与配置一致",
+      "status": "原型已实现，见验收记录"
+    },
+    {
+      "step": 10,
+      "name": "验收交接",
+      "implementation": "新增流程回归、33入口、离线和线上核对",
+      "acceptance": "完整场景验收及明确未确认项",
+      "status": "原型已实现，见验收记录"
+    }
+  ],
+  "pages": [
+    {
+      "id": "overview",
+      "label": "经营概览",
+      "group": "经营概览",
+      "route": "#/workspace?module=overview",
+      "originalCapture": "main-01",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": []
+    },
+    {
+      "id": "discovery",
+      "label": "发现页配置",
+      "group": "内容管理",
+      "route": "#/workspace?module=discovery",
+      "originalCapture": "main-02",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "categories",
+          "label": "分类角色",
+          "subtabs": [
+            "Live 直播",
+            "New 上新",
+            "Hot 热门",
+            "Sweet 甜美",
+            "Playful 俏皮",
+            "Seductive 迷人",
+            "Dominant 强势"
+          ],
+          "fields": [
+            {
+              "key": "name",
+              "label": "关联角色",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "landing",
+              "label": "点击落点",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": [
+            {
+              "title": "频道来源规则",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "source",
+                  "label": "收录方式",
+                  "type": "select",
+                  "required": false
+                },
+                {
+                  "key": "visible",
+                  "label": "展示本频道",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "limit",
+                  "label": "最多展示角色",
+                  "type": "number",
+                  "required": false
+                },
+                {
+                  "key": "rule",
+                  "label": "自动收录条件",
+                  "type": "select",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "label": "For You 首页",
+          "subtabs": [
+            "推荐卡片",
+            "Top10 / Top50 榜单"
+          ],
+          "fields": [
+            {
+              "key": "name",
+              "label": "关联角色",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "landing",
+              "label": "点击落点",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": [
+            {
+              "title": "For You 来源",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "source",
+                  "label": "推荐来源",
+                  "type": "select",
+                  "required": false
+                },
+                {
+                  "key": "topCount",
+                  "label": "榜单数量",
+                  "type": "number",
+                  "required": false
+                },
+                {
+                  "key": "fallback",
+                  "label": "手动名单为空时使用自动推荐",
+                  "type": "checkbox",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "banners",
+          "label": "顶部轮播",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "cover",
+              "label": "轮播素材",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "target",
+              "label": "跳转类型",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "targetId",
+              "label": "目标编号",
+              "type": "text",
+              "required": false
+            },
+            {
+              "key": "device",
+              "label": "展示端",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": [
+            {
+              "title": "无轮播时的兜底主推",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "fallbackEnabled",
+                  "label": "启用兜底主推",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "fallbackRole",
+                  "label": "兜底主推角色",
+                  "type": "select",
+                  "required": false
+                },
+                {
+                  "key": "fallbackSort",
+                  "label": "兜底展示顺序",
+                  "type": "number",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "first",
+          "label": "首次选角",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "关联角色",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "landing",
+              "label": "点击落点",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": [
+            {
+              "title": "首次访问规则",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "enabled",
+                  "label": "启用首次选角弹窗",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "fallback",
+                  "label": "选角池为空时自动补充角色",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "limit",
+                  "label": "自动补充数量上限",
+                  "type": "number",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "characters",
+      "label": "角色中心",
+      "group": "内容管理",
+      "route": "#/characters",
+      "originalCapture": "main-03",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": []
+    },
+    {
+      "id": "series",
+      "label": "剧集与单集",
+      "group": "内容管理",
+      "route": "#/series",
+      "originalCapture": "main-04",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": []
+    },
+    {
+      "id": "assets",
+      "label": "素材库",
+      "group": "内容管理",
+      "route": "#/workspace?module=assets",
+      "originalCapture": "main-06",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "library",
+          "label": "素材库",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "usage",
+              "label": "素材用途",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "source",
+              "label": "素材来源",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "label": "创作工具",
+      "group": "创作与 AI",
+      "route": "#/tools?tool=templates",
+      "originalCapture": "main-05",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": []
+    },
+    {
+      "id": "functions",
+      "label": "功能模型设置",
+      "group": "创作与 AI",
+      "route": "#/workspace?module=functions",
+      "originalCapture": "main-15",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "bindings",
+          "label": "业务功能绑定",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "purpose",
+              "label": "调用用途",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "model",
+              "label": "默认模型",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "spec",
+              "label": "模型规格",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "prompt",
+              "label": "业务正向 / System 提示词",
+              "type": "textarea",
+              "required": false
+            },
+            {
+              "key": "negative",
+              "label": "负向提示词",
+              "type": "textarea",
+              "required": false
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "label": "模型定价",
+      "group": "创作与 AI",
+      "route": "#/workspace?module=pricing",
+      "originalCapture": "main-16",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "specs",
+          "label": "规格定价",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "功能与规格",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "model",
+              "label": "所属模型",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "cost",
+              "label": "上游成本上限（USD）",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "price",
+              "label": "金币售价",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "freeOnly",
+              "label": "仅限免费额度",
+              "type": "checkbox",
+              "required": false
+            },
+            {
+              "key": "daily",
+              "label": "每日免费次数",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "memberOnly",
+              "label": "免费额度仅限会员",
+              "type": "checkbox",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "销售状态",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "reason",
+              "label": "变更原因",
+              "type": "textarea",
+              "required": true
+            }
+          ],
+          "sections": [
+            {
+              "title": "价格测算口径",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "coinRate",
+                  "label": "测算币值（USD / 金币）",
+                  "type": "number",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "providers",
+      "label": "AI 服务商与模型",
+      "group": "创作与 AI",
+      "route": "#/workspace?module=providers",
+      "originalCapture": "main-17",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "providers",
+          "label": "AI 服务商",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "type",
+              "label": "接口类型",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "endpoint",
+              "label": "接口地址",
+              "type": "url",
+              "required": true
+            },
+            {
+              "key": "apiKey",
+              "label": "访问凭据（仅示例）",
+              "type": "password",
+              "required": false
+            },
+            {
+              "key": "timeout",
+              "label": "请求超时（秒）",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "reason",
+              "label": "变更原因",
+              "type": "textarea",
+              "required": true
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "models",
+          "label": "模型目录",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "provider",
+              "label": "所属服务商",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "modelId",
+              "label": "上游模型标识",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "capability",
+              "label": "能力",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "specs",
+          "label": "规格定义",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "model",
+              "label": "所属模型",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "duration",
+              "label": "视频时长（秒，图片为 0）",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "resolution",
+              "label": "输出分辨率",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "ratio",
+              "label": "输出画幅",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "parameters",
+              "label": "参数定义（JSON）",
+              "type": "textarea",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "label": "AI 任务记录",
+      "group": "创作与 AI",
+      "route": "#/workspace?module=jobs",
+      "originalCapture": "main-18",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "recent",
+          "label": "近期任务",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "translation",
+      "label": "自动翻译",
+      "group": "创作与 AI",
+      "route": "#/workspace?module=translation",
+      "originalCapture": "main-19",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "content",
+          "label": "内容译文",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "language",
+              "label": "目标语言",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "translated",
+              "label": "标题译文",
+              "type": "textarea",
+              "required": true
+            },
+            {
+              "key": "description",
+              "label": "简介译文",
+              "type": "textarea",
+              "required": false
+            },
+            {
+              "key": "locked",
+              "label": "人工锁定译文",
+              "type": "checkbox",
+              "required": false
+            },
+            {
+              "key": "reason",
+              "label": "变更原因",
+              "type": "textarea",
+              "required": true
+            }
+          ],
+          "sections": [
+            {
+              "title": "自动翻译服务",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "enabled",
+                  "label": "启用站点自动翻译",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "model",
+                  "label": "翻译模型（统一绑定，只读）",
+                  "type": "select",
+                  "required": false
+                },
+                {
+                  "key": "limit",
+                  "label": "每日调用上限",
+                  "type": "number",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "label": "商店管理",
+      "group": "商品与交易",
+      "route": "#/workspace?module=store",
+      "originalCapture": "main-07",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "coins",
+          "label": "金币",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "price",
+              "label": "售价（INR）",
+              "type": "number",
+              "required": true
+            },
+            {
+              "key": "coins",
+              "label": "基础到账金币",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "bonus",
+              "label": "会员额外赠送金币",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "rights",
+              "label": "商品展示文案（选填）",
+              "type": "text",
+              "required": false
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "发布状态",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "members",
+          "label": "会员",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "price",
+              "label": "售价（INR）",
+              "type": "number",
+              "required": true
+            },
+            {
+              "key": "coins",
+              "label": "基础到账金币",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "days",
+              "label": "有效天数",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "rights",
+              "label": "商品展示文案（选填）",
+              "type": "text",
+              "required": false
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "发布状态",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "firstbuy",
+          "label": "首购",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "price",
+              "label": "售价（INR）",
+              "type": "number",
+              "required": true
+            },
+            {
+              "key": "coins",
+              "label": "基础到账金币",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "rights",
+              "label": "商品展示文案（选填）",
+              "type": "text",
+              "required": false
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "发布状态",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "passes",
+          "label": "剧票",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "price",
+              "label": "售价（INR）",
+              "type": "number",
+              "required": true
+            },
+            {
+              "key": "days",
+              "label": "有效天数",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "series",
+              "label": "关联剧集",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "rights",
+              "label": "商品展示文案（选填）",
+              "type": "text",
+              "required": false
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "发布状态",
+              "type": "select",
+              "required": false
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "settings",
+          "label": "商店设置",
+          "subtabs": [],
+          "fields": [],
+          "sections": [
+            {
+              "title": "商店可见范围",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "enabled",
+                  "label": "启用商店",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "coins",
+                  "label": "展示金币包",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "members",
+                  "label": "展示订阅",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "passes",
+                  "label": "展示剧集通行证（Drama Pass）",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "firstbuy",
+                  "label": "展示首购礼包",
+                  "type": "checkbox",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "标签、首购和会员引导",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "membershipGuide",
+                  "label": "在金币页展示会员引导",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "membersFirst",
+                  "label": "打开商店时默认展示会员页签",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "firstbuyTop",
+                  "label": "首购礼包紧跟页签",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "guideTop",
+                  "label": "会员引导放在金币包上方",
+                  "type": "checkbox",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "label": "交易订单",
+      "group": "商品与交易",
+      "route": "#/orders",
+      "originalCapture": "main-08",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": []
+    },
+    {
+      "id": "revenue",
+      "label": "收款与对账",
+      "group": "商品与交易",
+      "route": "#/workspace?module=revenue",
+      "originalCapture": "main-09",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "report",
+          "label": "统计明细",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "label": "支付方式",
+      "group": "商品与交易",
+      "route": "#/workspace?module=payments",
+      "originalCapture": "main-10",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "channels",
+          "label": "支付通道",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "status",
+              "label": "新订单接单状态",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "merchant",
+              "label": "商户号",
+              "type": "text",
+              "required": false
+            },
+            {
+              "key": "gateway",
+              "label": "上游网关地址",
+              "type": "url",
+              "required": false
+            },
+            {
+              "key": "callback",
+              "label": "收款回调地址",
+              "type": "url",
+              "required": false
+            },
+            {
+              "key": "apiKey",
+              "label": "API Key（示例）",
+              "type": "password",
+              "required": false
+            },
+            {
+              "key": "secret",
+              "label": "API Secret（示例）",
+              "type": "password",
+              "required": false
+            },
+            {
+              "key": "reason",
+              "label": "变更原因",
+              "type": "textarea",
+              "required": true
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "checkout",
+          "label": "H5 收银台",
+          "subtabs": [],
+          "fields": [],
+          "sections": [
+            {
+              "title": "设备与收银台",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "ios",
+                  "label": "iPhone / iPad UPI 收银台",
+                  "type": "select",
+                  "required": false
+                },
+                {
+                  "key": "android",
+                  "label": "安卓 UPI 收银台",
+                  "type": "select",
+                  "required": false
+                },
+                {
+                  "key": "qr",
+                  "label": "扫码支付",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "upi",
+                  "label": "UPI 总显示",
+                  "type": "checkbox",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "设备显示规则",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "device0",
+                  "label": "iPhone / iPad 显示 UPI",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "device1",
+                  "label": "安卓 显示 UPI",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "device2",
+                  "label": "Windows 显示 UPI",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "device3",
+                  "label": "Mac 显示 UPI",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "device4",
+                  "label": "其他设备 显示 UPI",
+                  "type": "checkbox",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "内嵌收银台中的 UPI App",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "app0",
+                  "label": "PhonePe 向用户显示",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "iosapp0",
+                  "label": "PhonePe 在苹果设备显示",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "app1",
+                  "label": "Paytm 向用户显示",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "iosapp1",
+                  "label": "Paytm 在苹果设备显示",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "app2",
+                  "label": "Google Pay 向用户显示",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "iosapp2",
+                  "label": "Google Pay 在苹果设备显示",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "app3",
+                  "label": "BHIM 向用户显示",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "iosapp3",
+                  "label": "BHIM 在苹果设备显示",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "app4",
+                  "label": "Other UPI 向用户显示",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "iosapp4",
+                  "label": "Other UPI 在苹果设备显示",
+                  "type": "checkbox",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "变更说明",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "reason",
+                  "label": "变更原因",
+                  "type": "textarea",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "users",
+      "label": "用户管理",
+      "group": "用户与客服",
+      "route": "#/workspace?module=users",
+      "originalCapture": "main-12",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "directory",
+          "label": "用户列表",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "behaviors",
+      "label": "用户作品与行为",
+      "group": "用户与客服",
+      "route": "#/workspace?module=behaviors",
+      "originalCapture": "main-13",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "works",
+          "label": "用户作品",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        },
+        {
+          "id": "chat",
+          "label": "聊天记录",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        },
+        {
+          "id": "unlocks",
+          "label": "解锁剧集与内容",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        },
+        {
+          "id": "gifts",
+          "label": "直播送礼与私密房",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "label": "在线客服",
+      "group": "用户与客服",
+      "route": "#/workspace?module=support",
+      "originalCapture": "main-14",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "conversations",
+          "label": "客服会话",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "label": "用户与活跃",
+      "group": "经营分析",
+      "route": "#/workspace?module=activity",
+      "originalCapture": "main-20",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "report",
+          "label": "统计明细",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "transactions",
+      "label": "支付分析",
+      "group": "经营分析",
+      "route": "#/workspace?module=transactions",
+      "originalCapture": "main-21",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "report",
+          "label": "统计明细",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "generation-cost",
+      "label": "创作与 AI 成本",
+      "group": "经营分析",
+      "route": "#/workspace?module=generation-cost",
+      "originalCapture": "main-22",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "report",
+          "label": "统计明细",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "publication",
+      "label": "内容发布统计",
+      "group": "经营分析",
+      "route": "#/workspace?module=publication",
+      "originalCapture": "main-23",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "report",
+          "label": "统计明细",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "acquisition",
+      "label": "投放与归因",
+      "group": "经营分析",
+      "route": "#/workspace?module=acquisition",
+      "originalCapture": "main-24",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "report",
+          "label": "统计明细",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "order-logs",
+      "label": "订单日志",
+      "group": "运行日志",
+      "route": "#/workspace?module=order-logs",
+      "originalCapture": "main-25",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "flows",
+          "label": "流程列表",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "upload-logs",
+      "label": "上传日志",
+      "group": "运行日志",
+      "route": "#/workspace?module=upload-logs",
+      "originalCapture": "main-26",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "flows",
+          "label": "流程列表",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "ai-logs",
+      "label": "AI 生成日志",
+      "group": "运行日志",
+      "route": "#/workspace?module=ai-logs",
+      "originalCapture": "main-27",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "flows",
+          "label": "流程列表",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "work-logs",
+      "label": "作品展示日志",
+      "group": "运行日志",
+      "route": "#/workspace?module=work-logs",
+      "originalCapture": "main-28",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "flows",
+          "label": "流程列表",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "chat-logs",
+      "label": "聊天与直播日志",
+      "group": "运行日志",
+      "route": "#/workspace?module=chat-logs",
+      "originalCapture": "main-29",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "flows",
+          "label": "流程列表",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "label": "全站规则",
+      "group": "系统设置",
+      "route": "#/workspace?module=rules",
+      "originalCapture": "main-11",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "interaction",
+          "label": "互动规则",
+          "subtabs": [],
+          "fields": [],
+          "sections": [
+            {
+              "title": "聊天与生成上限",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "dailyChat",
+                  "label": "私聊每日免费上限",
+                  "type": "number",
+                  "required": false
+                },
+                {
+                  "key": "freePhoto",
+                  "label": "每角色 Send Photo 免费张数",
+                  "type": "number",
+                  "required": false
+                },
+                {
+                  "key": "photoCap",
+                  "label": "聊天图片金币上限",
+                  "type": "number",
+                  "required": false
+                },
+                {
+                  "key": "videoCap",
+                  "label": "聊天视频金币上限",
+                  "type": "number",
+                  "required": false
+                },
+                {
+                  "key": "fallback",
+                  "label": "无可用相册照片时允许 AI 实时生图兜底",
+                  "type": "checkbox",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "直播评论与接话",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "liveFree",
+                  "label": "直播评论每日免费上限",
+                  "type": "number",
+                  "required": false
+                },
+                {
+                  "key": "cooldown",
+                  "label": "直播接话最短冷却（秒）",
+                  "type": "number",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "展示文案",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "title",
+                  "label": "标题",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "key": "description",
+                  "label": "简介",
+                  "type": "textarea",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "binding",
+          "label": "账号绑定奖励",
+          "subtabs": [],
+          "fields": [],
+          "sections": [
+            {
+              "title": "邮箱绑定奖励",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "enabled",
+                  "label": "启用邮箱绑定奖励",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "coins",
+                  "label": "邮箱绑定奖励金币",
+                  "type": "number",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "展示文案",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "title",
+                  "label": "标题",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "key": "description",
+                  "label": "简介",
+                  "type": "textarea",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "install",
+          "label": "安装引导",
+          "subtabs": [],
+          "fields": [],
+          "sections": [
+            {
+              "title": "安装提示",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "enabled",
+                  "label": "启用安装引导",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "hint",
+                  "label": "启用提示",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "delay",
+                  "label": "提示延迟（秒）",
+                  "type": "number",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "安装奖励",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "reward",
+                  "label": "启用安装奖励",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "coins",
+                  "label": "安装奖励金币",
+                  "type": "number",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "展示文案",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "title",
+                  "label": "标题",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "key": "description",
+                  "label": "简介",
+                  "type": "textarea",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maintenance",
+          "label": "维护模式",
+          "subtabs": [],
+          "fields": [],
+          "sections": [
+            {
+              "title": "维护开关与时段",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "enabled",
+                  "label": "启用维护",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "start",
+                  "label": "生效开始时间（北京时间）",
+                  "type": "datetime-local",
+                  "required": false
+                },
+                {
+                  "key": "end",
+                  "label": "生效结束时间（北京时间）",
+                  "type": "datetime-local",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "展示文案",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "title",
+                  "label": "标题",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "key": "description",
+                  "label": "简介",
+                  "type": "textarea",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "admins",
+      "label": "管理员",
+      "group": "系统设置",
+      "route": "#/workspace?module=admins",
+      "originalCapture": "main-30",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "directory",
+          "label": "管理员列表",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "用户名",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "realname",
+              "label": "姓名",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "nickname",
+              "label": "昵称",
+              "type": "text",
+              "required": false
+            },
+            {
+              "key": "department",
+              "label": "所属部门",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "role",
+              "label": "权限角色",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "phone",
+              "label": "手机号码（示例）",
+              "type": "text",
+              "required": false
+            },
+            {
+              "key": "note",
+              "label": "备注",
+              "type": "textarea",
+              "required": false
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "reason",
+              "label": "变更原因",
+              "type": "textarea",
+              "required": true
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "label": "角色权限",
+      "group": "系统设置",
+      "route": "#/workspace?module=roles",
+      "originalCapture": "main-31",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "roles",
+          "label": "权限角色",
+          "subtabs": [],
+          "fields": [
+            {
+              "key": "name",
+              "label": "名称",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "code",
+              "label": "角色标识",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "note",
+              "label": "备注",
+              "type": "textarea",
+              "required": false
+            },
+            {
+              "key": "scope",
+              "label": "数据范围",
+              "type": "select",
+              "required": false
+            },
+            {
+              "key": "cascade",
+              "label": "关联上下级组织",
+              "type": "checkbox",
+              "required": false
+            },
+            {
+              "key": "reason",
+              "label": "变更原因",
+              "type": "textarea",
+              "required": true
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "mail",
+      "label": "账号发信设置",
+      "group": "系统设置",
+      "route": "#/workspace?module=mail",
+      "originalCapture": "main-32",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "smtp",
+          "label": "SMTP 与发信身份",
+          "subtabs": [],
+          "fields": [],
+          "sections": [
+            {
+              "title": "发信连接",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "enabled",
+                  "label": "启用邮箱验证码发信",
+                  "type": "checkbox",
+                  "required": false
+                },
+                {
+                  "key": "host",
+                  "label": "SMTP 服务器地址",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "key": "port",
+                  "label": "SMTP 端口",
+                  "type": "number",
+                  "required": false
+                },
+                {
+                  "key": "encryption",
+                  "label": "加密方式",
+                  "type": "select",
+                  "required": false
+                },
+                {
+                  "key": "account",
+                  "label": "SMTP 登录账号",
+                  "type": "email",
+                  "required": false
+                },
+                {
+                  "key": "password",
+                  "label": "SMTP 密码 / 授权码（示例）",
+                  "type": "password",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "title": "发件身份",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "from",
+                  "label": "发信人邮箱地址",
+                  "type": "email",
+                  "required": false
+                },
+                {
+                  "key": "displayName",
+                  "label": "发信人显示名称",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "key": "logo",
+                  "label": "品牌邮件 Logo 地址",
+                  "type": "url",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "templates",
+          "label": "品牌邮件模板",
+          "subtabs": [
+            "English",
+            "हिन्दी",
+            "Español",
+            "Português",
+            "日本語",
+            "한국어"
+          ],
+          "fields": [],
+          "sections": [
+            {
+              "title": "验证邮件文案",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "subject",
+                  "label": "邮件主题",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "key": "body",
+                  "label": "邮件正文",
+                  "type": "textarea",
+                  "required": false
+                },
+                {
+                  "key": "footer",
+                  "label": "页脚文案",
+                  "type": "textarea",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "test",
+          "label": "测试与预览",
+          "subtabs": [],
+          "fields": [],
+          "sections": [
+            {
+              "title": "本地测试邮件",
+              "saveScope": "当前分组",
+              "fields": [
+                {
+                  "key": "recipient",
+                  "label": "测试收件邮箱",
+                  "type": "email",
+                  "required": true
+                },
+                {
+                  "key": "language",
+                  "label": "预览语言",
+                  "type": "select",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "label": "操作审计日志",
+      "group": "系统设置",
+      "route": "#/workspace?module=audit",
+      "originalCapture": "main-33",
+      "disposition": "保留，功能归属沿用已确认分组",
+      "tabs": [
+        {
+          "id": "events",
+          "label": "管理操作记录",
+          "subtabs": [],
+          "fields": [],
+          "sections": []
+        }
+      ]
+    }
+  ],
+  "additionalPages": [
+    {
+      "id": "templates",
+      "tabs": [
+        {
+          "id": "face",
+          "label": "换脸模板",
+          "fields": [
+            {
+              "key": "name",
+              "label": "模板名称",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "label": "模板说明",
+              "type": "textarea"
+            },
+            {
+              "key": "type",
+              "label": "媒体类型",
+              "type": "select"
+            },
+            {
+              "key": "usage",
+              "label": "模板用途",
+              "type": "select"
+            },
+            {
+              "key": "category",
+              "label": "前台模板分类",
+              "type": "select"
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number"
+            },
+            {
+              "key": "usageCount",
+              "label": "展示使用次数",
+              "type": "number"
+            },
+            {
+              "key": "character",
+              "label": "关联角色",
+              "type": "select"
+            },
+            {
+              "key": "showHot",
+              "label": "显示热门标签",
+              "type": "checkbox"
+            },
+            {
+              "key": "showNew",
+              "label": "显示新品标签",
+              "type": "checkbox"
+            },
+            {
+              "key": "hidden",
+              "label": "从 Create 目录隐藏",
+              "type": "checkbox"
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select"
+            },
+            {
+              "key": "model",
+              "label": "默认生成模型",
+              "type": "select"
+            },
+            {
+              "key": "faceMode",
+              "label": "人脸模式",
+              "type": "select"
+            },
+            {
+              "key": "method",
+              "label": "生成方式",
+              "type": "select"
+            },
+            {
+              "key": "spec",
+              "label": "专用规格",
+              "type": "select"
+            },
+            {
+              "key": "overridePrice",
+              "label": "覆盖此模板售价",
+              "type": "checkbox"
+            },
+            {
+              "key": "price",
+              "label": "默认售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "motion",
+              "label": "参考视频动作说明",
+              "type": "textarea"
+            },
+            {
+              "key": "cover",
+              "label": "封面素材",
+              "type": "select"
+            },
+            {
+              "key": "preview",
+              "label": "公开预览素材",
+              "type": "select"
+            },
+            {
+              "key": "source",
+              "label": "换脸原素材",
+              "type": "select"
+            },
+            {
+              "key": "ratio",
+              "label": "用户可选输出画幅",
+              "type": "select"
+            },
+            {
+              "key": "duration5",
+              "label": "启用 5 秒档位",
+              "type": "checkbox"
+            },
+            {
+              "key": "spec5",
+              "label": "5 秒专用规格",
+              "type": "select"
+            },
+            {
+              "key": "price5",
+              "label": "5 秒档位售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "method5",
+              "label": "5 秒生成方式",
+              "type": "select"
+            },
+            {
+              "key": "source5",
+              "label": "5 秒对应原视频",
+              "type": "select"
+            },
+            {
+              "key": "duration10",
+              "label": "启用 10 秒档位",
+              "type": "checkbox"
+            },
+            {
+              "key": "spec10",
+              "label": "10 秒专用规格",
+              "type": "select"
+            },
+            {
+              "key": "price10",
+              "label": "10 秒档位售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "method10",
+              "label": "10 秒生成方式",
+              "type": "select"
+            },
+            {
+              "key": "source10",
+              "label": "10 秒对应原视频",
+              "type": "select"
+            },
+            {
+              "key": "duration15",
+              "label": "启用 15 秒档位",
+              "type": "checkbox"
+            },
+            {
+              "key": "spec15",
+              "label": "15 秒专用规格",
+              "type": "select"
+            },
+            {
+              "key": "price15",
+              "label": "15 秒档位售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "method15",
+              "label": "15 秒生成方式",
+              "type": "select"
+            },
+            {
+              "key": "source15",
+              "label": "15 秒对应原视频",
+              "type": "select"
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "couple",
+          "label": "情侣模板",
+          "fields": [
+            {
+              "key": "name",
+              "label": "模板名称",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "label": "模板说明",
+              "type": "textarea"
+            },
+            {
+              "key": "type",
+              "label": "媒体类型",
+              "type": "select"
+            },
+            {
+              "key": "usage",
+              "label": "模板用途",
+              "type": "select"
+            },
+            {
+              "key": "category",
+              "label": "前台模板分类",
+              "type": "select"
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number"
+            },
+            {
+              "key": "usageCount",
+              "label": "展示使用次数",
+              "type": "number"
+            },
+            {
+              "key": "character",
+              "label": "关联角色",
+              "type": "select"
+            },
+            {
+              "key": "showHot",
+              "label": "显示热门标签",
+              "type": "checkbox"
+            },
+            {
+              "key": "showNew",
+              "label": "显示新品标签",
+              "type": "checkbox"
+            },
+            {
+              "key": "hidden",
+              "label": "从 Create 目录隐藏",
+              "type": "checkbox"
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select"
+            },
+            {
+              "key": "model",
+              "label": "默认生成模型",
+              "type": "select"
+            },
+            {
+              "key": "faceMode",
+              "label": "人脸模式",
+              "type": "select"
+            },
+            {
+              "key": "method",
+              "label": "生成方式",
+              "type": "select"
+            },
+            {
+              "key": "spec",
+              "label": "专用规格",
+              "type": "select"
+            },
+            {
+              "key": "overridePrice",
+              "label": "覆盖此模板售价",
+              "type": "checkbox"
+            },
+            {
+              "key": "price",
+              "label": "默认售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "motion",
+              "label": "参考视频动作说明",
+              "type": "textarea"
+            },
+            {
+              "key": "cover",
+              "label": "封面素材",
+              "type": "select"
+            },
+            {
+              "key": "preview",
+              "label": "公开预览素材",
+              "type": "select"
+            },
+            {
+              "key": "source",
+              "label": "换脸原素材",
+              "type": "select"
+            },
+            {
+              "key": "ratio",
+              "label": "用户可选输出画幅",
+              "type": "select"
+            },
+            {
+              "key": "duration5",
+              "label": "启用 5 秒档位",
+              "type": "checkbox"
+            },
+            {
+              "key": "spec5",
+              "label": "5 秒专用规格",
+              "type": "select"
+            },
+            {
+              "key": "price5",
+              "label": "5 秒档位售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "method5",
+              "label": "5 秒生成方式",
+              "type": "select"
+            },
+            {
+              "key": "source5",
+              "label": "5 秒对应原视频",
+              "type": "select"
+            },
+            {
+              "key": "duration10",
+              "label": "启用 10 秒档位",
+              "type": "checkbox"
+            },
+            {
+              "key": "spec10",
+              "label": "10 秒专用规格",
+              "type": "select"
+            },
+            {
+              "key": "price10",
+              "label": "10 秒档位售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "method10",
+              "label": "10 秒生成方式",
+              "type": "select"
+            },
+            {
+              "key": "source10",
+              "label": "10 秒对应原视频",
+              "type": "select"
+            },
+            {
+              "key": "duration15",
+              "label": "启用 15 秒档位",
+              "type": "checkbox"
+            },
+            {
+              "key": "spec15",
+              "label": "15 秒专用规格",
+              "type": "select"
+            },
+            {
+              "key": "price15",
+              "label": "15 秒档位售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "method15",
+              "label": "15 秒生成方式",
+              "type": "select"
+            },
+            {
+              "key": "source15",
+              "label": "15 秒对应原视频",
+              "type": "select"
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "mix",
+          "label": "场景混剪素材",
+          "fields": [
+            {
+              "key": "name",
+              "label": "模板名称",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "label": "模板说明",
+              "type": "textarea"
+            },
+            {
+              "key": "type",
+              "label": "媒体类型",
+              "type": "select"
+            },
+            {
+              "key": "usage",
+              "label": "模板用途",
+              "type": "select"
+            },
+            {
+              "key": "category",
+              "label": "前台模板分类",
+              "type": "select"
+            },
+            {
+              "key": "sort",
+              "label": "展示顺序",
+              "type": "number"
+            },
+            {
+              "key": "usageCount",
+              "label": "展示使用次数",
+              "type": "number"
+            },
+            {
+              "key": "character",
+              "label": "关联角色",
+              "type": "select"
+            },
+            {
+              "key": "showHot",
+              "label": "显示热门标签",
+              "type": "checkbox"
+            },
+            {
+              "key": "showNew",
+              "label": "显示新品标签",
+              "type": "checkbox"
+            },
+            {
+              "key": "hidden",
+              "label": "从 Create 目录隐藏",
+              "type": "checkbox"
+            },
+            {
+              "key": "status",
+              "label": "生效状态",
+              "type": "select"
+            },
+            {
+              "key": "model",
+              "label": "默认生成模型",
+              "type": "select"
+            },
+            {
+              "key": "faceMode",
+              "label": "人脸模式",
+              "type": "select"
+            },
+            {
+              "key": "method",
+              "label": "生成方式",
+              "type": "select"
+            },
+            {
+              "key": "spec",
+              "label": "专用规格",
+              "type": "select"
+            },
+            {
+              "key": "overridePrice",
+              "label": "覆盖此模板售价",
+              "type": "checkbox"
+            },
+            {
+              "key": "price",
+              "label": "默认售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "motion",
+              "label": "参考视频动作说明",
+              "type": "textarea"
+            },
+            {
+              "key": "cover",
+              "label": "封面素材",
+              "type": "select"
+            },
+            {
+              "key": "preview",
+              "label": "公开预览素材",
+              "type": "select"
+            },
+            {
+              "key": "source",
+              "label": "换脸原素材",
+              "type": "select"
+            },
+            {
+              "key": "ratio",
+              "label": "用户可选输出画幅",
+              "type": "select"
+            },
+            {
+              "key": "duration5",
+              "label": "启用 5 秒档位",
+              "type": "checkbox"
+            },
+            {
+              "key": "spec5",
+              "label": "5 秒专用规格",
+              "type": "select"
+            },
+            {
+              "key": "price5",
+              "label": "5 秒档位售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "method5",
+              "label": "5 秒生成方式",
+              "type": "select"
+            },
+            {
+              "key": "source5",
+              "label": "5 秒对应原视频",
+              "type": "select"
+            },
+            {
+              "key": "duration10",
+              "label": "启用 10 秒档位",
+              "type": "checkbox"
+            },
+            {
+              "key": "spec10",
+              "label": "10 秒专用规格",
+              "type": "select"
+            },
+            {
+              "key": "price10",
+              "label": "10 秒档位售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "method10",
+              "label": "10 秒生成方式",
+              "type": "select"
+            },
+            {
+              "key": "source10",
+              "label": "10 秒对应原视频",
+              "type": "select"
+            },
+            {
+              "key": "duration15",
+              "label": "启用 15 秒档位",
+              "type": "checkbox"
+            },
+            {
+              "key": "spec15",
+              "label": "15 秒专用规格",
+              "type": "select"
+            },
+            {
+              "key": "price15",
+              "label": "15 秒档位售价（金币）",
+              "type": "number"
+            },
+            {
+              "key": "method15",
+              "label": "15 秒生成方式",
+              "type": "select"
+            },
+            {
+              "key": "source15",
+              "label": "15 秒对应原视频",
+              "type": "select"
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "tool-settings",
+      "tabs": [
+        {
+          "id": "home",
+          "label": "创作首页",
+          "fields": [],
+          "sections": [
+            {
+              "title": "首页入口与展示",
+              "fields": [
+                {
+                  "key": "title",
+                  "label": "首页标题",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "label": "首页说明",
+                  "type": "textarea"
+                },
+                {
+                  "key": "templates",
+                  "label": "展示模板目录",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "wizard",
+                  "label": "展示创建角色入口",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "eraser",
+                  "label": "展示 AI 擦除",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "photo",
+                  "label": "展示自定义照片",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "video",
+                  "label": "展示自定义视频",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "mix",
+                  "label": "展示场景混剪",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "默认入口",
+              "fields": [
+                {
+                  "key": "landing",
+                  "label": "默认打开",
+                  "type": "select"
+                },
+                {
+                  "key": "cover",
+                  "label": "首页示意封面",
+                  "type": "select"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wizard",
+          "label": "角色创建向导",
+          "fields": [],
+          "sections": [
+            {
+              "title": "基本信息",
+              "fields": [
+                {
+                  "key": "name",
+                  "label": "工具名称",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "label": "工具说明",
+                  "type": "textarea"
+                },
+                {
+                  "key": "enabled",
+                  "label": "启用工具",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "example",
+                  "label": "示例素材",
+                  "type": "select"
+                }
+              ]
+            },
+            {
+              "title": "姓名与年龄限制",
+              "fields": [
+                {
+                  "key": "minAge",
+                  "label": "最小年龄",
+                  "type": "number"
+                },
+                {
+                  "key": "maxAge",
+                  "label": "最大年龄",
+                  "type": "number"
+                },
+                {
+                  "key": "nameLength",
+                  "label": "姓名最大长度",
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "title": "肖像与人设生成",
+              "fields": [
+                {
+                  "key": "personaBindingMode",
+                  "label": "人设绑定来源",
+                  "type": "select"
+                },
+                {
+                  "key": "portraitBindingMode",
+                  "label": "肖像绑定来源",
+                  "type": "select"
+                },
+                {
+                  "key": "portraitModel",
+                  "label": "肖像模型",
+                  "type": "select"
+                },
+                {
+                  "key": "portraitSpec",
+                  "label": "肖像规格",
+                  "type": "select"
+                },
+                {
+                  "key": "personaModel",
+                  "label": "人设模型",
+                  "type": "select"
+                },
+                {
+                  "key": "personaSpec",
+                  "label": "人设规格",
+                  "type": "select"
+                },
+                {
+                  "key": "price",
+                  "label": "肖像发布标价（金币）",
+                  "type": "number"
+                },
+                {
+                  "key": "memberOnly",
+                  "label": "仅限会员使用",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "firstFree",
+                  "label": "首个角色免费",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "风格选项",
+              "fields": [
+                {
+                  "key": "label0",
+                  "label": "选项组名称",
+                  "type": "text"
+                },
+                {
+                  "key": "options0",
+                  "label": "选项名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "media0",
+                  "label": "选项示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled0",
+                  "label": "启用当前选项组",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "职业选项",
+              "fields": [
+                {
+                  "key": "label1",
+                  "label": "选项组名称",
+                  "type": "text"
+                },
+                {
+                  "key": "options1",
+                  "label": "选项名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "media1",
+                  "label": "选项示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled1",
+                  "label": "启用当前选项组",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "外貌选项",
+              "fields": [
+                {
+                  "key": "label2",
+                  "label": "选项组名称",
+                  "type": "text"
+                },
+                {
+                  "key": "options2",
+                  "label": "选项名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "media2",
+                  "label": "选项示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled2",
+                  "label": "启用当前选项组",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "发型选项",
+              "fields": [
+                {
+                  "key": "label3",
+                  "label": "选项组名称",
+                  "type": "text"
+                },
+                {
+                  "key": "options3",
+                  "label": "选项名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "media3",
+                  "label": "选项示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled3",
+                  "label": "启用当前选项组",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "发色选项",
+              "fields": [
+                {
+                  "key": "label4",
+                  "label": "选项组名称",
+                  "type": "text"
+                },
+                {
+                  "key": "options4",
+                  "label": "选项名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "media4",
+                  "label": "选项示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled4",
+                  "label": "启用当前选项组",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "眼睛选项",
+              "fields": [
+                {
+                  "key": "label5",
+                  "label": "选项组名称",
+                  "type": "text"
+                },
+                {
+                  "key": "options5",
+                  "label": "选项名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "media5",
+                  "label": "选项示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled5",
+                  "label": "启用当前选项组",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "身形选项",
+              "fields": [
+                {
+                  "key": "label6",
+                  "label": "选项组名称",
+                  "type": "text"
+                },
+                {
+                  "key": "options6",
+                  "label": "选项名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "media6",
+                  "label": "选项示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled6",
+                  "label": "启用当前选项组",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "胸围选项",
+              "fields": [
+                {
+                  "key": "label7",
+                  "label": "选项组名称",
+                  "type": "text"
+                },
+                {
+                  "key": "options7",
+                  "label": "选项名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "media7",
+                  "label": "选项示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled7",
+                  "label": "启用当前选项组",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "性格选项",
+              "fields": [
+                {
+                  "key": "label8",
+                  "label": "选项组名称",
+                  "type": "text"
+                },
+                {
+                  "key": "options8",
+                  "label": "选项名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "media8",
+                  "label": "选项示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled8",
+                  "label": "启用当前选项组",
+                  "type": "checkbox"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eraser",
+          "label": "AI 擦除",
+          "fields": [],
+          "sections": [
+            {
+              "title": "基本信息",
+              "fields": [
+                {
+                  "key": "name",
+                  "label": "工具名称",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "label": "工具说明",
+                  "type": "textarea"
+                },
+                {
+                  "key": "enabled",
+                  "label": "启用工具",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "example",
+                  "label": "示例素材",
+                  "type": "select"
+                },
+                {
+                  "key": "prompt",
+                  "label": "工具级默认擦除提示词（选填）",
+                  "type": "textarea"
+                }
+              ]
+            },
+            {
+              "title": "生成模型与规格",
+              "fields": [
+                {
+                  "key": "bindingMode",
+                  "label": "模型绑定来源",
+                  "type": "select"
+                },
+                {
+                  "key": "method",
+                  "label": "生成方式",
+                  "type": "select"
+                },
+                {
+                  "key": "model",
+                  "label": "本工具模型",
+                  "type": "select"
+                },
+                {
+                  "key": "spec",
+                  "label": "本工具规格",
+                  "type": "select"
+                },
+                {
+                  "key": "ratios",
+                  "label": "可选输出画幅",
+                  "type": "text"
+                },
+                {
+                  "key": "memberOnly",
+                  "label": "仅限会员使用",
+                  "type": "checkbox"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photo",
+          "label": "自定义照片",
+          "fields": [],
+          "sections": [
+            {
+              "title": "基本信息",
+              "fields": [
+                {
+                  "key": "name",
+                  "label": "工具名称",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "label": "工具说明",
+                  "type": "textarea"
+                },
+                {
+                  "key": "enabled",
+                  "label": "启用工具",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "example",
+                  "label": "示例素材",
+                  "type": "select"
+                }
+              ]
+            },
+            {
+              "title": "生成模型与规格",
+              "fields": [
+                {
+                  "key": "bindingMode",
+                  "label": "模型绑定来源",
+                  "type": "select"
+                },
+                {
+                  "key": "method",
+                  "label": "生成方式",
+                  "type": "select"
+                },
+                {
+                  "key": "model",
+                  "label": "本工具模型",
+                  "type": "select"
+                },
+                {
+                  "key": "spec",
+                  "label": "本工具规格",
+                  "type": "select"
+                },
+                {
+                  "key": "ratios",
+                  "label": "可选输出画幅",
+                  "type": "text"
+                },
+                {
+                  "key": "memberOnly",
+                  "label": "仅限会员使用",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "发布标价",
+              "fields": [
+                {
+                  "key": "price",
+                  "label": "发布标价（金币）",
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "title": "动作选项与素材",
+              "fields": [
+                {
+                  "key": "options0",
+                  "label": "动作名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "image0",
+                  "label": "示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled0",
+                  "label": "启用动作选项",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "场景选项与素材",
+              "fields": [
+                {
+                  "key": "options1",
+                  "label": "场景名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "image1",
+                  "label": "示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled1",
+                  "label": "启用场景选项",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "服饰选项与素材",
+              "fields": [
+                {
+                  "key": "options2",
+                  "label": "服饰名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "image2",
+                  "label": "示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled2",
+                  "label": "启用服饰选项",
+                  "type": "checkbox"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "video",
+          "label": "自定义视频",
+          "fields": [],
+          "sections": [
+            {
+              "title": "基本信息",
+              "fields": [
+                {
+                  "key": "name",
+                  "label": "工具名称",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "label": "工具说明",
+                  "type": "textarea"
+                },
+                {
+                  "key": "enabled",
+                  "label": "启用工具",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "example",
+                  "label": "示例素材",
+                  "type": "select"
+                }
+              ]
+            },
+            {
+              "title": "生成模型与规格",
+              "fields": [
+                {
+                  "key": "bindingMode",
+                  "label": "模型绑定来源",
+                  "type": "select"
+                },
+                {
+                  "key": "method",
+                  "label": "生成方式",
+                  "type": "select"
+                },
+                {
+                  "key": "model",
+                  "label": "本工具模型",
+                  "type": "select"
+                },
+                {
+                  "key": "spec",
+                  "label": "本工具规格",
+                  "type": "select"
+                },
+                {
+                  "key": "ratios",
+                  "label": "可选输出画幅",
+                  "type": "text"
+                },
+                {
+                  "key": "memberOnly",
+                  "label": "仅限会员使用",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "时长档位与发布标价",
+              "fields": [
+                {
+                  "key": "duration5",
+                  "label": "启用 5 秒档位",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "spec5",
+                  "label": "5 秒关联规格",
+                  "type": "select"
+                },
+                {
+                  "key": "price5",
+                  "label": "5 秒发布标价（金币）",
+                  "type": "number"
+                },
+                {
+                  "key": "duration10",
+                  "label": "启用 10 秒档位",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "spec10",
+                  "label": "10 秒关联规格",
+                  "type": "select"
+                },
+                {
+                  "key": "price10",
+                  "label": "10 秒发布标价（金币）",
+                  "type": "number"
+                },
+                {
+                  "key": "duration15",
+                  "label": "启用 15 秒档位",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "spec15",
+                  "label": "15 秒关联规格",
+                  "type": "select"
+                },
+                {
+                  "key": "price15",
+                  "label": "15 秒发布标价（金币）",
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "title": "动作选项与素材",
+              "fields": [
+                {
+                  "key": "options0",
+                  "label": "动作名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "image0",
+                  "label": "示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled0",
+                  "label": "启用动作选项",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "场景选项与素材",
+              "fields": [
+                {
+                  "key": "options1",
+                  "label": "场景名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "image1",
+                  "label": "示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled1",
+                  "label": "启用场景选项",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "服饰选项与素材",
+              "fields": [
+                {
+                  "key": "options2",
+                  "label": "服饰名称（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "image2",
+                  "label": "示意素材",
+                  "type": "select"
+                },
+                {
+                  "key": "enabled2",
+                  "label": "启用服饰选项",
+                  "type": "checkbox"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mix",
+          "label": "场景混剪",
+          "fields": [],
+          "sections": [
+            {
+              "title": "基本信息",
+              "fields": [
+                {
+                  "key": "name",
+                  "label": "工具名称",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "label": "工具说明",
+                  "type": "textarea"
+                },
+                {
+                  "key": "enabled",
+                  "label": "启用工具",
+                  "type": "checkbox"
+                },
+                {
+                  "key": "example",
+                  "label": "示例素材",
+                  "type": "select"
+                }
+              ]
+            },
+            {
+              "title": "阶段 1：逐段换角",
+              "fields": [
+                {
+                  "key": "singleSpec",
+                  "label": "单人换角规格（HE）",
+                  "type": "select"
+                },
+                {
+                  "key": "coupleSpec",
+                  "label": "双人换角规格（HE + SHE）",
+                  "type": "select"
+                },
+                {
+                  "key": "reuseCache",
+                  "label": "同场景复用缓存",
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "title": "阶段 2：顺序合成",
+              "fields": [
+                {
+                  "key": "segmentSeconds",
+                  "label": "每段取用时长（秒）",
+                  "type": "number"
+                },
+                {
+                  "key": "minSegments",
+                  "label": "最少片段数",
+                  "type": "number"
+                },
+                {
+                  "key": "maxSegments",
+                  "label": "最多片段数",
+                  "type": "number"
+                },
+                {
+                  "key": "sameSceneLimit",
+                  "label": "同场景最多重复次数",
+                  "type": "number"
+                },
+                {
+                  "key": "ratios",
+                  "label": "支持输出画幅",
+                  "type": "text"
+                },
+                {
+                  "key": "basePrice",
+                  "label": "基础售价（金币）",
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "title": "按片段数定价",
+              "fields": [
+                {
+                  "key": "price2",
+                  "label": "2 段（10 秒）金币售价",
+                  "type": "number"
+                },
+                {
+                  "key": "price3",
+                  "label": "3 段（15 秒）金币售价",
+                  "type": "number"
+                },
+                {
+                  "key": "price4",
+                  "label": "4 段（20 秒）金币售价",
+                  "type": "number"
+                },
+                {
+                  "key": "price5",
+                  "label": "5 段（25 秒）金币售价",
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "title": "混剪片段素材",
+              "fields": [
+                {
+                  "key": "templates",
+                  "label": "允许使用的模板",
+                  "type": "textarea"
+                },
+                {
+                  "key": "memberOnly",
+                  "label": "仅限会员使用",
+                  "type": "checkbox"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content-tags",
+      "tabs": [
+        {
+          "id": "role-tags",
+          "label": "角色性格标签",
+          "fields": [],
+          "sections": [
+            {
+              "title": "标签目录",
+              "fields": [
+                {
+                  "key": "names",
+                  "label": "性格标签（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "descriptions",
+                  "label": "标签用途说明",
+                  "type": "textarea"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "series-tags",
+          "label": "剧集题材分类",
+          "fields": [],
+          "sections": [
+            {
+              "title": "题材分类",
+              "fields": [
+                {
+                  "key": "names",
+                  "label": "剧集分类（每行一个）",
+                  "type": "textarea"
+                },
+                {
+                  "key": "descriptions",
+                  "label": "分类说明",
+                  "type": "textarea"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ownership": {
+    "provider": "连接身份、能力目录、规格定义",
+    "businessBinding": "业务默认模型/规格和提示词",
+    "tool": "工具局部配置与显式继承",
+    "template": "当前模板素材、规格及原规则允许的售价覆盖",
+    "role": "当前角色草稿统一保存",
+    "price": "当前规格逐行保存",
+    "series": "草稿与发布快照独立",
+    "assets": "金币、额度、内容权益和会员独立操作"
+  },
+  "migration": {
+    "backup": "kalia-workflow-backup-20261201",
+    "roles": "旧角色已有规则值标记existing，不按空或0猜测继承",
+    "tools": "默认保留独立配置，切换inherit不清空旧独立值",
+    "references": "保存附加目录编号；改名同步兼容旧名称引用",
+    "unknownMixNames": "保留原名单（待核对），从目录选择后存templateIds"
+  },
+  "pendingRules": [
+    {
+      "id": "RULE-01",
+      "topic": "全站与角色限制的服务端判定顺序",
+      "behavior": "沿用全站时显示全站值；旧局部值保留待核对；新冲突不自动选胜出值"
+    },
+    {
+      "id": "RULE-02",
+      "topic": "每日免费0、仅限免费额度、内部免费用途的联合判定",
+      "behavior": "保留独立字段，不模拟未知扣费规则"
+    },
+    {
+      "id": "RULE-03",
+      "topic": "混剪阶梯价缺失时的取整与等距选择",
+      "behavior": "保留原价格字段，不模拟未知扣费"
+    },
+    {
+      "id": "RULE-04",
+      "topic": "私密房开启后的配置",
+      "behavior": "只还原已确认开关，细项待采集"
+    },
+    {
+      "id": "RULE-05",
+      "topic": "服务商实际参数协议、规格报价与可售审核",
+      "behavior": "只展示原型配置和引用关系，不发真实请求"
+    },
+    {
+      "id": "RULE-06",
+      "topic": "真实权限和数据范围鉴权",
+      "behavior": "提供操作级配置与效果预览，正式鉴权由开发接入"
+    }
+  ],
+  "verification": {
+    "primaryPages": 33,
+    "newFlows": "verify-workflow.cjs",
+    "regressions": [
+      "verify-detailed-completion.cjs",
+      "verify-configuration-ui.cjs",
+      "verify-reference-coverage.cjs",
+      "verify-group-sidebar.cjs"
+    ],
+    "viewports": [
+      [
+        1183,
+        747
+      ],
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ]
+    ]
+  },
+  "privacy": "不包含原始用户记录、原后台截图、真实凭据或素材",
+  "inlineEditors": {
+    "characters": {
+      "source": [
+        "docs/app.js",
+        "docs/role-details.js"
+      ],
+      "baseAndChat": [
+        {
+          "key": "name",
+          "label": "角色名称"
+        },
+        {
+          "key": "category",
+          "label": "分类"
+        },
+        {
+          "key": "subtitle",
+          "label": "一句话介绍"
+        },
+        {
+          "key": "bio",
+          "label": "角色简介"
+        },
+        {
+          "key": "age",
+          "label": "年龄"
+        },
+        {
+          "key": "sort",
+          "label": "展示顺序"
+        },
+        {
+          "key": "landing",
+          "label": "角色卡片默认落点"
+        },
+        {
+          "key": "opening",
+          "label": "聊天开场白"
+        },
+        {
+          "key": "personality",
+          "label": "性格与行为"
+        },
+        {
+          "key": "voice",
+          "label": "说话方式"
+        }
+      ],
+      "detailSchemas": {
+        "baseFields": [
+          {
+            "key": "occupation",
+            "label": "职业",
+            "type": "text"
+          },
+          {
+            "key": "appearance",
+            "label": "外貌",
+            "type": "textarea"
+          },
+          {
+            "key": "badge",
+            "label": "发现页徽标",
+            "type": "select"
+          },
+          {
+            "key": "likes",
+            "label": "展示点赞基数（可选）",
+            "type": "number"
+          },
+          {
+            "key": "followers",
+            "label": "展示关注基数（可选）",
+            "type": "number"
+          },
+          {
+            "key": "discount",
+            "label": "整角解锁折扣（%）",
+            "type": "number"
+          },
+          {
+            "key": "cap",
+            "label": "整角解锁封顶金币（可选）",
+            "type": "number"
+          },
+          {
+            "key": "avatar",
+            "label": "头像",
+            "type": "media"
+          },
+          {
+            "key": "desktop",
+            "label": "桌面展示图",
+            "type": "media"
+          },
+          {
+            "key": "mobile",
+            "label": "移动端展示裁切与发现动图",
+            "type": "media"
+          }
+        ],
+        "chatFields": [
+          {
+            "key": "story",
+            "label": "角色故事",
+            "type": "textarea"
+          },
+          {
+            "key": "desktopBackground",
+            "label": "桌面背景图",
+            "type": "media"
+          },
+          {
+            "key": "mobileBackground",
+            "label": "手机背景图",
+            "type": "media"
+          },
+          {
+            "key": "openingMedia",
+            "label": "开场循环视频",
+            "type": "media"
+          }
+        ],
+        "commentFields": [
+          {
+            "key": "dailyComments",
+            "label": "房间每日免费评论次数",
+            "type": "number"
+          },
+          {
+            "key": "commentPrice",
+            "label": "超额评论价格（金币）",
+            "type": "number"
+          },
+          {
+            "key": "cooldown",
+            "label": "接话冷却（秒）",
+            "type": "number"
+          },
+          {
+            "key": "typing",
+            "label": "启用打字接话",
+            "type": "checkbox"
+          },
+          {
+            "key": "replySpec",
+            "label": "接话模型规格",
+            "type": "select"
+          }
+        ],
+        "heartFields": [
+          {
+            "key": "showHeart",
+            "label": "显示心动值",
+            "type": "checkbox"
+          },
+          {
+            "key": "heartGoal",
+            "label": "目标心动值",
+            "type": "number"
+          },
+          {
+            "key": "targetGift",
+            "label": "目标礼物",
+            "type": "gift"
+          },
+          {
+            "key": "goalNotice",
+            "label": "评论区目标提示",
+            "type": "checkbox"
+          },
+          {
+            "key": "noticeInterval",
+            "label": "目标提示间隔（秒）",
+            "type": "number"
+          },
+          {
+            "key": "initialProgress",
+            "label": "起始进度（%）",
+            "type": "number"
+          },
+          {
+            "key": "growthSeconds",
+            "label": "自然增长时长（秒）",
+            "type": "number"
+          },
+          {
+            "key": "giftRemainder",
+            "label": "留给送礼的心动值",
+            "type": "number"
+          },
+          {
+            "key": "atmosphere",
+            "label": "滚动气氛话术",
+            "type": "checkbox"
+          },
+          {
+            "key": "phraseInterval",
+            "label": "话术平均间隔（秒）",
+            "type": "number"
+          },
+          {
+            "key": "showGifts",
+            "label": "穿插礼物展示",
+            "type": "checkbox"
+          },
+          {
+            "key": "giftInterval",
+            "label": "礼物展示间隔（秒）",
+            "type": "number"
+          }
+        ],
+        "album": [
+          {
+            "key": "name",
+            "label": "名称",
+            "type": "text"
+          },
+          {
+            "key": "type",
+            "label": "媒体类型",
+            "type": "select"
+          },
+          {
+            "key": "media",
+            "label": "素材引用",
+            "type": "media"
+          },
+          {
+            "key": "price",
+            "label": "解锁价格（金币）",
+            "type": "number"
+          },
+          {
+            "key": "sort",
+            "label": "展示顺序",
+            "type": "number"
+          },
+          {
+            "key": "status",
+            "label": "生效状态",
+            "type": "select"
+          }
+        ],
+        "liveMedia": [
+          {
+            "key": "name",
+            "label": "名称",
+            "type": "text"
+          },
+          {
+            "key": "type",
+            "label": "用途",
+            "type": "select"
+          },
+          {
+            "key": "media",
+            "label": "素材引用",
+            "type": "media"
+          },
+          {
+            "key": "sort",
+            "label": "展示顺序",
+            "type": "number"
+          }
+        ],
+        "gifts": [
+          {
+            "key": "name",
+            "label": "礼物名称",
+            "type": "text"
+          },
+          {
+            "key": "price",
+            "label": "价格（金币）",
+            "type": "number"
+          },
+          {
+            "key": "icon",
+            "label": "礼物图标",
+            "type": "media"
+          },
+          {
+            "key": "media",
+            "label": "触发动作视频",
+            "type": "media"
+          },
+          {
+            "key": "enabled",
+            "label": "启用礼物",
+            "type": "checkbox"
+          }
+        ],
+        "phrases": [
+          {
+            "key": "nickname",
+            "label": "昵称",
+            "type": "text"
+          },
+          {
+            "key": "text",
+            "label": "话术内容",
+            "type": "textarea"
+          }
+        ]
+      },
+      "otherFields": [
+        "cooldownMode",
+        "dailyCommentsMode",
+        "privateEnabled",
+        "linkedSeries",
+        "seriesRefs",
+        "operationNote",
+        "operationHistory"
+      ]
+    },
+    "series": {
+      "source": "docs/series.js",
+      "fields": [
+        {
+          "key": "title",
+          "label": "剧集标题（必填）"
+        },
+        {
+          "key": "zone",
+          "label": "所属专区"
+        },
+        {
+          "key": "tier",
+          "label": "展示档次"
+        },
+        {
+          "key": "tags",
+          "label": "分类标签"
+        },
+        {
+          "key": "sort",
+          "label": "排序（从小到大）"
+        },
+        {
+          "key": "description",
+          "label": "剧集简介"
+        },
+        {
+          "key": "trailer",
+          "label": "预告片"
+        },
+        {
+          "key": "discount",
+          "label": "整季售价比例（%）"
+        },
+        {
+          "key": "remakePrice",
+          "label": "普通用户单价（金币）"
+        },
+        {
+          "key": "memberPrice",
+          "label": "会员单价（金币）"
+        }
+      ],
+      "saveScope": "单集先进入剧集草稿，剧集保存草稿或发布更新"
+    },
+    "orders": {
+      "source": "docs/app.js",
+      "kind": "只读交易详情与时间线"
+    },
+    "support": {
+      "source": "docs/workspace.js",
+      "fields": [
+        "ws-support-query",
+        "ws-support-status",
+        "ws-reply",
+        "ws-reply-image"
+      ],
+      "saveScope": "当前本地会话"
+    },
+    "permissions": {
+      "actions": {
+        "overview": [
+          "view",
+          "export"
+        ],
+        "discovery": [
+          "view",
+          "edit",
+          "publish",
+          "export"
+        ],
+        "characters": [
+          "view",
+          "edit",
+          "publish",
+          "delete",
+          "export"
+        ],
+        "series": [
+          "view",
+          "edit",
+          "publish",
+          "delete",
+          "export"
+        ],
+        "assets": [
+          "view",
+          "edit",
+          "delete",
+          "export"
+        ],
+        "tools": [
+          "view",
+          "edit",
+          "publish",
+          "delete",
+          "export"
+        ],
+        "functions": [
+          "view",
+          "edit",
+          "export"
+        ],
+        "pricing": [
+          "view",
+          "edit",
+          "publish",
+          "export"
+        ],
+        "providers": [
+          "view",
+          "edit",
+          "export"
+        ],
+        "jobs": [
+          "view",
+          "export"
+        ],
+        "translation": [
+          "view",
+          "edit",
+          "export"
+        ],
+        "store": [
+          "view",
+          "edit",
+          "publish",
+          "delete",
+          "export"
+        ],
+        "orders": [
+          "view",
+          "export"
+        ],
+        "revenue": [
+          "view",
+          "export"
+        ],
+        "payments": [
+          "view",
+          "edit",
+          "export"
+        ],
+        "users": [
+          "view",
+          "adjust",
+          "export"
+        ],
+        "behaviors": [
+          "view",
+          "export"
+        ],
+        "support": [
+          "view",
+          "adjust"
+        ],
+        "activity": [
+          "view",
+          "export"
+        ],
+        "transactions": [
+          "view",
+          "export"
+        ],
+        "generation-cost": [
+          "view",
+          "export"
+        ],
+        "publication": [
+          "view",
+          "export"
+        ],
+        "acquisition": [
+          "view",
+          "export"
+        ],
+        "order-logs": [
+          "view",
+          "export"
+        ],
+        "upload-logs": [
+          "view",
+          "export"
+        ],
+        "ai-logs": [
+          "view",
+          "export"
+        ],
+        "work-logs": [
+          "view",
+          "export"
+        ],
+        "chat-logs": [
+          "view",
+          "export"
+        ],
+        "rules": [
+          "view",
+          "edit"
+        ],
+        "admins": [
+          "view",
+          "edit",
+          "delete",
+          "export"
+        ],
+        "roles": [
+          "view",
+          "edit",
+          "delete",
+          "export"
+        ],
+        "mail": [
+          "view",
+          "edit"
+        ],
+        "audit": [
+          "view",
+          "export"
+        ]
+      },
+      "boundary": "仅原型配置与效果预览，不实施正式鉴权"
+    }
+  }
+}
