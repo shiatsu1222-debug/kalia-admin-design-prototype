@@ -6,7 +6,7 @@
 
 ## 在线查看
 
-- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=series1#/series)
+- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=series2#/series)
 
 - [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/workspace?module=overview)
 - [角色编辑](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/characters?edit=celia&tab=base)

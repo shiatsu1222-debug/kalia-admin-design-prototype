@@ -85,6 +85,7 @@ window.KaliaSeries = (() => {
     if($('.series-checklist'))$('.series-checklist').innerHTML=checklist();
     if($('#series-visible-state'))$('#series-visible-state').textContent=d.hidden?'隐藏':'可见';
     if($('#series-sales-state'))$('#series-sales-state').textContent=d.salesStopped?'停止新售':'允许新购';
+    if(state.errors.length){state.errors=errorsFor(d);renderErrors()}
   }
   function renderErrors(){const root=$('#series-errors');if(!root)return;root.innerHTML=state.errors.length?`<div class="series-errors" role="alert"><b>还有 ${state.errors.length} 项需要处理</b>${state.errors.map(error=>`<button type="button" data-series-action="tab" data-tab="${error.tab}">${escape(error.text)} ${icon('chevron')}</button>`).join('')}</div>`:''}
   function switchTab(tab){state.tab=tab;host.setQuery({tab});renderDetail();$('#series-tab-'+tab)?.focus()}
