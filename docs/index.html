@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#365be8">
+  <meta name="description" content="Kalia 运营后台交互原型：角色编辑、交易详情与创作工具配置。支持分享与本地保存的演示数据。">
+  <title>Kalia · 运营工作台</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="app"></div>
+  <div id="notifications" class="toasts" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="editor-dialog" class="editor-dialog" aria-label="角色编辑"></dialog>
+  <dialog id="order-dialog" class="drawer" aria-label="订单详情"></dialog>
+  <dialog id="aux-dialog" class="aux-dialog" aria-label="详情"></dialog>
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-label="确认操作"></dialog>
+  <noscript><p class="noscript">请启用 JavaScript 以体验原型交互。</p></noscript>
+</body>
+</html>
