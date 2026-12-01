@@ -1,10 +1,12 @@
 # Kalia 运营后台 · 交互原型
 
-覆盖全站 33 个功能入口，并提供角色分组编辑、交易详情与创作工具配置三个交互代表页。
+覆盖全站 33 个功能入口，并提供角色分组编辑、剧集与分集管理、交易详情与创作工具配置四个交互代表页。
 
 原型使用虚构演示数据，支持浏览器本地保存。页面不连接生产后台；分享链接不包含本地修改或上传图片。
 
 ## 在线查看
+
+- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=series1#/series)
 
 - [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/workspace?module=overview)
 - [角色编辑](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/characters?edit=celia&tab=base)
@@ -26,10 +28,16 @@ npm run dev
 - `#/workspace?module=overview`：完整功能地图。经营概览独立置顶，32 个业务入口分为内容管理、创作与 AI、商品与交易、用户与客服、经营分析、运行日志、系统设置七组。
 - 侧栏采用两栏导航：左栏始终展示七个业务分区，右栏显示所选分区的功能。切换分区不会离开当前编辑页，选择功能时才进入对应页面。
 - 支持按名称/分组/业务关键词搜索、Ctrl/Cmd K 快捷搜索；直接打开页面时自动定位所属分区。手机使用带关闭按钮、Esc 关闭与键盘焦点保护的导航抽屉。
-- 除下方三个交互代表页外，其余入口用于评审功能归属、工作任务与导航路径，尚未实现对应业务操作。
+- 除下方四个交互代表页外，其余入口用于评审功能归属、工作任务与导航路径，尚未实现对应业务操作。
 - `#/characters?edit=celia&tab=base`：角色编辑、四组配置、持续预览、变更核对与未保存提醒。
 - `#/orders?order=DEMO-1024`：交易、外部实收、权益交付、用户上下文与事件时间线。
 - `#/tools?tool=video&tab=generation`：六类工具导航、生成与价格、素材选项、局部保存。
+
+- `#/series?edit=city&tab=episodes`：剧集详情与五组配置，分集新增/编辑/移除、导入核对、整季价格、草稿与发布快照、发布检查及预览。旧入口 `#/workspace?module=series` 自动转入列表。
+- 剧集的修改单独保存在 `kalia-series-prototype-v1`，不覆盖已有角色与工具配置；评审指南可以恢复所有演示数据。
+- 批量导入仅核对本地文件名和集号，不上传媒体、不执行转码。前台预览使用示例视频占位。新建或修改的内容不会随分享链接传给其他浏览器。
+
+详细方案、业务规则及接入生产后台的执行步骤见 [SERIES-IMPLEMENTATION.md](SERIES-IMPLEMENTATION.md)。
 
 ## 分享与部署
 

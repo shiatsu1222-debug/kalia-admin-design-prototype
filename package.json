@@ -1,1 +1,10 @@
-{"name":"kalia-design-prototype","private":true,"version":"1.0.0","description":"Shareable Kalia admin interaction prototype","scripts":{"dev":"node scripts/serve.cjs","check":"node --check docs/app.js && node --check docs/data.js && node --check docs/navigation.js && node --check docs/sidebar.js"}}
+{
+  "name": "kalia-design-prototype",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Shareable Kalia admin interaction prototype",
+  "scripts": {
+    "dev": "node scripts/serve.cjs",
+    "check": "node --check docs/app.js && node --check docs/data.js && node --check docs/navigation.js && node --check docs/sidebar.js && node --check docs/series.js"
+  }
+}
