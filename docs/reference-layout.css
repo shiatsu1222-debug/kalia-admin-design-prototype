@@ -229,3 +229,39 @@ body[data-reference-page] .ws-media-grid article>img,body[data-reference-page] .
 .ws-tabs [aria-selected=true],.ws-subtabs [aria-pressed=true]{border-bottom-color:var(--brand)}
 .ws-media-grid article:focus-within{outline:2px solid var(--brand);outline-offset:2px}
 @media(hover:hover){.ws-media-grid>article:hover{border-color:#53667f;box-shadow:0 2px 6px #2433491a}}
+
+.cfg-effective{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px 20px;margin-bottom:16px;background:#f3f6fb;border-block:1px solid #bdc7d4;font-size:13px;color:#53637b}
+.cfg-effective strong{color:#303b4e;font-weight:600}
+.cfg-capability,.cfg-related{padding:12px 14px;border:1px solid #bdc7d4;border-radius:5px;background:#f5f7fb;color:#53637b;font-size:13px;margin:12px 0}
+.cfg-binding-error{font-size:12px;line-height:20px;color:#b54736;margin:8px 0}
+.cfg-binding-field{min-width:0;display:block}
+.cfg-binding-field select{width:100%}
+.cfg-tool-panels{padding:0 20px;margin-bottom:16px}
+.cfg-canonical-tool .ws-settings-section .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cfg-canonical-tool input:disabled{color:#606266;background:#f2f4f7}
+.cfg-canonical-tool>.surface-head{flex-wrap:wrap}
+.cfg-related{margin:16px 20px}
+.cfg-options-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.cfg-option-groups{display:flex;gap:6px;flex-wrap:wrap}
+.cfg-option-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.cfg-option-grid article{border:1px solid #8290a3;border-radius:6px;overflow:hidden;min-width:0}
+.cfg-option-grid article>img{width:100%;height:118px;object-fit:cover;display:block;border-bottom:1px solid #a7b3c3}
+.cfg-option-grid article>div{padding:10px}
+.cfg-option-grid strong{display:block;font-size:14px;margin-bottom:7px}
+.cfg-option-grid .actions{margin-top:10px}
+.cfg-template-meta{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:11px;line-height:18px;color:#53637b}
+.cfg-template-meta strong{font-size:12px;color:#303b4e;white-space:nowrap}
+.cfg-template-state{position:absolute;top:8px;right:8px}
+body[data-reference-page=templates] .ws-media-grid>article>div,body[data-reference-page=tools] .ws-media-grid>article>div{padding:8px}
+body[data-reference-page=templates] .ws-media-grid>article>div>span.small,body[data-reference-page=tools] .ws-media-grid>article>div>span.small{display:none}
+body[data-reference-page=templates] .ws-media-grid h3,body[data-reference-page=tools] .ws-media-grid h3{margin:0 0 4px;font-size:14px;line-height:20px}
+body[data-reference-page=templates] .ws-media-grid .actions,body[data-reference-page=tools] .ws-media-grid .actions{position:absolute;top:211px;left:7px;right:7px;display:flex;justify-content:center;flex-wrap:nowrap;gap:4px;padding:4px;margin:0;background:#fffffff2;border-radius:4px}
+body[data-reference-page=templates] .ws-media-grid .actions .button,body[data-reference-page=tools] .ws-media-grid .actions .button{min-height:24px;font-size:12px;padding:3px 5px;line-height:16px;white-space:nowrap}
+.ws-thumb{width:64px;height:42px;object-fit:cover;border:1px solid #bdc7d4;border-radius:4px}
+.ws-dialog .ws-template-editor{padding:12px;border:1px solid #bdc7d4;border-radius:6px;margin-bottom:12px}
+.ws-dialog .ws-template-editor h3{padding-top:0;border-top:0;margin:0 0 12px;font-size:16px}
+.ws-dialog .ws-modal-tabs{position:sticky;top:0;background:#fff;z-index:1}
+.ref-pricing-groups td:nth-child(3) label{display:flex;margin-top:5px}
+.ref-pricing-groups td:nth-child(5) label:last-child{display:flex;margin-top:4px}
+body[data-reference-page=discovery] .ws-list:has(.ws-table) .surface-head{border-bottom:1px solid #bdc7d4}
+@media(max-width:800px){.cfg-canonical-tool .ws-settings-section .form-grid{grid-template-columns:1fr}.cfg-effective{padding:12px 16px;gap:8px}.cfg-tool-panels{padding:0 16px}.cfg-tool-panels button{flex-shrink:0}.cfg-canonical-tool>.surface-head .actions{width:100%;justify-content:flex-end}.cfg-options-toolbar{flex-wrap:wrap}.cfg-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-reference-page=templates] .ws-media-grid .actions,body[data-reference-page=tools] .ws-media-grid .actions{top:157px;left:4px;right:4px;gap:2px;padding:3px}body[data-reference-page=templates] .ws-media-grid .actions .button,body[data-reference-page=tools] .ws-media-grid .actions .button{font-size:11px;padding:3px}}

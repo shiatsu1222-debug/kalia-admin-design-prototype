@@ -1,0 +1,5674 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "basis": "此前授权采集的原后台界面；仅保留字段与结构，不含原始图片、真实内容或凭据",
+  "boundaries": [
+    "8 个一级导航图标保留",
+    "本地原型，不调用生产接口",
+    "工具旧入口跳转至共享编辑器",
+    "备份后合并旧配置；未知旧模型值保留并提示重新选择"
+  ],
+  "unconfirmedRules": [
+    "混剪最近阶梯比例折算的取整与等距选择细节；原型展示配置字段，不模拟扣费结果",
+    "内部免费用途、每日免费次数为 0 与仅限免费额度的服务端判定顺序",
+    "不同执行路线的实际参数协议、规格报价审核与可售判定，由正式接口确认"
+  ],
+  "fields": [
+    {
+      "page": "functions",
+      "object": "bindings",
+      "group": "详情",
+      "field": "purpose",
+      "label": "调用用途",
+      "control": "select",
+      "target": "#/workspace?module=functions&tab=bindings",
+      "saveScope": "当前记录",
+      "condition": "模型兼容性与提示词能力决定可选项及字段",
+      "evidence": [
+        "main-15",
+        "dialog-prompt"
+      ]
+    },
+    {
+      "page": "functions",
+      "object": "bindings",
+      "group": "详情",
+      "field": "model",
+      "label": "默认模型",
+      "control": "select",
+      "target": "#/workspace?module=functions&tab=bindings",
+      "saveScope": "当前记录",
+      "condition": "模型兼容性与提示词能力决定可选项及字段",
+      "evidence": [
+        "main-15",
+        "dialog-prompt"
+      ]
+    },
+    {
+      "page": "functions",
+      "object": "bindings",
+      "group": "详情",
+      "field": "spec",
+      "label": "模型规格",
+      "control": "select",
+      "target": "#/workspace?module=functions&tab=bindings",
+      "saveScope": "当前记录",
+      "condition": "模型兼容性与提示词能力决定可选项及字段",
+      "evidence": [
+        "main-15",
+        "dialog-prompt"
+      ]
+    },
+    {
+      "page": "functions",
+      "object": "bindings",
+      "group": "详情",
+      "field": "prompt",
+      "label": "业务正向 / System 提示词",
+      "control": "textarea",
+      "target": "#/workspace?module=functions&tab=bindings",
+      "saveScope": "当前记录",
+      "condition": "模型兼容性与提示词能力决定可选项及字段",
+      "evidence": [
+        "main-15",
+        "dialog-prompt"
+      ]
+    },
+    {
+      "page": "functions",
+      "object": "bindings",
+      "group": "详情",
+      "field": "negative",
+      "label": "负向提示词",
+      "control": "textarea",
+      "target": "#/workspace?module=functions&tab=bindings",
+      "saveScope": "当前记录",
+      "condition": "模型兼容性与提示词能力决定可选项及字段",
+      "evidence": [
+        "main-15",
+        "dialog-prompt"
+      ]
+    },
+    {
+      "page": "pricing",
+      "object": "specs",
+      "group": "价格测算口径",
+      "field": "coinRate",
+      "label": "测算币值（USD / 金币）",
+      "control": "number",
+      "target": "#/workspace?module=pricing&tab=specs",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-16"
+      ]
+    },
+    {
+      "page": "pricing",
+      "object": "specs",
+      "group": "详情",
+      "field": "name",
+      "label": "功能与规格",
+      "control": "text",
+      "target": "#/workspace?module=pricing&tab=specs",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-16"
+      ]
+    },
+    {
+      "page": "pricing",
+      "object": "specs",
+      "group": "详情",
+      "field": "model",
+      "label": "所属模型",
+      "control": "select",
+      "target": "#/workspace?module=pricing&tab=specs",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-16"
+      ]
+    },
+    {
+      "page": "pricing",
+      "object": "specs",
+      "group": "详情",
+      "field": "cost",
+      "label": "上游成本上限（USD）",
+      "control": "number",
+      "target": "#/workspace?module=pricing&tab=specs",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-16"
+      ]
+    },
+    {
+      "page": "pricing",
+      "object": "specs",
+      "group": "详情",
+      "field": "price",
+      "label": "金币售价",
+      "control": "number",
+      "target": "#/workspace?module=pricing&tab=specs",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-16"
+      ]
+    },
+    {
+      "page": "pricing",
+      "object": "specs",
+      "group": "详情",
+      "field": "freeOnly",
+      "label": "仅限免费额度",
+      "control": "checkbox",
+      "target": "#/workspace?module=pricing&tab=specs",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-16"
+      ]
+    },
+    {
+      "page": "pricing",
+      "object": "specs",
+      "group": "详情",
+      "field": "daily",
+      "label": "每日免费次数",
+      "control": "number",
+      "target": "#/workspace?module=pricing&tab=specs",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-16"
+      ]
+    },
+    {
+      "page": "pricing",
+      "object": "specs",
+      "group": "详情",
+      "field": "memberOnly",
+      "label": "免费额度仅限会员",
+      "control": "checkbox",
+      "target": "#/workspace?module=pricing&tab=specs",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-16"
+      ]
+    },
+    {
+      "page": "pricing",
+      "object": "specs",
+      "group": "详情",
+      "field": "status",
+      "label": "销售状态",
+      "control": "select",
+      "target": "#/workspace?module=pricing&tab=specs",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-16"
+      ]
+    },
+    {
+      "page": "pricing",
+      "object": "specs",
+      "group": "详情",
+      "field": "reason",
+      "label": "变更原因",
+      "control": "textarea",
+      "target": "#/workspace?module=pricing&tab=specs",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-16"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "name",
+      "label": "模板名称",
+      "control": "text",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "description",
+      "label": "模板说明",
+      "control": "textarea",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "type",
+      "label": "媒体类型",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "usage",
+      "label": "模板用途",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "category",
+      "label": "前台模板分类",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "sort",
+      "label": "展示顺序",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "usageCount",
+      "label": "展示使用次数",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "character",
+      "label": "关联角色",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "showHot",
+      "label": "显示热门标签",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "showNew",
+      "label": "显示新品标签",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "hidden",
+      "label": "从 Create 目录隐藏",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "基础资料",
+      "field": "status",
+      "label": "生效状态",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "model",
+      "label": "默认生成模型",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "faceMode",
+      "label": "人脸模式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "method",
+      "label": "生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "spec",
+      "label": "专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "overridePrice",
+      "label": "覆盖此模板售价",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "price",
+      "label": "默认售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "motion",
+      "label": "参考视频动作说明",
+      "control": "textarea",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "素材与预览",
+      "field": "cover",
+      "label": "封面素材",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "素材与预览",
+      "field": "preview",
+      "label": "公开预览素材",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "素材与预览",
+      "field": "source",
+      "label": "换脸原素材",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "ratio",
+      "label": "用户可选输出画幅",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "duration5",
+      "label": "启用 5 秒档位",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "spec5",
+      "label": "5 秒专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "price5",
+      "label": "5 秒档位售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "method5",
+      "label": "5 秒生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "source5",
+      "label": "5 秒对应原视频",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "duration10",
+      "label": "启用 10 秒档位",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "spec10",
+      "label": "10 秒专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "price10",
+      "label": "10 秒档位售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "method10",
+      "label": "10 秒生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "source10",
+      "label": "10 秒对应原视频",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "duration15",
+      "label": "启用 15 秒档位",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "spec15",
+      "label": "15 秒专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "price15",
+      "label": "15 秒档位售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "method15",
+      "label": "15 秒生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "face",
+      "group": "生成与价格",
+      "field": "source15",
+      "label": "15 秒对应原视频",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=face",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "name",
+      "label": "模板名称",
+      "control": "text",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "description",
+      "label": "模板说明",
+      "control": "textarea",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "type",
+      "label": "媒体类型",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "usage",
+      "label": "模板用途",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "category",
+      "label": "前台模板分类",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "sort",
+      "label": "展示顺序",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "usageCount",
+      "label": "展示使用次数",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "character",
+      "label": "关联角色",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "showHot",
+      "label": "显示热门标签",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "showNew",
+      "label": "显示新品标签",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "hidden",
+      "label": "从 Create 目录隐藏",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "基础资料",
+      "field": "status",
+      "label": "生效状态",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "model",
+      "label": "默认生成模型",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "faceMode",
+      "label": "人脸模式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "method",
+      "label": "生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "spec",
+      "label": "专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "overridePrice",
+      "label": "覆盖此模板售价",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "price",
+      "label": "默认售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "motion",
+      "label": "参考视频动作说明",
+      "control": "textarea",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "素材与预览",
+      "field": "cover",
+      "label": "封面素材",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "素材与预览",
+      "field": "preview",
+      "label": "公开预览素材",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "素材与预览",
+      "field": "source",
+      "label": "换脸原素材",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "ratio",
+      "label": "用户可选输出画幅",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "duration5",
+      "label": "启用 5 秒档位",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "spec5",
+      "label": "5 秒专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "price5",
+      "label": "5 秒档位售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "method5",
+      "label": "5 秒生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "source5",
+      "label": "5 秒对应原视频",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "duration10",
+      "label": "启用 10 秒档位",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "spec10",
+      "label": "10 秒专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "price10",
+      "label": "10 秒档位售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "method10",
+      "label": "10 秒生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "source10",
+      "label": "10 秒对应原视频",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "duration15",
+      "label": "启用 15 秒档位",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "spec15",
+      "label": "15 秒专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "price15",
+      "label": "15 秒档位售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "method15",
+      "label": "15 秒生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "couple",
+      "group": "生成与价格",
+      "field": "source15",
+      "label": "15 秒对应原视频",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=couple",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "name",
+      "label": "模板名称",
+      "control": "text",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "description",
+      "label": "模板说明",
+      "control": "textarea",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "type",
+      "label": "媒体类型",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "usage",
+      "label": "模板用途",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "category",
+      "label": "前台模板分类",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "sort",
+      "label": "展示顺序",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "usageCount",
+      "label": "展示使用次数",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "character",
+      "label": "关联角色",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "showHot",
+      "label": "显示热门标签",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "showNew",
+      "label": "显示新品标签",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "hidden",
+      "label": "从 Create 目录隐藏",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "基础资料",
+      "field": "status",
+      "label": "生效状态",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "model",
+      "label": "默认生成模型",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "faceMode",
+      "label": "人脸模式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "method",
+      "label": "生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "spec",
+      "label": "专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "overridePrice",
+      "label": "覆盖此模板售价",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "price",
+      "label": "默认售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "motion",
+      "label": "参考视频动作说明",
+      "control": "textarea",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "素材与预览",
+      "field": "cover",
+      "label": "封面素材",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "素材与预览",
+      "field": "preview",
+      "label": "公开预览素材",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "素材与预览",
+      "field": "source",
+      "label": "换脸原素材",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "ratio",
+      "label": "用户可选输出画幅",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "duration5",
+      "label": "启用 5 秒档位",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "spec5",
+      "label": "5 秒专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "price5",
+      "label": "5 秒档位售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "method5",
+      "label": "5 秒生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "source5",
+      "label": "5 秒对应原视频",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "duration10",
+      "label": "启用 10 秒档位",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "spec10",
+      "label": "10 秒专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "price10",
+      "label": "10 秒档位售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "method10",
+      "label": "10 秒生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "source10",
+      "label": "10 秒对应原视频",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "duration15",
+      "label": "启用 15 秒档位",
+      "control": "checkbox",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "spec15",
+      "label": "15 秒专用规格",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "price15",
+      "label": "15 秒档位售价（金币）",
+      "control": "number",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "method15",
+      "label": "15 秒生成方式",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "templates",
+      "object": "mix",
+      "group": "生成与价格",
+      "field": "source15",
+      "label": "15 秒对应原视频",
+      "control": "select",
+      "target": "#/workspace?module=templates&tab=mix",
+      "saveScope": "当前记录",
+      "condition": "按图片/视频、单人/双人、执行方式和启用档位显示",
+      "evidence": [
+        "dialog-template",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "categories",
+      "group": "频道来源规则",
+      "field": "source",
+      "label": "收录方式",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=categories",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "categories",
+      "group": "频道来源规则",
+      "field": "visible",
+      "label": "展示本频道",
+      "control": "checkbox",
+      "target": "#/workspace?module=discovery&tab=categories",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "categories",
+      "group": "频道来源规则",
+      "field": "limit",
+      "label": "最多展示角色",
+      "control": "number",
+      "target": "#/workspace?module=discovery&tab=categories",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "categories",
+      "group": "频道来源规则",
+      "field": "rule",
+      "label": "自动收录条件",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=categories",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "categories",
+      "group": "详情",
+      "field": "name",
+      "label": "关联角色",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=categories",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "categories",
+      "group": "详情",
+      "field": "sort",
+      "label": "展示顺序",
+      "control": "number",
+      "target": "#/workspace?module=discovery&tab=categories",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "categories",
+      "group": "详情",
+      "field": "status",
+      "label": "生效状态",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=categories",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "categories",
+      "group": "详情",
+      "field": "landing",
+      "label": "点击落点",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=categories",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "home",
+      "group": "For You 来源",
+      "field": "source",
+      "label": "推荐来源",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=home",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "home",
+      "group": "For You 来源",
+      "field": "topCount",
+      "label": "榜单数量",
+      "control": "number",
+      "target": "#/workspace?module=discovery&tab=home",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "home",
+      "group": "For You 来源",
+      "field": "fallback",
+      "label": "手动名单为空时使用自动推荐",
+      "control": "checkbox",
+      "target": "#/workspace?module=discovery&tab=home",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "home",
+      "group": "详情",
+      "field": "name",
+      "label": "关联角色",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=home",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "home",
+      "group": "详情",
+      "field": "sort",
+      "label": "展示顺序",
+      "control": "number",
+      "target": "#/workspace?module=discovery&tab=home",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "home",
+      "group": "详情",
+      "field": "status",
+      "label": "生效状态",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=home",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "home",
+      "group": "详情",
+      "field": "landing",
+      "label": "点击落点",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=home",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "banners",
+      "group": "无轮播时的兜底主推",
+      "field": "fallbackEnabled",
+      "label": "启用兜底主推",
+      "control": "checkbox",
+      "target": "#/workspace?module=discovery&tab=banners",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "banners",
+      "group": "无轮播时的兜底主推",
+      "field": "fallbackRole",
+      "label": "兜底主推角色",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=banners",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "banners",
+      "group": "无轮播时的兜底主推",
+      "field": "fallbackSort",
+      "label": "兜底展示顺序",
+      "control": "number",
+      "target": "#/workspace?module=discovery&tab=banners",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "banners",
+      "group": "详情",
+      "field": "name",
+      "label": "名称",
+      "control": "text",
+      "target": "#/workspace?module=discovery&tab=banners",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "banners",
+      "group": "详情",
+      "field": "cover",
+      "label": "轮播素材",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=banners",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "banners",
+      "group": "详情",
+      "field": "target",
+      "label": "跳转类型",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=banners",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "banners",
+      "group": "详情",
+      "field": "targetId",
+      "label": "目标编号",
+      "control": "text",
+      "target": "#/workspace?module=discovery&tab=banners",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "banners",
+      "group": "详情",
+      "field": "device",
+      "label": "展示端",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=banners",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "banners",
+      "group": "详情",
+      "field": "sort",
+      "label": "展示顺序",
+      "control": "number",
+      "target": "#/workspace?module=discovery&tab=banners",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "banners",
+      "group": "详情",
+      "field": "status",
+      "label": "生效状态",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=banners",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "first",
+      "group": "首次访问规则",
+      "field": "enabled",
+      "label": "启用首次选角弹窗",
+      "control": "checkbox",
+      "target": "#/workspace?module=discovery&tab=first",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "first",
+      "group": "首次访问规则",
+      "field": "fallback",
+      "label": "选角池为空时自动补充角色",
+      "control": "checkbox",
+      "target": "#/workspace?module=discovery&tab=first",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "first",
+      "group": "首次访问规则",
+      "field": "limit",
+      "label": "自动补充数量上限",
+      "control": "number",
+      "target": "#/workspace?module=discovery&tab=first",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "first",
+      "group": "详情",
+      "field": "name",
+      "label": "关联角色",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=first",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "first",
+      "group": "详情",
+      "field": "sort",
+      "label": "展示顺序",
+      "control": "number",
+      "target": "#/workspace?module=discovery&tab=first",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "first",
+      "group": "详情",
+      "field": "status",
+      "label": "生效状态",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=first",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "discovery",
+      "object": "first",
+      "group": "详情",
+      "field": "landing",
+      "label": "点击落点",
+      "control": "select",
+      "target": "#/workspace?module=discovery&tab=first",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-02",
+        "sub-discover-foryou",
+        "sub-discover-banner",
+        "sub-discover-firstcast"
+      ]
+    },
+    {
+      "page": "translation",
+      "object": "content",
+      "group": "自动翻译服务",
+      "field": "enabled",
+      "label": "启用站点自动翻译",
+      "control": "checkbox",
+      "target": "#/workspace?module=translation&tab=content",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-19",
+        "dialog-translation"
+      ]
+    },
+    {
+      "page": "translation",
+      "object": "content",
+      "group": "自动翻译服务",
+      "field": "model",
+      "label": "翻译模型（统一绑定，只读）",
+      "control": "select",
+      "target": "#/workspace?module=translation&tab=content",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-19",
+        "dialog-translation"
+      ]
+    },
+    {
+      "page": "translation",
+      "object": "content",
+      "group": "自动翻译服务",
+      "field": "limit",
+      "label": "每日调用上限",
+      "control": "number",
+      "target": "#/workspace?module=translation&tab=content",
+      "saveScope": "当前分组",
+      "evidence": [
+        "main-19",
+        "dialog-translation"
+      ]
+    },
+    {
+      "page": "translation",
+      "object": "content",
+      "group": "详情",
+      "field": "language",
+      "label": "目标语言",
+      "control": "select",
+      "target": "#/workspace?module=translation&tab=content",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-19",
+        "dialog-translation"
+      ]
+    },
+    {
+      "page": "translation",
+      "object": "content",
+      "group": "详情",
+      "field": "translated",
+      "label": "标题译文",
+      "control": "textarea",
+      "target": "#/workspace?module=translation&tab=content",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-19",
+        "dialog-translation"
+      ]
+    },
+    {
+      "page": "translation",
+      "object": "content",
+      "group": "详情",
+      "field": "description",
+      "label": "简介译文",
+      "control": "textarea",
+      "target": "#/workspace?module=translation&tab=content",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-19",
+        "dialog-translation"
+      ]
+    },
+    {
+      "page": "translation",
+      "object": "content",
+      "group": "详情",
+      "field": "locked",
+      "label": "人工锁定译文",
+      "control": "checkbox",
+      "target": "#/workspace?module=translation&tab=content",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-19",
+        "dialog-translation"
+      ]
+    },
+    {
+      "page": "translation",
+      "object": "content",
+      "group": "详情",
+      "field": "reason",
+      "label": "变更原因",
+      "control": "textarea",
+      "target": "#/workspace?module=translation&tab=content",
+      "saveScope": "当前记录",
+      "condition": "沿用原字段",
+      "evidence": [
+        "main-19",
+        "dialog-translation"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "home",
+      "group": "首页入口与展示",
+      "field": "title",
+      "label": "首页标题",
+      "control": "text",
+      "target": "#/workspace?module=tool-settings&tab=home",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "home",
+      "group": "首页入口与展示",
+      "field": "description",
+      "label": "首页说明",
+      "control": "textarea",
+      "target": "#/workspace?module=tool-settings&tab=home",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "home",
+      "group": "首页入口与展示",
+      "field": "templates",
+      "label": "展示模板目录",
+      "control": "checkbox",
+      "target": "#/workspace?module=tool-settings&tab=home",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "home",
+      "group": "首页入口与展示",
+      "field": "wizard",
+      "label": "展示创建角色入口",
+      "control": "checkbox",
+      "target": "#/workspace?module=tool-settings&tab=home",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "home",
+      "group": "首页入口与展示",
+      "field": "eraser",
+      "label": "展示 AI 擦除",
+      "control": "checkbox",
+      "target": "#/workspace?module=tool-settings&tab=home",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "home",
+      "group": "首页入口与展示",
+      "field": "photo",
+      "label": "展示自定义照片",
+      "control": "checkbox",
+      "target": "#/workspace?module=tool-settings&tab=home",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "home",
+      "group": "首页入口与展示",
+      "field": "video",
+      "label": "展示自定义视频",
+      "control": "checkbox",
+      "target": "#/workspace?module=tool-settings&tab=home",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "home",
+      "group": "首页入口与展示",
+      "field": "mix",
+      "label": "展示场景混剪",
+      "control": "checkbox",
+      "target": "#/workspace?module=tool-settings&tab=home",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "home",
+      "group": "默认入口",
+      "field": "landing",
+      "label": "默认打开",
+      "control": "select",
+      "target": "#/workspace?module=tool-settings&tab=home",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "home",
+      "group": "默认入口",
+      "field": "cover",
+      "label": "首页示意封面",
+      "control": "select",
+      "target": "#/workspace?module=tool-settings&tab=home",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "基本信息",
+      "field": "name",
+      "label": "工具名称",
+      "control": "text",
+      "target": "#/tools?tool=wizard&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "基本信息",
+      "field": "description",
+      "label": "工具说明",
+      "control": "textarea",
+      "target": "#/tools?tool=wizard&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "基本信息",
+      "field": "enabled",
+      "label": "启用工具",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "基本信息",
+      "field": "example",
+      "label": "示例素材",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "姓名与年龄限制",
+      "field": "minAge",
+      "label": "最小年龄",
+      "control": "number",
+      "target": "#/tools?tool=wizard&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "姓名与年龄限制",
+      "field": "maxAge",
+      "label": "最大年龄",
+      "control": "number",
+      "target": "#/tools?tool=wizard&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "姓名与年龄限制",
+      "field": "nameLength",
+      "label": "姓名最大长度",
+      "control": "number",
+      "target": "#/tools?tool=wizard&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "肖像与人设生成",
+      "field": "portraitModel",
+      "label": "肖像模型",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "肖像与人设生成",
+      "field": "portraitSpec",
+      "label": "肖像规格",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "肖像与人设生成",
+      "field": "personaModel",
+      "label": "人设模型",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "肖像与人设生成",
+      "field": "personaSpec",
+      "label": "人设规格",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "肖像与人设生成",
+      "field": "price",
+      "label": "肖像发布标价（金币）",
+      "control": "number",
+      "target": "#/tools?tool=wizard&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "肖像与人设生成",
+      "field": "memberOnly",
+      "label": "仅限会员使用",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "肖像与人设生成",
+      "field": "firstFree",
+      "label": "首个角色免费",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "风格选项",
+      "field": "label0",
+      "label": "选项组名称",
+      "control": "text",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "风格选项",
+      "field": "options0",
+      "label": "选项名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "风格选项",
+      "field": "media0",
+      "label": "选项示意素材",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "风格选项",
+      "field": "enabled0",
+      "label": "启用当前选项组",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "职业选项",
+      "field": "label1",
+      "label": "选项组名称",
+      "control": "text",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "职业选项",
+      "field": "options1",
+      "label": "选项名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "职业选项",
+      "field": "media1",
+      "label": "选项示意素材",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "职业选项",
+      "field": "enabled1",
+      "label": "启用当前选项组",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "外貌选项",
+      "field": "label2",
+      "label": "选项组名称",
+      "control": "text",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "外貌选项",
+      "field": "options2",
+      "label": "选项名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "外貌选项",
+      "field": "media2",
+      "label": "选项示意素材",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "外貌选项",
+      "field": "enabled2",
+      "label": "启用当前选项组",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "发型选项",
+      "field": "label3",
+      "label": "选项组名称",
+      "control": "text",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "发型选项",
+      "field": "options3",
+      "label": "选项名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "发型选项",
+      "field": "media3",
+      "label": "选项示意素材",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "发型选项",
+      "field": "enabled3",
+      "label": "启用当前选项组",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "发色选项",
+      "field": "label4",
+      "label": "选项组名称",
+      "control": "text",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "发色选项",
+      "field": "options4",
+      "label": "选项名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "发色选项",
+      "field": "media4",
+      "label": "选项示意素材",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "发色选项",
+      "field": "enabled4",
+      "label": "启用当前选项组",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "眼睛选项",
+      "field": "label5",
+      "label": "选项组名称",
+      "control": "text",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "眼睛选项",
+      "field": "options5",
+      "label": "选项名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "眼睛选项",
+      "field": "media5",
+      "label": "选项示意素材",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "眼睛选项",
+      "field": "enabled5",
+      "label": "启用当前选项组",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "身形选项",
+      "field": "label6",
+      "label": "选项组名称",
+      "control": "text",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "身形选项",
+      "field": "options6",
+      "label": "选项名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "身形选项",
+      "field": "media6",
+      "label": "选项示意素材",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "身形选项",
+      "field": "enabled6",
+      "label": "启用当前选项组",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "胸围选项",
+      "field": "label7",
+      "label": "选项组名称",
+      "control": "text",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "胸围选项",
+      "field": "options7",
+      "label": "选项名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "胸围选项",
+      "field": "media7",
+      "label": "选项示意素材",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "胸围选项",
+      "field": "enabled7",
+      "label": "启用当前选项组",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "性格选项",
+      "field": "label8",
+      "label": "选项组名称",
+      "control": "text",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "性格选项",
+      "field": "options8",
+      "label": "选项名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "性格选项",
+      "field": "media8",
+      "label": "选项示意素材",
+      "control": "select",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "wizard",
+      "group": "性格选项",
+      "field": "enabled8",
+      "label": "启用当前选项组",
+      "control": "checkbox",
+      "target": "#/tools?tool=wizard&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "eraser",
+      "group": "基本信息",
+      "field": "name",
+      "label": "工具名称",
+      "control": "text",
+      "target": "#/tools?tool=eraser&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "eraser",
+      "group": "基本信息",
+      "field": "description",
+      "label": "工具说明",
+      "control": "textarea",
+      "target": "#/tools?tool=eraser&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "eraser",
+      "group": "基本信息",
+      "field": "enabled",
+      "label": "启用工具",
+      "control": "checkbox",
+      "target": "#/tools?tool=eraser&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "eraser",
+      "group": "基本信息",
+      "field": "example",
+      "label": "示例素材",
+      "control": "select",
+      "target": "#/tools?tool=eraser&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "eraser",
+      "group": "基本信息",
+      "field": "prompt",
+      "label": "工具级默认擦除提示词（选填）",
+      "control": "textarea",
+      "target": "#/tools?tool=eraser&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "eraser",
+      "group": "生成模型与规格",
+      "field": "method",
+      "label": "生成方式",
+      "control": "select",
+      "target": "#/tools?tool=eraser&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "eraser",
+      "group": "生成模型与规格",
+      "field": "model",
+      "label": "本工具模型",
+      "control": "select",
+      "target": "#/tools?tool=eraser&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "eraser",
+      "group": "生成模型与规格",
+      "field": "spec",
+      "label": "本工具规格",
+      "control": "select",
+      "target": "#/tools?tool=eraser&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "eraser",
+      "group": "生成模型与规格",
+      "field": "ratios",
+      "label": "可选输出画幅",
+      "control": "text",
+      "target": "#/tools?tool=eraser&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "eraser",
+      "group": "生成模型与规格",
+      "field": "memberOnly",
+      "label": "仅限会员使用",
+      "control": "checkbox",
+      "target": "#/tools?tool=eraser&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "基本信息",
+      "field": "name",
+      "label": "工具名称",
+      "control": "text",
+      "target": "#/tools?tool=photo&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "基本信息",
+      "field": "description",
+      "label": "工具说明",
+      "control": "textarea",
+      "target": "#/tools?tool=photo&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "基本信息",
+      "field": "enabled",
+      "label": "启用工具",
+      "control": "checkbox",
+      "target": "#/tools?tool=photo&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "基本信息",
+      "field": "example",
+      "label": "示例素材",
+      "control": "select",
+      "target": "#/tools?tool=photo&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "生成模型与规格",
+      "field": "method",
+      "label": "生成方式",
+      "control": "select",
+      "target": "#/tools?tool=photo&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "生成模型与规格",
+      "field": "model",
+      "label": "本工具模型",
+      "control": "select",
+      "target": "#/tools?tool=photo&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "生成模型与规格",
+      "field": "spec",
+      "label": "本工具规格",
+      "control": "select",
+      "target": "#/tools?tool=photo&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "生成模型与规格",
+      "field": "ratios",
+      "label": "可选输出画幅",
+      "control": "text",
+      "target": "#/tools?tool=photo&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "生成模型与规格",
+      "field": "memberOnly",
+      "label": "仅限会员使用",
+      "control": "checkbox",
+      "target": "#/tools?tool=photo&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "发布标价",
+      "field": "price",
+      "label": "发布标价（金币）",
+      "control": "number",
+      "target": "#/tools?tool=photo&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "动作选项与素材",
+      "field": "options0",
+      "label": "动作名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=photo&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "动作选项与素材",
+      "field": "image0",
+      "label": "示意素材",
+      "control": "select",
+      "target": "#/tools?tool=photo&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "动作选项与素材",
+      "field": "enabled0",
+      "label": "启用动作选项",
+      "control": "checkbox",
+      "target": "#/tools?tool=photo&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "场景选项与素材",
+      "field": "options1",
+      "label": "场景名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=photo&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "场景选项与素材",
+      "field": "image1",
+      "label": "示意素材",
+      "control": "select",
+      "target": "#/tools?tool=photo&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "场景选项与素材",
+      "field": "enabled1",
+      "label": "启用场景选项",
+      "control": "checkbox",
+      "target": "#/tools?tool=photo&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "服饰选项与素材",
+      "field": "options2",
+      "label": "服饰名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=photo&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "服饰选项与素材",
+      "field": "image2",
+      "label": "示意素材",
+      "control": "select",
+      "target": "#/tools?tool=photo&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "photo",
+      "group": "服饰选项与素材",
+      "field": "enabled2",
+      "label": "启用服饰选项",
+      "control": "checkbox",
+      "target": "#/tools?tool=photo&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "基本信息",
+      "field": "name",
+      "label": "工具名称",
+      "control": "text",
+      "target": "#/tools?tool=video&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "基本信息",
+      "field": "description",
+      "label": "工具说明",
+      "control": "textarea",
+      "target": "#/tools?tool=video&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "基本信息",
+      "field": "enabled",
+      "label": "启用工具",
+      "control": "checkbox",
+      "target": "#/tools?tool=video&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "基本信息",
+      "field": "example",
+      "label": "示例素材",
+      "control": "select",
+      "target": "#/tools?tool=video&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "生成模型与规格",
+      "field": "method",
+      "label": "生成方式",
+      "control": "select",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "生成模型与规格",
+      "field": "model",
+      "label": "本工具模型",
+      "control": "select",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "生成模型与规格",
+      "field": "spec",
+      "label": "本工具规格",
+      "control": "select",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "生成模型与规格",
+      "field": "ratios",
+      "label": "可选输出画幅",
+      "control": "text",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "生成模型与规格",
+      "field": "memberOnly",
+      "label": "仅限会员使用",
+      "control": "checkbox",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "时长档位与发布标价",
+      "field": "duration5",
+      "label": "启用 5 秒档位",
+      "control": "checkbox",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "时长档位与发布标价",
+      "field": "spec5",
+      "label": "5 秒关联规格",
+      "control": "select",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "时长档位与发布标价",
+      "field": "price5",
+      "label": "5 秒发布标价（金币）",
+      "control": "number",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "时长档位与发布标价",
+      "field": "duration10",
+      "label": "启用 10 秒档位",
+      "control": "checkbox",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "时长档位与发布标价",
+      "field": "spec10",
+      "label": "10 秒关联规格",
+      "control": "select",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "时长档位与发布标价",
+      "field": "price10",
+      "label": "10 秒发布标价（金币）",
+      "control": "number",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "时长档位与发布标价",
+      "field": "duration15",
+      "label": "启用 15 秒档位",
+      "control": "checkbox",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "时长档位与发布标价",
+      "field": "spec15",
+      "label": "15 秒关联规格",
+      "control": "select",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "时长档位与发布标价",
+      "field": "price15",
+      "label": "15 秒发布标价（金币）",
+      "control": "number",
+      "target": "#/tools?tool=video&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "动作选项与素材",
+      "field": "options0",
+      "label": "动作名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=video&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "动作选项与素材",
+      "field": "image0",
+      "label": "示意素材",
+      "control": "select",
+      "target": "#/tools?tool=video&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "动作选项与素材",
+      "field": "enabled0",
+      "label": "启用动作选项",
+      "control": "checkbox",
+      "target": "#/tools?tool=video&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "场景选项与素材",
+      "field": "options1",
+      "label": "场景名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=video&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "场景选项与素材",
+      "field": "image1",
+      "label": "示意素材",
+      "control": "select",
+      "target": "#/tools?tool=video&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "场景选项与素材",
+      "field": "enabled1",
+      "label": "启用场景选项",
+      "control": "checkbox",
+      "target": "#/tools?tool=video&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "服饰选项与素材",
+      "field": "options2",
+      "label": "服饰名称（每行一个）",
+      "control": "textarea",
+      "target": "#/tools?tool=video&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "服饰选项与素材",
+      "field": "image2",
+      "label": "示意素材",
+      "control": "select",
+      "target": "#/tools?tool=video&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "video",
+      "group": "服饰选项与素材",
+      "field": "enabled2",
+      "label": "启用服饰选项",
+      "control": "checkbox",
+      "target": "#/tools?tool=video&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "基本信息",
+      "field": "name",
+      "label": "工具名称",
+      "control": "text",
+      "target": "#/tools?tool=mix&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "基本信息",
+      "field": "description",
+      "label": "工具说明",
+      "control": "textarea",
+      "target": "#/tools?tool=mix&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "基本信息",
+      "field": "enabled",
+      "label": "启用工具",
+      "control": "checkbox",
+      "target": "#/tools?tool=mix&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "基本信息",
+      "field": "example",
+      "label": "示例素材",
+      "control": "select",
+      "target": "#/tools?tool=mix&tab=basic",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "阶段 1：逐段换角",
+      "field": "singleSpec",
+      "label": "单人换角规格（HE）",
+      "control": "select",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "阶段 1：逐段换角",
+      "field": "coupleSpec",
+      "label": "双人换角规格（HE + SHE）",
+      "control": "select",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "阶段 1：逐段换角",
+      "field": "reuseCache",
+      "label": "同场景复用缓存",
+      "control": "checkbox",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "阶段 2：顺序合成",
+      "field": "segmentSeconds",
+      "label": "每段取用时长（秒）",
+      "control": "number",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "阶段 2：顺序合成",
+      "field": "minSegments",
+      "label": "最少片段数",
+      "control": "number",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "阶段 2：顺序合成",
+      "field": "maxSegments",
+      "label": "最多片段数",
+      "control": "number",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "阶段 2：顺序合成",
+      "field": "sameSceneLimit",
+      "label": "同场景最多重复次数",
+      "control": "number",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "阶段 2：顺序合成",
+      "field": "ratios",
+      "label": "支持输出画幅",
+      "control": "text",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "阶段 2：顺序合成",
+      "field": "basePrice",
+      "label": "基础售价（金币）",
+      "control": "number",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "按片段数定价",
+      "field": "price2",
+      "label": "2 段（10 秒）金币售价",
+      "control": "number",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "按片段数定价",
+      "field": "price3",
+      "label": "3 段（15 秒）金币售价",
+      "control": "number",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "按片段数定价",
+      "field": "price4",
+      "label": "4 段（20 秒）金币售价",
+      "control": "number",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "按片段数定价",
+      "field": "price5",
+      "label": "5 段（25 秒）金币售价",
+      "control": "number",
+      "target": "#/tools?tool=mix&tab=generation",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "混剪片段素材",
+      "field": "templates",
+      "label": "允许使用的模板",
+      "control": "textarea",
+      "target": "#/tools?tool=mix&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    },
+    {
+      "page": "tool-settings",
+      "object": "mix",
+      "group": "混剪片段素材",
+      "field": "memberOnly",
+      "label": "仅限会员使用",
+      "control": "checkbox",
+      "target": "#/tools?tool=mix&tab=materials",
+      "saveScope": "当前工具（各标签共用同一草稿）",
+      "evidence": [
+        "sub-tool-wizard",
+        "sub-tool-wizard-tab-1",
+        "sub-tool-wizard-tab-2",
+        "sub-tool-eraser",
+        "sub-tool-eraser-tab-1",
+        "sub-tool-photo-tab-1",
+        "sub-tool-photo-tab-2",
+        "sub-tool-video-tab-1",
+        "sub-tool-video-tab-2",
+        "sub-tool-scenemix-tab-1"
+      ]
+    }
+  ]
+}

@@ -40,13 +40,13 @@ window.KaliaReferenceLayout={controlHeight:32,tableRowHeight:62,mediaWidth:152,m
   }
   function discovery(main){
     const sub=$('.ws-subtabs',main),tabs=$('.ws-tabs',main),list=$('.ws-list',main),rules=$('.ws-config-disclosure',main);if(!list)return;
-    const category=!!sub;
+    const category=!!main.querySelector('[data-ws-action=tab][data-tab=categories][aria-selected=true]');
     if(category&&!$('.ref-channel-heading',main)){const bar=document.createElement('div');bar.className='ref-channel-heading';bar.append(title('频道分类与展示角色'),button('管理频道','rules'));sub.before(bar)}
-    if(rules){rules.classList.add('ref-rule-disclosure');if(!rules.open)rules.hidden=true}
-    const head=$(':scope>.surface-head',list);if(head&&!head.dataset.refChannel){head.dataset.refChannel='true';const action=$('.actions',head);if(action){const add=$('[data-ws-action="new"]',action);if(add)add.classList.add('ref-channel-add');action.querySelectorAll('[data-ws-action="export"]').forEach(el=>el.remove());action.prepend(Object.assign(button('刷新名单','refresh-channel'),{onclick:()=>{const active=$('[data-ws-action="sub"][aria-pressed="true"]',main);if(active)active.click()}}),button('自定义编辑本分类角色','edit-channel'))}head.querySelectorAll('.help').forEach(el=>el.remove())}
-    const grid=$('.ws-media-grid',list);if(grid){grid.classList.add(category?'ref-channel-grid':'ref-portrait-grid');fillCards(grid,category?14:8,'角色')}
+    if(rules){rules.classList.add('ref-rule-disclosure');rules.hidden=category&&!rules.open}
+    const head=$(':scope>.surface-head',list);if(category&&head&&!head.dataset.refChannel){head.dataset.refChannel='true';const action=$('.actions',head);if(action){const add=$('[data-ws-action="new"]',action);if(add)add.classList.add('ref-channel-add');action.querySelectorAll('[data-ws-action="export"]').forEach(el=>el.remove());action.prepend(Object.assign(button('刷新名单','refresh-channel'),{onclick:()=>{const active=$('[data-ws-action="sub"][aria-pressed="true"]',main);if(active)active.click()}}),button('自定义编辑本分类角色','edit-channel'))}head.querySelectorAll('.help').forEach(el=>el.remove())}
+    const grid=$('.ws-media-grid',list);if(grid){grid.classList.add(category?'ref-channel-grid':'ref-portrait-grid');if(category)fillCards(grid,grid.children.length,'角色')}
     const form=$('form.ws-filters',list);if(category&&form)form.classList.add('ref-channel-filter');
-    if(tabs)tabs.classList.add('ref-original-tabs');
+    if(head)head.querySelectorAll('.help').forEach(el=>el.remove());if(tabs)tabs.classList.add('ref-original-tabs');
   }
   function overview(main){
     const core=$('#ws-report-filter-core',main)?.closest('.ws-report-filter');if(!core)return;
@@ -78,7 +78,7 @@ window.KaliaReferenceLayout={controlHeight:32,tableRowHeight:62,mediaWidth:152,m
     scheduled=false;observer.disconnect();
     try{
       const main=$('#main'),id=pageId();document.body.dataset.referencePage=id;
-      if(main){main.dataset.referencePage=id;clean(main);lists(main,id);if(id==='discovery')discovery(main);if(id==='overview')overview(main);reports(main,id);if(['templates','tools'].includes(id))fillCards($('.ws-media-grid',main),10,'模板');}
+      if(main){main.dataset.referencePage=id;clean(main);lists(main,id);if(id==='discovery')discovery(main);if(id==='overview')overview(main);reports(main,id);}
       document.querySelectorAll('dialog').forEach(clean);dialogs();
     }finally{observer.observe(document.body,{subtree:true,childList:true})}
   }
