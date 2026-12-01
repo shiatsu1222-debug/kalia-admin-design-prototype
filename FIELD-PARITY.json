@@ -1,0 +1,374 @@
+{
+  "version": "fields1",
+  "date": "2026-12-01",
+  "scope": "针对详细表单遗漏，按原后台采集记录及当前页面组件逐字段、逐条件分支补齐。不是仅验证菜单可达。原型保留中性占位素材与合成示例，不连接生产接口。",
+  "evidence": {
+    "originalHost": "https://admin.kilk.app/",
+    "entryBundle": "index-D6RKAtGS.js",
+    "sources": "既有UI采集记录；当前后台已公开加载的 StudioEditor、StudioOptions、LiveRoomForm、AiSpecFields、AiModelInputs、ProductEditor、ContentDraftForm、XmSettings 等页面组件。仅提取字段、选项、条件与范围，原始组件代码未复制进原型仓库。"
+  },
+  "items": [
+    {
+      "id": "template-member-chat-target",
+      "route": "#/workspace?module=templates&tab=face",
+      "source": [
+        "64-template-prices",
+        "StudioEditor"
+      ],
+      "fields": [
+        "仅限会员使用",
+        "聊天内换脸目标：不展示/较大的脸/较小的脸"
+      ],
+      "condition": "非仅预览模板显示会员项；照片、单人且已关联角色时显示聊天换脸目标。",
+      "save": "当前模板记录"
+    },
+    {
+      "id": "template-purpose",
+      "route": "#/workspace?module=templates&tab=face",
+      "source": [
+        "StudioEditor"
+      ],
+      "fields": [
+        "换脸",
+        "换脸和场景混剪",
+        "仅场景混剪",
+        "仅预览",
+        "展示生成时长",
+        "预览布局",
+        "输出画幅"
+      ],
+      "condition": "仅预览视频显示展示时长；仅预览隐藏生成与收费项；画幅和预览布局位于素材页。旧情侣/混剪用途原值保留。"
+    },
+    {
+      "id": "template-duration-branches",
+      "route": "#/workspace?module=templates&tab=couple",
+      "source": [
+        "dialog-template-tab-1",
+        "StudioEditor"
+      ],
+      "fields": [
+        "5/10/15秒档位",
+        "档位售价",
+        "生成方式",
+        "专用规格（选填）",
+        "对应时长原视频",
+        "替换/移除引用",
+        "添加/移除档位"
+      ],
+      "condition": "双人视频且非仅混剪、非仅预览；移除只停用该档位并保留值，重新添加恢复。专用规格留空沿用默认规格，价格按有效规格核对。"
+    },
+    {
+      "id": "tool-aspects",
+      "routes": [
+        "#/tools?tool=photo",
+        "#/tools?tool=video",
+        "#/tools?tool=eraser"
+      ],
+      "source": [
+        "70-eraser-price",
+        "72-photo-price",
+        "75-video-price",
+        "StudioEditor"
+      ],
+      "fields": [
+        "可选画幅与规格",
+        "画幅",
+        "专用生成规格（选填）",
+        "添加/移除画幅"
+      ],
+      "condition": "照片、视频、擦除分别配置，不用一组画幅勾选代替逐画幅规格。空列表保留默认生成配置。"
+    },
+    {
+      "id": "tool-video-durations",
+      "route": "#/tools?tool=video",
+      "source": [
+        "75-video-price",
+        "158-video-prices"
+      ],
+      "fields": [
+        "前台可选时长",
+        "发布标价",
+        "专用规格",
+        "添加/移除时长"
+      ],
+      "save": "当前工具统一保存；沿用原duration5/10/15与对应价格、规格字段，不重建或覆盖旧数据。"
+    },
+    {
+      "id": "wizard-name-min",
+      "route": "#/tools?tool=wizard&tab=basic",
+      "source": [
+        "66-wizard",
+        "StudioEditor"
+      ],
+      "fields": [
+        "姓名最短（字）",
+        "姓名最长",
+        "年龄上下限"
+      ],
+      "validation": "姓名最短不能超过最长。"
+    },
+    {
+      "id": "option-preview-loop",
+      "route": "#/tools?tool=photo&tab=materials",
+      "source": [
+        "130-wizard-option-edit",
+        "StudioOptions"
+      ],
+      "fields": [
+        "模型提示词",
+        "静态原图",
+        "循环预览视频"
+      ],
+      "condition": "已选独立静态原图时禁用循环视频选择并保留旧值，移除原图后恢复可选。",
+      "save": "选项应用到工具草稿，再保存当前工具。"
+    },
+    {
+      "id": "product-extra-fields",
+      "route": "#/workspace?module=store",
+      "source": [
+        "48-store-product",
+        "49-membership",
+        "139-firstbuy-edit",
+        "ProductEditor"
+      ],
+      "fields": [
+        "会员/首购：首购加赠金币",
+        "会员/首购：周期天数",
+        "各商品热门推荐",
+        "相册/图片/视频赠品选择"
+      ],
+      "condition": "首购新建默认一次性首购；已有明确开关值保留。商品摘要分别展示基础金币、加赠及周期，不预设未确认的叠加结算。"
+    },
+    {
+      "id": "role-basics",
+      "route": "#/characters?edit=celia&tab=base",
+      "source": [
+        "39-role-edit",
+        "146-role-open",
+        "ContentDraftForm",
+        "fields"
+      ],
+      "fields": [
+        "个性",
+        "分类与标签多选",
+        "角色动态页/直播间继续入口",
+        "移动端展示图片或视频"
+      ],
+      "condition": "旧分类文字作为已选值保留，选择器读取分类目录；分类最多3项，直播/聊天落点核对对应能力开关。年龄上限按原字段120岁保留。"
+    },
+    {
+      "id": "album-media-branches",
+      "route": "#/characters?edit=celia&tab=media",
+      "source": [
+        "40-role-media",
+        "fields"
+      ],
+      "fields": [
+        "免费观看/付费解锁",
+        "仅供视频锁定预览",
+        "展示点赞基数",
+        "解锁方式筛选"
+      ],
+      "condition": "免费时禁用价格；视频锁定预览仅视频可设置；付费价格须为正整数。"
+    },
+    {
+      "id": "private-room-enabled",
+      "route": "#/characters?edit=celia&tab=live&live=private",
+      "source": [
+        "LiveRoomForm"
+      ],
+      "fields": [
+        "每分钟单价",
+        "最低入场时长（1至30分钟）",
+        "展示评分（1至5）",
+        "私密房主直播视频",
+        "私密礼物",
+        "私密加价",
+        "专属动作视频"
+      ],
+      "condition": "开启1v1后展开；缺主视频时显示尚未满足开放条件，保存配置不冒充前台已开放，保留旧版未补全配置。前台开放状态同时核对直播开关与主视频。上轮只采集关闭状态的限制由本轮核实补齐。"
+    },
+    {
+      "id": "gift-transition",
+      "route": "#/characters?edit=celia&tab=live&live=gifts",
+      "source": [
+        "LiveRoomForm"
+      ],
+      "fields": [
+        "公开/私密礼物动作过渡时间"
+      ],
+      "validation": "0至1.2秒；原型动作视频为占位。"
+    },
+    {
+      "id": "series-detail-fields",
+      "route": "#/series?edit=city&tab=base",
+      "source": [
+        "45-accident",
+        "fields"
+      ],
+      "fields": [
+        "浏览量",
+        "展示点赞基数",
+        "分类与标签多选"
+      ],
+      "save": "当前剧集草稿；继续由原有保存草稿/发布流程控制。"
+    },
+    {
+      "id": "series-episode-list",
+      "route": "#/series?edit=city&tab=episodes",
+      "source": [
+        "44-episodes",
+        "46-accident-episodes"
+      ],
+      "fields": [
+        "搜索名称或内容ID",
+        "重置",
+        "页码与每页数量"
+      ],
+      "condition": "过滤及分页只影响列表，不修改分集数据。"
+    },
+    {
+      "id": "model-input-schema",
+      "route": "#/workspace?module=providers&tab=models",
+      "source": [
+        "92-model-edit",
+        "AiModelInputs"
+      ],
+      "fields": [
+        "文本/整数/数字/开关/列表类型",
+        "最小值/最大值",
+        "列表最多项数",
+        "限制可选值",
+        "厂商必填参数",
+        "前台输入与厂商参数映射"
+      ],
+      "condition": "按参数类型显示范围字段；改名同步映射，移除清除对应映射；保留原有未知属性。"
+    },
+    {
+      "id": "spec-parameter-branches",
+      "route": "#/workspace?module=providers&tab=specs",
+      "source": [
+        "91-spec-edit",
+        "AiSpecFields"
+      ],
+      "fields": [
+        "17类生成参数目录",
+        "参数值/类型/已确认选择项",
+        "流式返回/生成完一次返回",
+        "响应MiB分数值"
+      ],
+      "condition": "文本模型可添加深度思考/随机程度/TopP；非文本模型可添加已确认的媒体参数，已存在参数继续保留。参数默认值和范围取自当前组件。"
+    },
+    {
+      "id": "spec-delivery",
+      "route": "#/workspace?module=providers&tab=specs",
+      "source": [
+        "AiSpecFields"
+      ],
+      "fields": [
+        "单份成果上限",
+        "全部成果上限",
+        "图片像素数上限",
+        "输出视频时长上限",
+        "下载超时",
+        "允许下载来源"
+      ],
+      "condition": "非文本规格显示成果交付；文本既有交付配置不隐藏丢弃。仅保存原型字段，不下载真实产物。"
+    },
+    {
+      "id": "ranking-copy",
+      "route": "#/workspace?module=discovery&tab=home&sub=1",
+      "source": [
+        "143-rankings",
+        "RankingView"
+      ],
+      "fields": [
+        "榜单标题",
+        "榜单副标题"
+      ],
+      "save": "榜单分组配置"
+    },
+    {
+      "id": "user-record-tabs",
+      "route": "#/workspace?module=users",
+      "source": [
+        "58-user-works",
+        "59-user-chat",
+        "60-user-unlocks",
+        "61-user-gifts"
+      ],
+      "fields": [
+        "作品：业务/状态/时间/关键词",
+        "聊天：关键词",
+        "解锁：关键词",
+        "直播：记录类型/关键词",
+        "四页分页/每页数量/详情"
+      ],
+      "condition": "按当前用户筛选，使用合成记录；空记录保留完整列表与筛选结构。"
+    },
+    {
+      "id": "admin-fields",
+      "route": "#/workspace?module=admins",
+      "source": [
+        "96-admin-edit"
+      ],
+      "fields": [
+        "邮箱",
+        "密码占位"
+      ],
+      "save": "不保存明文密码，原型只记录是否配置的状态。"
+    },
+    {
+      "id": "usdt-settings",
+      "route": "#/workspace?module=payments&tab=channels",
+      "source": [
+        "XmSettings"
+      ],
+      "fields": [
+        "网关地址",
+        "商户APPID",
+        "签名密钥",
+        "ETHEREUM/BSC/TRON主网",
+        "每美元折合印度卢比",
+        "账单有效期（5至30分钟）",
+        "只读到账通知地址"
+      ],
+      "condition": "USDT通道显示对应商户字段，UPI等通道保持原有配置，不调用支付服务。"
+    },
+    {
+      "id": "series-taxonomy-zone",
+      "route": "#/workspace?module=content-tags&tab=series-tags",
+      "source": [
+        "fields"
+      ],
+      "fields": [
+        "适用剧集专区"
+      ],
+      "save": "当前剧集分类记录"
+    },
+    {
+      "id": "list-filter-parity",
+      "source": [
+        "main-08",
+        "main-12",
+        "main-13",
+        "OrdersView",
+        "StudioOptions"
+      ],
+      "fields": [
+        "订单复核/正式与Mock渠道/建单起止日/分页",
+        "用户账号类型",
+        "全站作品用户UUID/业务/状态/时间筛选",
+        "日志UUID准确映射",
+        "工具选项搜索/启用状态/上下移/分页"
+      ],
+      "save": "列表筛选不改变业务数据；选项顺序变化应用到当前工具草稿。"
+    }
+  ],
+  "qa": {
+    "newScenarioGroups": 18,
+    "edgeScenarioGroups": 5,
+    "regression": "33主入口、50标签状态、8图标导航、190×330模板卡、既有草稿与保存流程",
+    "testingBoundary": "这里只将已确认的页面字段和条件分支列为完成。服务端计费、鉴权、真实媒体处理与旧组件中未核实实际入口的功能不冒充生产实现。"
+  }
+}

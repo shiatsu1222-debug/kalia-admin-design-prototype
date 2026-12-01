@@ -123,8 +123,8 @@ window.KaliaWorkflow = (() => {
   }
   function productSummary(row,tab){
     if(tab==='coins')return Number(row.coins||0)+' 金币 · 会员额外 '+Number(row.bonus||0)+' 金币'+(row.firstBonus?' · 首购额外 '+Number(row.firstBonus)+' 金币':'');
-    if(tab==='members')return Number(row.days||0)+' 天会员 · '+Number(row.coins||0)+' 金币';
-    if(tab==='firstbuy')return '首购 · '+Number(row.coins||0)+' 金币';
+    if(tab==='members')return Number(row.days||0)+' 天会员 · '+Number(row.coins||0)+' 金币'+(row.firstBonus?' · 首购额外 '+Number(row.firstBonus)+' 金币':'');
+    if(tab==='firstbuy')return '首购 · '+Number(row.coins||0)+' 金币'+(row.firstBonus?' · 首购额外 '+Number(row.firstBonus)+' 金币':'')+(row.days?' · '+Number(row.days)+' 天周期':'');
     return Number(row.days||0)+' 天通行证 · '+(row.series||'未关联剧集');
   }
   function productPanel(row,tab){return '<section class="wf-summary full" id="wf-product-summary"><b>实际到账 / 有效期：'+e(productSummary(row,tab))+'</b>'+((row.giftContent||[]).length?'<span>随单永久内容：'+e(row.giftContent.map(x=>x.name||x.contentId).join('、'))+'</span>':'')+(['members','firstbuy'].includes(tab)?'<span>一次性首购：'+(row.onceFirst?'是':'否')+' · 金币包会员加赠：'+(row.memberCoinBonus?'包含':'不包含')+' · 套餐变更：'+(row.changePolicy==='immediate'?'即时生效':row.changePolicy==='next-cycle'?'下周期生效':'待配置')+'</span>':'')+(row.rights?'<span>商品展示文案：'+e(row.rights)+'</span><span class="wf-pending">保存时请核对展示文案与实际权益</span>':'')+'</section>';}
