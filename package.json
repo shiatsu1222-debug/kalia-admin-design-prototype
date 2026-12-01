@@ -5,6 +5,6 @@
   "description": "Shareable Kalia admin interaction prototype",
   "scripts": {
     "dev": "node scripts/serve.cjs",
-    "check": "node --check docs/app.js && node --check docs/data.js && node --check docs/navigation.js && node --check docs/sidebar.js && node --check docs/series.js && node --check docs/workspace-data.js && node --check docs/workspace.js && node --check docs/workspace-extras.js && node --check docs/reference-layout.js && node --check docs/configuration.js && node --check docs/role-details.js && node --check docs/workspace-details.js && node --check docs/workflow.js"
+    "check": "node --check docs/app.js && node --check docs/data.js && node --check docs/navigation.js && node --check docs/sidebar.js && node --check docs/series.js && node --check docs/workspace-data.js && node --check docs/workspace.js && node --check docs/workspace-extras.js && node --check docs/reference-layout.js && node --check docs/configuration.js && node --check docs/role-details.js && node --check docs/workspace-details.js && node --check docs/workflow.js && node --check docs/restoration.js"
   }
 }

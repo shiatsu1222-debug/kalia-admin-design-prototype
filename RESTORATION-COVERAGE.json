@@ -1,0 +1,20 @@
+{
+  "version": "restore1",
+  "date": "2026-12-01",
+  "scope": "恢复已采集原后台中确认遗漏的九类页面分支及字段，保留已批准的导航与布局。不是生产后台实现，也不代表未采集页面已全部覆盖。",
+  "items": [
+    {"id":"role-chat","sourceEvidence":["dialog-role-tab-1-tab-2","153-sendphoto-pool","154-sendphoto-pool"],"route":"#/characters?edit=celia&tab=chat","restored":["图片/视频开场","相册选取或独立上传图片","清除/刷新/预览","独立背景循环视频","Send Photo 全量/手选照片池","全选/清空/刷新/顺序"],"save":"角色草稿 → 保存角色 → 当前浏览器","compatibility":"旧 openingMedia 保留待核对，不自动改归背景视频。手选池不可引用停用、删除或视频条目。"},
+    {"id":"episode","sourceEvidence":["47-episode-edit"],"route":"#/series?edit=city&tab=episodes","restored":["暂不可播（仅展示，不可解锁）","单集封面选择/本地替换/改名/预览/移除","正片改名/预览/移除","英语/西班牙语/法语/葡萄牙语/印地语/简体中文 VTT"],"save":"单集弹窗 → 应用到剧集草稿 → 保存草稿/发布","limits":"媒体和字幕仅保留文件名与本地元数据，预览使用占位；不上传或处理真实文件。VTT 校验扩展名、2MiB 大小与 WEBVTT 文件头。暂不可播已体现在目录预览；整季价格仍使用此前公式，其与暂不可播的服务端关系待核实。"},
+    {"id":"product","sourceEvidence":["48-store-product","49-membership","139-firstbuy-edit"],"route":"#/workspace?module=store","restored":["首次购买额外金币","热门商品标记","一次性首购礼包","金币包会员加赠权益","即时/下周期套餐变更","相册/图片/视频随单永久赠送内容"],"save":"商品详情 → 变更确认 → 当前商品","limits":"分别展示各权益；不推断未核实的首购、会员加赠叠加顺序，不模拟真实充值或结算。"},
+    {"id":"model-advanced","sourceEvidence":["91-spec-edit","92-model-edit"],"route":"#/workspace?module=providers","restored":["可增加/删除的模型输入约束","可增加/删除的生成参数","深度思考布尔项","输入字符/输出Token/输入视频秒数/输入图片数量/响应MiB限制","文本一次返回"],"save":"模型/规格详情 → 变更确认 → 当前记录","limits":"空值保持未配置，不自动解释为0或不限；文本/图片模型仍按已优化的能力显示输出字段。参数名仅为原型示意，服务商协议映射、真实参数枚举及其他返回方式待对接核实。与原始 JSON 同名参数阻止保存。"},
+    {"id":"taxonomy","sourceEvidence":["118-role-tags","119-tag-edit","120-series-tags"],"routes":["#/workspace?module=content-tags&tab=role-tags","#/workspace?module=content-tags&tab=series-tags"],"restored":["分类列表/搜索/状态筛选/分页","分类/标签类型","中文运营备注/前台英文名/唯一标识/适用对象/排序/时间/状态","新建/编辑/预览/移除"],"save":"目录详情 → 变更确认 → 当前目录","compatibility":"旧文本配置只读保留，未凭空生成正式分类编号；唯一标识重复时阻止保存。原型分类编号和数据均为合成示例，正式角色/剧集分类关系须按真实对象编号对接。"},
+    {"id":"discovery-channels","sourceEvidence":["38-channel-manage"],"route":"#/workspace?module=discovery&tab=categories","restored":["独立管理频道弹窗","频道上下移/移除","恢复内置频道","加入角色分类频道","保存频道并生效"],"save":"频道草稿 → 确认保存 → 本地频道目录","compatibility":"七个旧数字索引存储迁移到固定频道编号，旧键保留。排序不交换内容；移除不删除角色和规则数据。新分类频道从空列表开始。分享链接支持 channel 固定编号，sub 兼容旧入口。"},
+    {"id":"tool-option","sourceEvidence":["130-wizard-option-edit"],"route":"#/tools?tool=wizard&tab=materials","restored":["选项模型提示词","独立静态原图","本地替换/原图名称/预览/移除"],"save":"选项弹窗 → 应用到工具草稿 → 保存当前工具","compatibility":"示意素材和独立静态原图分开保留；不会写入生产素材库。"},
+    {"id":"atmosphere","sourceEvidence":["148-atmosphere-entry","149-atmosphere-idle","150-atmosphere-interact"],"route":"#/characters?edit=celia&tab=live&live=atmosphere","restored":["入场话术","待机话术","互动话术","每类昵称/文案/新增/编辑/删除/批量导入"],"save":"话术条目 → 应用到角色草稿 → 保存角色","compatibility":"无分类旧话术保留在待归类，编辑时可明确归类；不自动猜测原用途。"},
+    {"id":"studio-home","sourceEvidence":["79-studio-home"],"route":"#/workspace?module=tool-settings&tab=home","restored":["创建角色","AI换脸","AI情侣","AI擦除","自定义","场景混剪","六入口独立展示/隐藏/上下移"],"save":"入口草稿 → 保存当前分组","compatibility":"前台入口独立于后台工具分组；AI换脸与AI情侣保持两个入口，自定义照片/视频保持一个前台入口。旧布尔值和未知字段保留，首次展示从旧值派生，明确编辑后存新数组。"}
+  ],
+  "qa": {
+    "runtime": "Browser plugin not available; installed Playwright Chrome used",
+    "checks": ["九类恢复流程新增/编辑/保存/重开", "旧频道数据迁移与排序不串组", "频道取消与未保存保护", "旧开场视频/无分类话术/旧首页开关保留", "重复分类编号/无效VTT阻止写入", "390px窄屏", "原有33主入口/50标签状态", "原有模板190×330卡片与8主分区图标导航"]
+  }
+}
