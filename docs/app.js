@@ -60,8 +60,15 @@
   function performNavigation(hash){S.navQuery='';history.pushState(null,'',hash);applyRoute()}
   const Nav=window.KaliaNavigation;
   const Sidebar=window.KaliaSidebar;
-  S.moduleId='overview';S.navQuery='';S.navGroup=null;
+  S.moduleId='overview';S.navQuery='';S.navGroup=null;S.navSearchOpen=false;
   function currentNavItem(){return Nav.items.find(item=>item.id===(S.page==='workspace'?S.moduleId:S.page))||Nav.overview}
+  function syncNavigationLayout(panelHadFocus=false){
+    const collapsed=currentNavItem().id==='overview'&&!S.navGroup&&!S.navSearchOpen;
+    const panel=$('.nav-panel');
+    if(collapsed&&(panelHadFocus||panel?.contains(document.activeElement)))$('.nav-domain-home')?.focus();
+    document.body.classList.toggle('overview-nav-collapsed',collapsed);
+    if(panel)panel.hidden=collapsed;
+  }
   function syncMobileNavigation(open=false){
     const mobile=window.matchMedia('(max-width:800px)').matches;
     document.body.classList.toggle('mobile-nav',mobile&&open);
@@ -70,6 +77,7 @@
     $('.mobile-toggle')?.setAttribute('aria-expanded',String(mobile&&open));
   }
   function refreshSidebar(){
+    const panelHadFocus=$('.nav-panel')?.contains(document.activeElement);
     $('#sidebar-tree').innerHTML=Sidebar.tree(currentNavItem().id,S.navGroup,S.navQuery);
     $('#nav-panel-heading').textContent=Sidebar.heading(S.navGroup,S.navQuery);
     const search=$('#nav-search');if(search&&search.value!==S.navQuery)search.value=S.navQuery;
@@ -77,17 +85,18 @@
     document.querySelectorAll('.nav-domains [data-group]').forEach(button=>{const selected=button.dataset.group===S.navGroup;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected))});
     $('.nav-return').hidden=(currentNavItem().groupId||null)===S.navGroup;
     $('#sidebar-tree').scrollTop=0;
+    syncNavigationLayout(panelHadFocus);
   }
   function shell(){
     const current=currentNavItem();
     const label=[current.groupLabel||'工作台',current.label];
     $('#app').innerHTML='<div class="nav-backdrop" data-action="toggle-nav"></div>'+Sidebar.render(current.id,S.navGroup,S.navQuery)+'<header class="app-header"><button class="icon-button mobile-toggle" data-action="toggle-nav" aria-label="打开导航" aria-expanded="false">'+icon('menu')+'</button><div class="breadcrumbs"><span>'+esc(label[0])+'</span>'+icon('chevron')+'<b>'+esc(label[1])+'</b></div><div class="header-right">'+badge('交互原型','blue')+button('<span>分享当前页</span>','share','small','aria-label="分享当前页"','share')+button('<span>评审指南</span>','guide','ghost small','aria-label="评审指南"','info')+'<div class="header-user"><span class="user-mark">演</span>演示运营</div></div></header><main class="content" id="main" tabindex="-1"></main>';
-    syncMobileNavigation(false);
+    syncNavigationLayout();syncMobileNavigation(false);
     requestAnimationFrame(()=>$('.sidebar [aria-current="page"]')?.scrollIntoView({block:'nearest'}));
   }
   function applyRoute(){
     const url=new URL((location.hash.slice(1)||'/workspace?module=overview'),location.origin);if(url.pathname==='/workspace'&&url.searchParams.get('module')==='series'){url.pathname='/series';url.searchParams.delete('module')}const page=url.pathname.replace(/^\//,'');S.page=['characters','orders','tools','series','workspace'].includes(page)?page:'workspace';S.moduleId=Nav.items.some(item=>item.id===url.searchParams.get('module'))?url.searchParams.get('module'):'overview';if(S.page==='workspace')url.searchParams.set('module',S.moduleId);S.navGroup=currentNavItem().groupId||null;
-    S.currentHash='#/'+S.page+url.search;if(location.hash!==S.currentHash)history.replaceState(null,'',S.currentHash);
+    S.navSearchOpen=false;S.currentHash='#/'+S.page+url.search;if(location.hash!==S.currentHash)history.replaceState(null,'',S.currentHash);
     for(const d of document.querySelectorAll('dialog[open]'))d.close();S.roleDraft=null;S.roleOriginal=null;S.orderId=null;
     if(S.page==='tools'){S.toolId=database.tools.some(t=>t.id===url.searchParams.get('tool'))?url.searchParams.get('tool'):'video';S.toolDraft=copy(database.tools.find(t=>t.id===S.toolId));S.toolOriginal=copy(S.toolDraft);S.toolTab=['basic','generation','materials'].includes(url.searchParams.get('tab'))?url.searchParams.get('tab'):'generation';S.optionGroup='全部'}else{S.toolDraft=null;S.toolOriginal=null}
     document.body.classList.remove('mobile-nav');shell();renderPage();
@@ -178,8 +187,8 @@
     const route=event.target.closest('[data-route]');if(route){event.preventDefault();navigate(route.dataset.route);return}
     const target=event.target.closest('[data-action]');if(!target)return;const a=target.dataset.action;
     if(a==='toggle-nav'){const open=!document.body.classList.contains('mobile-nav');syncMobileNavigation(open);if(open)($('.nav-domains [aria-pressed="true"]')||$('.nav-domain-home'))?.focus();else $('.mobile-toggle')?.focus();return}
-    if(a==='nav-group'){S.navGroup=target.dataset.group;S.navQuery='';refreshSidebar();return}
-    if(a==='nav-current-group'){S.navGroup=currentNavItem().groupId||null;S.navQuery='';refreshSidebar();return}
+    if(a==='nav-group'){S.navGroup=target.dataset.group;S.navQuery='';S.navSearchOpen=false;refreshSidebar();return}
+    if(a==='nav-current-group'){S.navGroup=currentNavItem().groupId||null;S.navQuery='';S.navSearchOpen=false;refreshSidebar();return}
     if(a==='nav-clear'){S.navQuery='';refreshSidebar();$('#nav-search').focus();return}
     if(a==='share'){copyText(location.href).then(ok=>{if(!ok)return;const original=target.innerHTML,label=target.getAttribute('aria-label');target.innerHTML=icon('check')+(target.classList.contains('icon-button')?'':'<span>链接已复制</span>');target.setAttribute('aria-label','分享链接已复制');setTimeout(()=>{target.innerHTML=original;if(label)target.setAttribute('aria-label',label)},2200)});return}
     if(a==='guide'){guide();return}
@@ -223,10 +232,11 @@
   });
   document.addEventListener('keydown',event=>{
     const modalOpen=!!document.querySelector('dialog[open]');
-    if(event.key==='Tab'&&!modalOpen&&document.body.classList.contains('mobile-nav')){const targets=[...$('.sidebar').querySelectorAll('a[href],button:not([disabled]),input')].filter(el=>!el.hidden&&el.getClientRects().length);const first=targets[0],last=targets[targets.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}
-    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&!modalOpen){event.preventDefault();if(window.matchMedia('(max-width:800px)').matches)syncMobileNavigation(true);$('#nav-search').focus();return}
+    if(event.key==='Tab'&&!modalOpen&&document.body.classList.contains('mobile-nav')){const targets=[...$('.sidebar').querySelectorAll('a[href],button:not([disabled]),input')].filter(el=>!el.hidden&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');const first=targets[0],last=targets[targets.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&!modalOpen){event.preventDefault();S.navSearchOpen=true;refreshSidebar();if(window.matchMedia('(max-width:800px)').matches)syncMobileNavigation(true);$('#nav-search').focus();return}
     if(event.target.id==='nav-search'){
       if(event.key==='Escape'&&S.navQuery){event.preventDefault();S.navQuery='';refreshSidebar();return}
+      if(event.key==='Escape'&&S.navSearchOpen&&currentNavItem().id==='overview'){event.preventDefault();S.navSearchOpen=false;refreshSidebar();if(document.body.classList.contains('mobile-nav')){syncMobileNavigation(false);$('.mobile-toggle')?.focus()}return}
       if(event.key==='ArrowDown'){event.preventDefault();[...document.querySelectorAll('#sidebar-tree .nav-entry')].find(link=>link.getClientRects().length)?.focus();return}
       if(event.key==='Enter'&&S.navQuery.trim()){const results=Nav.items.filter(item=>Sidebar.matches(item,S.navQuery));if(results.length===1){event.preventDefault();navigate(results[0].route)}return}
     }
