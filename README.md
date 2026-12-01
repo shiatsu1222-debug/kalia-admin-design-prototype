@@ -14,14 +14,14 @@
 
 ## 在线查看
 
-- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/workspace?module=overview)
-- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/workspace?module=discovery)
-- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/tools?tool=templates)
-- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/workspace?module=support)
+- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/workspace?module=overview)
+- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/workspace?module=discovery)
+- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/tools?tool=templates)
+- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/workspace?module=support)
 
-- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/series)
+- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/series)
 
-- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=workflow1#/workspace?module=map)
+- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/workspace?module=map)
 - [角色编辑](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/characters?edit=celia&tab=base)
 - [交易详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/orders?order=DEMO-1024)
 - [创作工具配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/tools?tool=video&tab=generation)
@@ -46,14 +46,14 @@ npm run dev
 - 所有菜单已补充详细页面。新页面本地配置保存在 `kalia-workspaces-v1`，已有角色/工具/剧集的本地配置保留；本地操作审计可查看配置前后变更。
 - `#/characters?edit=celia&tab=base`：角色编辑弹窗、顶部四组配置、按需预览、变更核对与未保存提醒。
 - `#/orders?order=DEMO-1024`：交易、外部实收、权益交付、用户上下文与事件时间线。
-- `#/tools?tool=video&tab=generation`：六类工具导航、生成与价格、素材选项、局部保存。
+- `#/tools?tool=video&tab=generation`：五个工具入口，自定义照片/视频两种模式，生成与价格、素材选项、局部保存。
 - 工具详细配置统一保存到 `kalia-workspaces-v1` 的 `tool-settings:<工具>:0`。旧入口 `#/workspace?module=tool-settings&tab=photo` 等自动跳转到对应工具；`tab=home` 单独维护创作首页。
 - 功能模型完整显示 13 个业务绑定；用途、模型、规格联动校验。不同模型按能力显示 System / 正向 / 负向提示词，纯视觉路线只显示协议说明。
 - 模板根据媒体类型、人脸模式与执行方式显示字段；模板售价可继承规格或单独覆盖，双人视频档位检查所选规格与售价一致性。新增规格自动进入定价目录，未定价项显示未发布；空白成本不按零成本测算。
 - 场景混剪保留逐段换角、本地合成、2—5 段阶梯价与独立片段素材入口。AI 擦除价格读取对应规格，并保留工具级提示词。
 - 配置迁移前自动备份到 `kalia-configuration-backup-20261201`；原专用配置优先，旧素材名称、分组、停用状态与独立售价保留。未知旧模型、规格或错误固定规则以待校正状态展示，通过显式操作调整。
 
-- `#/series?edit=city&tab=episodes`：剧集两标签编辑弹窗，资料内含四个分组；分集新增/编辑/移除、导入核对、整季价格、草稿与发布快照、发布检查及预览。旧入口 `#/workspace?module=series` 自动转入列表。
+- `#/series?edit=city&tab=episodes`：资料与展示、分集管理、销售与发布三标签，单集在工作区内编辑；分集新增/编辑/移除、导入核对、整季价格、草稿与发布快照、发布检查及预览。旧入口 `#/workspace?module=series` 自动转入列表。
 - 剧集的修改单独保存在 `kalia-series-prototype-v1`，不覆盖已有角色与工具配置；评审指南可以恢复所有演示数据。
 - 批量导入仅核对本地文件名和集号，不上传媒体、不执行转码。前台预览使用示例视频占位。新建或修改的内容不会随分享链接传给其他浏览器。
 
@@ -82,3 +82,10 @@ GitHub Pages 从 `main` 分支的 `/docs` 目录发布。路由采用 URL hash�
 上轮仅采集到关闭态的私密房，现已核实并恢复开启后的计费字段、主视频与私密礼物动作配置。新增字段继续只保存到当前浏览器；旧值、未知字段及关闭分支的值保留，不调用生产服务。子选项按钮明确为“应用到工具草稿”。原有八主分区图标导航、模板卡尺寸及清晰边界保留。
 
 验收包含 18 组新增交互场景、5 组条件和校验场景，以及原有 33 主入口、50 标签状态回归。菜单/标签可达不再作为详细字段已全覆盖的单独证据。未核实实际入口的旧组件、真实业务接口与服务端规则继续列在实现边界之外。
+
+
+## 运营任务简化（ops1）
+
+按已审查的 38 个规划单元重组详细页面，逐项交接见 [OPERATIONS-SIMPLIFICATION.json](OPERATIONS-SIMPLIFICATION.json)。直播九子页归为五组、剧集改为三项任务并取消单集叠弹窗、自定义照片/视频共用入口、用户记录六标签归为三组。模板原视频只在素材页维护；商品字段按到账/有效期/购买条件分组；模型输出参数与参数表同步；权限访问和操作合并矩阵。首页六入口在一表设置展示、默认和顺序。
+
+常用字段优先，高级和兼容配置可展开。普通备注/校对直接保存；金额、权限、发布、资产、删除继续核对。旧配置键、未知属性、关闭分支值、旧直播/剧集链接保留；已有 33 个入口、50 个标签状态回归通过，新增 19 组运营流程和 7 组兼容/条件/窄屏检查通过，无相关控制台错误。未确认的业务规则不在本轮推定，不能据此宣称原生产后台全部功能验收完成。

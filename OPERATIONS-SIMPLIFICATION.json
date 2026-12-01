@@ -1,0 +1,617 @@
+{
+  "version": "ops1",
+  "date": "2026-12-01",
+  "baseline": "fields1",
+  "scope": "原型的运营操作结构整理；不连接真实服务、不删除旧字段、不改变未确认的交易/计费规则。",
+  "entries": [
+    {
+      "id": "overview",
+      "title": "经营概览",
+      "sources": [
+        "overview"
+      ],
+      "status": "界面已调整",
+      "implementation": "核心/逐日/趋势默认同筛选，显式解锁后分别查询；指标定义、币种、日期含义沿用原口径。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "概览保留摘要，经营分析保留完整分析。",
+        "不同币种、不同指标口径不相加。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "discovery",
+      "title": "发现页：统一页面编排",
+      "sources": [
+        "discovery"
+      ],
+      "status": "界面已调整",
+      "implementation": "记录按内容与展示、跳转目标分组；沿用统一名单表、独立来源与固定频道编号。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "推荐名单、排行榜、首次选角用途不同，不能合成一份共享名单。",
+        "自动收录规则与手工编排不是同一套数据。"
+      ],
+      "unconfirmed": [
+        "自动与手动名单混合时的置顶/排除优先级需确认；原规则未确认前不新增混合模式。"
+      ]
+    },
+    {
+      "id": "role",
+      "title": "角色：公开资料、相册与聊天",
+      "sources": [
+        "characters"
+      ],
+      "status": "界面已调整",
+      "implementation": "公开资料与展示分区；展示基数折叠；整角解锁进入相册；聊天人设、背景/开场/候选池分层。",
+      "savedBoundary": "角色资料、相册、聊天、直播在同一角色草稿内统一保存；子编辑写“应用到角色草稿”。",
+      "preserved": [
+        "展示图、聊天背景、开场媒体、付费相册是不同用途。",
+        "公开个性和AI性格行为保留不同语义。"
+      ],
+      "unconfirmed": [
+        "公开“个性”是否由AI人设摘要生成可另议；当前先独立保存。"
+      ]
+    },
+    {
+      "id": "live",
+      "title": "角色直播：9个子页组织为5组",
+      "sources": [
+        "characters"
+      ],
+      "status": "界面已调整",
+      "implementation": "九子页映射五组；心动/提示/气氛/礼物显示按开关展开；礼物按公开/私密切换；更多操作在角色级。",
+      "savedBoundary": "继续使用角色草稿；礼物、话术、素材先应用到该草稿，最终保存该角色。",
+      "preserved": [
+        "公开礼物价格和私密加价不能直接视为同一个价格。",
+        "关闭直播和删除角色必须保留不同动作。"
+      ],
+      "unconfirmed": [
+        "全站上限、房间独立值的实际生效顺序以确认规则为准；显示最终值但不改原优先级。"
+      ]
+    },
+    {
+      "id": "series",
+      "title": "剧集主编辑器",
+      "sources": [
+        "series"
+      ],
+      "status": "界面已调整",
+      "implementation": "资料与展示、分集管理、销售与发布三项任务；AI重拍按开关展开，高级展示折叠；旧标签路由映射。",
+      "savedBoundary": "保留保存草稿与发布更新两步；保存草稿不改变已发布版本。",
+      "preserved": [
+        "专区、档次、题材分类不是同一个维度。",
+        "播放购买与AI重拍为两种交易。"
+      ],
+      "unconfirmed": [
+        "暂不可播分集是否计入整季总价、旧购买者规则，不能在此次整理中自行变更。"
+      ]
+    },
+    {
+      "id": "episode",
+      "title": "单集工作区",
+      "sources": [
+        "series"
+      ],
+      "status": "界面已调整",
+      "implementation": "单集在父工作区内编辑，返回与Escape保护未应用编辑；单集→剧集草稿→保存/发布边界明确；字幕折叠。",
+      "savedBoundary": "应用单集到剧集草稿；最终由剧集保存/发布控制。",
+      "preserved": [
+        "暂不可播、未随剧集发布、未就绪是三种不同状态。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "assets",
+      "title": "素材库与各处素材选择",
+      "sources": [
+        "assets"
+      ],
+      "status": "界面已调整",
+      "implementation": "角色、模板、工具、商品赠品的媒体选择共用搜索选择器；类型/用途候选由原位置限制，原素材目录和上传/预览沿用。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "同一文件用于封面和生成参考时，引用用途必须分开。",
+        "文件处理状态不能与内容发布状态合并。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "taxonomy",
+      "title": "角色与剧集分类标签",
+      "sources": [
+        "characters",
+        "series"
+      ],
+      "status": "界面已调整",
+      "implementation": "分类资料、适用范围、固定编号分层；已有唯一标识只读；角色/剧集目录保持独立数据。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "题材、性格、展示频道不是天然同一概念。"
+      ],
+      "unconfirmed": [
+        "现有旅行/运动类目与性格目录的正式维度需要确认；合并界面不自动合并词条。"
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "换脸与情侣模板",
+      "sources": [
+        "tools"
+      ],
+      "status": "界面已调整",
+      "implementation": "资料、价格/条件、媒体布局分层；技术路线高级折叠；时长行跳转唯一原视频维护区，避免重复编辑。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "AI换脸与AI情侣仍是不同前台入口；仅混剪、仅预览也保留用途差异。",
+        "模板预览布局不等同实际输出画幅。"
+      ],
+      "unconfirmed": [
+        "是否允许模板覆盖售价及双人档位价强制跟随规格，分别沿用原规则，不统一强行改成一种。"
+      ]
+    },
+    {
+      "id": "custom",
+      "title": "自定义照片与视频",
+      "sources": [
+        "tools"
+      ],
+      "status": "界面已调整",
+      "implementation": "自定义创作统一入口，照片/视频模式切换；保留独立配置键与切换防丢保护。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "照片与视频仍独立保存模型、价格、素材、选项。",
+        "会员条件不能因为界面组合而自动同步。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "wizard",
+      "title": "创建角色工具",
+      "sources": [
+        "tools"
+      ],
+      "status": "界面已调整",
+      "implementation": "沿用九类可筛选选项目录，基础限制与技术绑定分层；素材使用共享选择器。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "肖像生成与人设生成仍是两个执行阶段，不能共用一个模型字段。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "eraser",
+      "title": "AI擦除工具",
+      "sources": [
+        "tools"
+      ],
+      "status": "界面已调整",
+      "implementation": "基础/生成分层，高级模型与规格折叠；继续从规格读取只读售价。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "示例对比图与用户输入图用途不同。",
+        "业务统一提示词与工具覆盖分层，未确认覆盖规则前不删除原值。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "mix",
+      "title": "场景混剪工具",
+      "sources": [
+        "tools"
+      ],
+      "status": "界面已调整",
+      "implementation": "固定片段规则改为摘要；原2—5段阶梯价格、素材范围和规则校验保持。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "单人换角和双人换角规格不能合成一个字段。"
+      ],
+      "unconfirmed": [
+        "基础价、缺失阶梯的折算算法须先核实，不因简化而新增公式。"
+      ]
+    },
+    {
+      "id": "studio-home",
+      "title": "创作首页",
+      "sources": [
+        "tools"
+      ],
+      "status": "界面已调整",
+      "implementation": "六入口展示/排序/默认进入一表维护；默认入口不可隐藏；旧默认值在显式选择前保留。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "前台AI换脸/情侣两个入口与后台模板共用编辑器并不矛盾。",
+        "前台“自定义”可包含照片/视频两种配置。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "functions",
+      "title": "功能模型设置",
+      "sources": [
+        "functions"
+      ],
+      "status": "界面已调整",
+      "implementation": "执行默认路线和业务提示词分区；工具技术覆盖移入高级区，仍引用同一业务默认。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "业务提示词、角色人设、选项提示词分别有执行上下文。"
+      ],
+      "unconfirmed": [
+        "聊天/直播/工具的免费额度与业务定价关系需明确，不能只按同名“免费次数”直接合并。"
+      ]
+    },
+    {
+      "id": "pricing",
+      "title": "模型定价",
+      "sources": [
+        "pricing"
+      ],
+      "status": "界面已调整",
+      "implementation": "规格/售价、免费及会员条件分区，成本高级折叠；行内编辑和详情共用原保存值。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "上游成本、规格默认售价、工具发布价、模板例外价语义不同。"
+      ],
+      "unconfirmed": [
+        "0、空值、仅免费、人群优先级必须沿用业务规则。"
+      ]
+    },
+    {
+      "id": "providers",
+      "title": "服务商、模型、规格技术目录",
+      "sources": [
+        "providers"
+      ],
+      "status": "界面已调整",
+      "implementation": "服务商→模型→规格三级目录保留；技术和输入约束分层；输出参数与参数表双向同步；兼容JSON经明确归并保留复杂未知项。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "服务商连接、模型硬能力、规格参数、业务售价四层职责不同。"
+      ],
+      "unconfirmed": [
+        "模型硬上限与规格覆盖值的生效顺序需开发确认；不能为了减少字段擅自取最大或最小。"
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "AI任务记录",
+      "sources": [
+        "jobs"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "保留任务摘要、成本/扣款区别与关联日志入口，复用现有详情组件。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "任务业务结果和底层请求流程是两种状态，不能只保留其中一种。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "translation",
+      "title": "自动翻译与人工校对",
+      "sources": [
+        "translation"
+      ],
+      "status": "界面已调整",
+      "implementation": "沿用六语言独立校对、源文案只读与业务归属；低风险校对/备注直接保存并记录审计。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "字幕文件、邮件模板、多语言内容不是一个翻译对象。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "products",
+      "title": "商品编辑：一套编辑器、多种商品规则",
+      "sources": [
+        "store"
+      ],
+      "status": "界面已调整",
+      "implementation": "四类商品共用资料/售价、到账/有效期、购买条件、赠品、展示分组；有效权益摘要仍取实际字段。",
+      "savedBoundary": "保存当前商品；价格/资格/上下架变更按风险确认，展示文案普通编辑不强制多层确认。",
+      "preserved": [
+        "一次性礼包、自动/周期订阅、内容通行证不能仅因界面合并而合并计费。"
+      ],
+      "unconfirmed": [
+        "当前首购是否包含订阅、加赠叠加顺序、变更生效策略需要逐类核实。"
+      ]
+    },
+    {
+      "id": "store-display",
+      "title": "商店展示设置",
+      "sources": [
+        "store"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "保留商店展示与四类商品开关，不与商品权益表混存。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "商店显示开关不等同商品上下架，不修改已购权益。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "orders",
+      "title": "交易订单与订单详情",
+      "sources": [
+        "orders"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "保留交易/实收/交付区分及订单详情、关联用户、事件时间线；不改变订单状态规则。",
+      "savedBoundary": "查询不保存业务变更；任何真实复核、退款、补发需独立授权与服务端能力，不由结构整理新增。",
+      "preserved": [
+        "支付成功、外部到账、权益交付三种状态必须分开。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "revenue",
+      "title": "收款与对账",
+      "sources": [
+        "revenue"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "沿用原币种、实际入账与退款明细；不合并不同币种或支付订单金额。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "收款对账与支付转化分析保留独立入口和归窗口径。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "payments",
+      "title": "支付通道与H5收银台",
+      "sources": [
+        "payments"
+      ],
+      "status": "界面已调整",
+      "implementation": "设备与UPI应用合成矩阵；沿用总开关、设备、应用依赖；凭据/回调高级展示，USDT独立分支。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "通道接单状态、收银台显示、设备可用性是不同层级。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "users",
+      "title": "用户详情与资产操作",
+      "sources": [
+        "users"
+      ],
+      "status": "界面已调整",
+      "implementation": "六标签归并概览/资产权益/活动记录；四类活动仍独立筛选，始终标明UID；额度/权益/账本折叠。",
+      "savedBoundary": "资料保存、人工资产变更和会员变更保留独立事务；敏感操作必须明确原因、结果与审计。",
+      "preserved": [
+        "金币、额度、会员、内容权益不能合成一个余额。",
+        "赠会员不默认赠金币。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "behaviors",
+      "title": "全站用户作品与行为",
+      "sources": [
+        "behaviors"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "沿用四类全站行为目录和统一记录筛选；用户详情按锁定UID复用同一记录数据。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "不同类型记录保留各自字段、访问权限和数据保留策略。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "support",
+      "title": "在线客服工作台",
+      "sources": [
+        "support"
+      ],
+      "status": "界面已调整",
+      "implementation": "客服资产摘要读取同一用户记录，未关联时不展示会话里的第二份余额；共享用户详情/记录入口。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "回复消息、标记解决、调整资产是不同提交动作。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "activity",
+      "title": "用户与活跃",
+      "sources": [
+        "activity"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "沿用统一报表筛选、指标口径与活跃明细。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "未到观察期的留存不能作为0；账号创建和业务活跃口径分开。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "transactions",
+      "title": "支付分析",
+      "sources": [
+        "transactions"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "沿用支付报表与订单明细，Mock范围保持。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "允许统计的Mock与真实付款分开；不是外部实收对账。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "generation-cost",
+      "title": "创作与AI成本",
+      "sources": [
+        "generation-cost"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "沿用成本确认/未知的区别与任务明细。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "未知成本不补0；任务提交时间与用量派发时间不能混淆。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "publication",
+      "title": "内容发布统计",
+      "sources": [
+        "publication"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "沿用内容发布统计与对象筛选。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "按历史事件统计，不按当前状态反推。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "acquisition",
+      "title": "投放与归因",
+      "sources": [
+        "acquisition"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "沿用花费台账、渠道分组与录入组件；概览入口使用同一台账。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "本站漏斗、手工花费、外部AdsTrace指标来源不同。"
+      ],
+      "unconfirmed": [
+        "外部归因未接入时继续标为未接入，不能用示例0充当结果。"
+      ]
+    },
+    {
+      "id": "logs",
+      "title": "统一流程日志工作区",
+      "sources": [
+        "order-logs",
+        "upload-logs",
+        "ai-logs",
+        "work-logs",
+        "chat-logs"
+      ],
+      "status": "界面已调整",
+      "implementation": "五类日志以同一工作区业务导航切换，原五入口及各自步骤数据保持；原始请求/响应折叠。",
+      "savedBoundary": "日志只读；未来重试、补发等动作需独立权限与审计，不以统一查询页隐含授权。",
+      "preserved": [
+        "技术流程日志与管理员操作审计不同，继续独立。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "rules",
+      "title": "全站规则",
+      "sources": [
+        "rules"
+      ],
+      "status": "界面已调整",
+      "implementation": "奖励/维护/安装规则按开关展开且保留关闭值；优先级与0/空含义保持。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "互动额度、奖励和维护不是同一套规则，不合成一个总开关。"
+      ],
+      "unconfirmed": [
+        "全站与角色/业务/规格多层额度优先级、0/空值语义须先做规则表确认。"
+      ]
+    },
+    {
+      "id": "admins",
+      "title": "管理员与组织",
+      "sources": [
+        "admins"
+      ],
+      "status": "界面已调整",
+      "implementation": "身份资料、授权、安全设置分区；密码与技术字段高级展示，必填变更原因常显。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "角色授权与部门归属不同；转部门不应被默认解释为改权限。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "permissions",
+      "title": "角色权限",
+      "sources": [
+        "roles"
+      ],
+      "status": "界面已调整",
+      "implementation": "页面访问和可用操作合成分组矩阵；数据范围独立；未授权页面不能直接勾操作；保存仍核对。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "操作权限、数据范围、组织继承维度必须保留。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "mail",
+      "title": "账号发信与邮件模板",
+      "sources": [
+        "mail"
+      ],
+      "status": "界面已调整",
+      "implementation": "各语言模板编辑与即时本地预览同页；SMTP连接高级折叠；语言间未保存修改保护。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "账号绑定奖励和发送验证码不是同一规则。",
+        "邮件模板语言和字幕语言可不同，不强制套同一语言全集。"
+      ],
+      "unconfirmed": []
+    },
+    {
+      "id": "audit",
+      "title": "操作审计日志",
+      "sources": [
+        "audit"
+      ],
+      "status": "沿用现有能力并复核",
+      "implementation": "保留字段差异优先与完整JSON折叠，配置修改仍生成同一审计记录。",
+      "savedBoundary": "保存当前对象；跨对象引用不随本页连带修改。",
+      "preserved": [
+        "操作审计与业务请求日志独立；审计需要原始留存，不可因页面简化删历史字段。"
+      ],
+      "unconfirmed": []
+    }
+  ],
+  "data": {
+    "storageKeys": [
+      "kalia-workspaces-v1",
+      "kalia-design-prototype-v1",
+      "kalia-series-prototype-v1"
+    ],
+    "backup": "kalia-operations-backup-20261201",
+    "unknownFields": "保存沿用完整对象，已验证未知属性与厂商复杂JSON保留。",
+    "homeDefault": "homeDefaultId为显式选择后的原型默认入口；未选择前保留landing，不自动猜测新旧映射。",
+    "parameterMigration": "兼容JSON同名冲突要求明确选择；非标复杂结构继续保留在原JSON中。"
+  },
+  "verification": {
+    "navigation": {
+      "entries": 33,
+      "tabStates": 50,
+      "viewports": [
+        "1440×1000",
+        "390×844"
+      ]
+    },
+    "taskFlows": 19,
+    "edgeGroups": 7,
+    "consoleErrors": 0,
+    "unchangedDimensions": {
+      "template": "190×330",
+      "discovery": "152×294",
+      "collapsedNavigation": "64px, 8 icons"
+    },
+    "limits": [
+      "菜单/字段定义保留不等于原生产后台全量验收。",
+      "保存、预览、发布、媒体均为本地原型行为；没有真实接口、生成或扣费。",
+      "未确认的价格继承、额度优先级、首购/订阅叠加、暂不可播计价、厂商协议继续保留原行为。"
+    ]
+  }
+}
