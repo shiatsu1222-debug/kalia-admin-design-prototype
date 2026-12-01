@@ -4,18 +4,18 @@
 
 原型使用虚构演示数据，支持浏览器本地保存。页面不连接生产后台；分享链接不包含本地修改或上传图片。
 
-各入口已补充具体字段、示例记录、分组配置和适用的详情操作。经营概览为指标看板，功能地图另设入口。完整页面对照及边界见 [PROTOTYPE-COVERAGE.md](PROTOTYPE-COVERAGE.md)。
+各入口已补充具体字段、示例记录、分组配置和适用的详情操作。当前版本按原后台截图对齐卡片与表单尺寸，清理占空间的说明文案，并使用空白媒体占位。开发尺寸与详细结构见 [REFERENCE-LAYOUT.md](REFERENCE-LAYOUT.md)，完整页面范围见 [PROTOTYPE-COVERAGE.md](PROTOTYPE-COVERAGE.md)。
 
 ## 在线查看
 
-- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=full1#/workspace?module=overview)
-- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=full1#/workspace?module=discovery)
-- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=full1#/workspace?module=templates)
-- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=full1#/workspace?module=support)
+- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=reference1#/workspace?module=overview)
+- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=reference1#/workspace?module=discovery)
+- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=reference1#/tools?tool=templates)
+- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=reference1#/workspace?module=support)
 
-- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=series2#/series)
+- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=reference1#/series)
 
-- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=full1#/workspace?module=map)
+- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=reference1#/workspace?module=map)
 - [角色编辑](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/characters?edit=celia&tab=base)
 - [交易详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/orders?order=DEMO-1024)
 - [创作工具配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/tools?tool=video&tab=generation)
@@ -37,11 +37,11 @@ npm run dev
 - 经营概览默认隐藏二级菜单，只保留业务分区栏，为主区域释放空间；选择分区时显示对应菜单。Ctrl/Cmd K 可临时打开全站搜索，Esc 退出搜索后恢复简洁布局。
 - 支持按名称/分组/业务关键词搜索、Ctrl/Cmd K 快捷搜索；直接打开页面时自动定位所属分区。手机使用带关闭按钮、Esc 关闭与键盘焦点保护的导航抽屉。
 - 所有菜单已补充详细页面。新页面本地配置保存在 `kalia-workspaces-v1`，已有角色/工具/剧集的本地配置保留；本地操作审计可查看配置前后变更。
-- `#/characters?edit=celia&tab=base`：角色编辑、四组配置、持续预览、变更核对与未保存提醒。
+- `#/characters?edit=celia&tab=base`：角色编辑弹窗、顶部四组配置、按需预览、变更核对与未保存提醒。
 - `#/orders?order=DEMO-1024`：交易、外部实收、权益交付、用户上下文与事件时间线。
 - `#/tools?tool=video&tab=generation`：六类工具导航、生成与价格、素材选项、局部保存。
 
-- `#/series?edit=city&tab=episodes`：剧集详情与五组配置，分集新增/编辑/移除、导入核对、整季价格、草稿与发布快照、发布检查及预览。旧入口 `#/workspace?module=series` 自动转入列表。
+- `#/series?edit=city&tab=episodes`：剧集两标签编辑弹窗，资料内含四个分组；分集新增/编辑/移除、导入核对、整季价格、草稿与发布快照、发布检查及预览。旧入口 `#/workspace?module=series` 自动转入列表。
 - 剧集的修改单独保存在 `kalia-series-prototype-v1`，不覆盖已有角色与工具配置；评审指南可以恢复所有演示数据。
 - 批量导入仅核对本地文件名和集号，不上传媒体、不执行转码。前台预览使用示例视频占位。新建或修改的内容不会随分享链接传给其他浏览器。
 
