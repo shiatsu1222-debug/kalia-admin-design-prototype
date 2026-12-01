@@ -209,3 +209,23 @@ body[data-reference-page=templates] .ws-media-grid p,body[data-reference-page=to
 .ref-series-editor input:not([type=checkbox]):not([type=file]),.ref-series-editor select{height:32px!important;min-height:32px!important;padding:5px 11px;font-size:14px}
 @media(max-width:1000px){.ref-acquisition>.ws-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:800px){.ref-activity-charts{grid-template-columns:1fr}.ref-acquisition{padding:0 14px 14px}.ref-acquisition>.ws-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Explicit outlines make empty prototype regions readable without content. */
+:root{--bg:#f2f4f7;--line:#bdc7d4;--frame:#8290a3;--panel-frame:#b4bfcd;--media-fill:#e6ebf1}
+.surface{border-color:var(--panel-frame)}
+.ws-settings-section,.ref-series-editor .ref-series-section,.ws-bindings article,.series-price-card{border-color:var(--panel-frame)}
+.ws-media-grid>article,.ref-channel-grid>article,.ref-portrait-grid>article,.option-card{border:1px solid var(--frame);box-shadow:0 1px 2px #2433490d}
+body[data-reference-page] .ws-media-grid article>img,body[data-reference-page] .ws-media-grid .ref-empty-media{background:var(--media-fill)}
+.ws-media-grid article>img+div,.ref-empty-card-footer{border-top:1px solid #a7b3c3;background:#fff}
+.ref-empty-card-footer>span{background:#c6cfdb}
+.ref-empty-card-footer>span+span{background:#d4dce6}
+.ref-rank{background:#637187;color:#fff}
+.ws-metrics.ref-core-metrics article,.ws-metrics.ref-activity-metrics article,.ws-metrics.ref-payment-metrics article,.ref-acquisition>.ws-metrics article{border:1px solid #a7b3c3;background:#fff}
+.tools-nav{background:#e6ebf1;border-color:var(--panel-frame)}
+.tools-nav button{border-color:var(--frame)}
+.field input:not([type=checkbox]),.field select,.field textarea,.ws-page :is(input,textarea,select):not([type=checkbox]):not([type=file]),.ws-dialog :is(input,textarea,select):not([type=checkbox]):not([type=file]),.ref-series-editor input:not([type=checkbox]):not([type=file]),.ref-series-editor select{border-color:var(--frame)}
+.button:not(.primary):not(.ghost){border-color:#9aa7b8}
+.ws-tabs,.ws-subtabs,.ref-top-editor-tabs{border-bottom-color:#a7b3c3}
+.ws-tabs [aria-selected=true],.ws-subtabs [aria-pressed=true]{border-bottom-color:var(--brand)}
+.ws-media-grid article:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+@media(hover:hover){.ws-media-grid>article:hover{border-color:#53667f;box-shadow:0 2px 6px #2433491a}}
