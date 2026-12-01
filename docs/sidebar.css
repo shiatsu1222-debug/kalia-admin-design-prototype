@@ -111,3 +111,30 @@
 @media(max-width:1190px){.navigation-map{grid-template-columns:repeat(2,minmax(0,1fr))}.navigation-totals{gap:18px}.navigation-intro{padding:23px}.module-preview-grid{gap:16px}}
 @media(max-width:800px){.navigation-intro{flex-wrap:wrap;gap:17px;padding:21px}.navigation-intro h2{font-size:20px}.navigation-intro p{font-size:13px}.navigation-totals{padding-left:0;gap:40px}.navigation-totals b{font-size:24px}.navigation-map-group{padding:18px}.module-preview-grid{grid-template-columns:1fr}.interactive-examples>div:last-child{grid-template-columns:1fr}.module-location{flex-wrap:wrap;font-size:12px;padding:14px}.module-location small{display:none}.module-tasks{font-size:14px}}
 @media(max-width:560px){.navigation-map{grid-template-columns:1fr}.navigation-map-group>p{min-height:0}.module-location{gap:8px}.module-location b{font-size:12px}}
+
+/* Compact navigation: direct page links stay available while labels are hidden. */
+.sidebar.sidebar-v3{grid-template-rows:70px minmax(0,1fr) 48px}
+.nav-collapse-toggle{grid-column:1/-1;grid-row:3;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:48px;background:#fff;border:0;border-top:1px solid #dfe5ed;color:#56667e;font-size:13px}
+.nav-collapse-toggle:hover{background:#f0f4fa;color:#3056d3}
+.nav-collapse-toggle .icon{width:19px;height:19px}
+.overview-nav-collapsed .nav-collapse-toggle>span{display:none}
+.nav-icon-pages{display:none}
+.nav-icon-pages[hidden],.nav-domains[hidden]{display:none}
+.nav-icon-tooltip{position:fixed;z-index:30;padding:7px 11px;border-radius:5px;background:#26364d;color:#fff;font-size:13px;line-height:20px;pointer-events:none;box-shadow:0 3px 10px #15223820;white-space:nowrap}
+@media(min-width:801px){
+  body.nav-icons-only{--sidebar:64px}
+  .nav-icons-only .sidebar.sidebar-v3{grid-template-columns:minmax(0,1fr);width:64px}
+  .nav-icons-only .sidebar-v3 .brand{justify-content:center;padding:0}
+  .nav-icons-only .sidebar-v3 .brand>span,.nav-icons-only .nav-collapse-toggle>span{display:none}
+  .nav-icons-only .nav-collapse-toggle .icon{transform:rotate(180deg)}
+  .nav-icons-only .nav-icon-pages:not([hidden]){display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:9px 8px;background:#f5f7fb;grid-column:1;grid-row:2}
+  .nav-icon-group{display:grid;gap:3px;padding-top:8px;border-top:1px solid #dbe2ec;flex-shrink:0}
+  .nav-icon-link{display:flex;justify-content:center;align-items:center;min-height:40px;width:100%;border-radius:6px;color:#5b6b82;flex-shrink:0;position:relative}
+  .nav-icon-link>.icon{height:20px;width:20px;stroke-width:1.7}
+  .nav-icon-link:hover{color:#3056d3;background:#e9eef7;text-decoration:none}
+  .nav-icon-link.active{color:#3056d3;background:#dfe8ff}
+  .nav-icon-link.active:before{content:'';width:3px;height:18px;background:#4263e5;position:absolute;left:0;top:11px;border-radius:3px}
+  .nav-icons-only .nav-panel:not([hidden]){position:fixed;left:64px;top:70px;bottom:0;width:250px;background:#fff;border:1px solid #bdc7d4;box-shadow:8px 0 24px #2433491a;z-index:10}
+  .nav-icons-only .sidebar-v3 .brand{grid-row:1}
+}
+@media(max-width:800px){.sidebar.sidebar-v3{grid-template-rows:62px minmax(0,1fr)}.nav-collapse-toggle{display:none}.nav-icon-pages{display:none!important}}
