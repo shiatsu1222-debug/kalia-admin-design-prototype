@@ -1,0 +1,144 @@
+{
+  "version": "details1",
+  "date": "2026-12-01",
+  "scope": "本轮已确认的六类缺项，非原后台全量验收",
+  "prototypeOnly": true,
+  "primaryNavigationUnchanged": true,
+  "groups": [
+    {
+      "page": "角色直播",
+      "target": "#/characters?edit=celia&tab=live",
+      "status": "已补齐已采集结构",
+      "subtabs": [
+        "基本设置",
+        "直播素材",
+        "评论与接话",
+        "公开礼物",
+        "心动值与互动",
+        "气氛话术",
+        "私密房配置",
+        "关联剧集",
+        "直播操作"
+      ],
+      "controls": [
+        "待机/打字/背景音乐列表与引用",
+        "免费评论/价格/冷却/接话规格",
+        "公开礼物启停与增删改",
+        "心动目标、提示、增长和间隔",
+        "话术增删改与逐行导入",
+        "私密房开关",
+        "剧集多选关联/解除",
+        "关闭直播与操作记录"
+      ],
+      "evidence": [
+        "80-live-base",
+        "81-live-media",
+        "82-live-comments",
+        "83-live-public-gifts",
+        "84-live-heart",
+        "85-live-atmosphere",
+        "86-private-room",
+        "87-live-series",
+        "88-live-operations"
+      ],
+      "pending": [
+        "私密房开启后的计费和礼物细项未采集，不预设参数"
+      ]
+    },
+    {
+      "page": "角色相册",
+      "target": "#/characters?edit=celia&tab=media",
+      "status": "已补齐原型",
+      "controls": [
+        "搜索/类型/状态筛选",
+        "新增图片/视频",
+        "编辑/删除/批选素材/删除所选",
+        "独立分页"
+      ],
+      "evidence": [
+        "dialog-role-tab-1"
+      ]
+    },
+    {
+      "page": "角色基础与聊天",
+      "target": "#/characters?edit=celia&tab=base",
+      "status": "已补齐本次确认字段",
+      "controls": [
+        "职业/外貌/徽标",
+        "点赞和关注基数",
+        "整角解锁折扣/封顶",
+        "头像/桌面/移动展示图",
+        "角色故事/说话方式/电脑和手机背景/开场视频"
+      ],
+      "evidence": [
+        "dialog-role",
+        "dialog-role-tab-1-tab-2"
+      ]
+    },
+    {
+      "page": "模板",
+      "target": "#/tools?tool=templates",
+      "status": "已补齐原型",
+      "controls": [
+        "全选本页/筛选前100项",
+        "启用停用/目录可见性批改",
+        "封面排序JSON导入校验/预览/确认",
+        "目录前台预览",
+        "封面/预览/原素材/双人各时长原片的替换改名移除",
+        "0.2秒封面帧占位"
+      ],
+      "evidence": [
+        "main-05",
+        "dialog-template-tab-1",
+        "dialog-template-tab-1-tab-2"
+      ],
+      "boundaries": [
+        "文件仅记录名称/类型/大小，不上传；不执行真实截帧",
+        "JSON格式为原型导入约定，不代表已核实原后台导入接口格式"
+      ]
+    },
+    {
+      "page": "用户资产与会员",
+      "target": "#/workspace?module=users",
+      "status": "已补齐原型",
+      "controls": [
+        "会员状态/期限/人工赠送/购买期限",
+        "额度列表",
+        "内容权益状态/资源筛选/分页",
+        "账本变动类型筛选/分页/明细",
+        "金币/额度/权益独立调整",
+        "会员赠送/延长/撤销赠送",
+        "原因/确认/审计"
+      ],
+      "evidence": [
+        "57-user-assets",
+        "62-wallet-adjust",
+        "dialog-user-tab-1"
+      ],
+      "boundaries": [
+        "会员与资产操作规则为本地演示，不执行正式权益服务"
+      ]
+    },
+    {
+      "page": "管理员",
+      "target": "#/workspace?module=admins",
+      "status": "已补齐原型",
+      "controls": [
+        "记录选择/全选本页",
+        "批量删除",
+        "部门转移",
+        "变更原因/最终确认/审计"
+      ],
+      "evidence": [
+        "main-30",
+        "30-admins"
+      ]
+    }
+  ],
+  "verification": {
+    "flows": "保存、取消、切换标签、刷新、本地事务、390px布局",
+    "scope": "新增六类流程和既有导航/配置回归",
+    "notClaimed": "未给出原后台逐字段全量覆盖率"
+  },
+  "privacy": "只有结构、字段与合成示例；不包含原后台用户记录、原图、凭据"
+}

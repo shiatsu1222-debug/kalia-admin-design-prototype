@@ -8,16 +8,18 @@
 
 本轮配置修复的字段归属、保存范围、显示条件与原后台采集记录索引见 [CONFIGURATION-MAPPING.json](CONFIGURATION-MAPPING.json)。模型、规格和价格的公共关系由 `docs/configuration.js` 维护。
 
+本轮（details1）补齐角色直播九组子配置、相册增删改与批选、角色展示/解锁/背景字段、模板批量操作和素材维护、用户权益/账本与管理员批量操作。范围与仍待核对项见 [DETAIL-COMPLETION-COVERAGE.json](DETAIL-COMPLETION-COVERAGE.json)；不宣称原后台全部功能已完成验收。
+
 ## 在线查看
 
-- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=config6#/workspace?module=overview)
-- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=config6#/workspace?module=discovery)
-- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=config6#/tools?tool=templates)
-- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=config6#/workspace?module=support)
+- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/workspace?module=overview)
+- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/workspace?module=discovery)
+- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/tools?tool=templates)
+- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/workspace?module=support)
 
-- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=config6#/series)
+- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/series)
 
-- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=config6#/workspace?module=map)
+- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details1#/workspace?module=map)
 - [角色编辑](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/characters?edit=celia&tab=base)
 - [交易详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/orders?order=DEMO-1024)
 - [创作工具配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/tools?tool=video&tab=generation)

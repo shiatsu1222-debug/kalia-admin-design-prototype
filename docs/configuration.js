@@ -130,7 +130,7 @@ window.KaliaConfiguration=(()=>{
     if(id==='templates'){
       const video=row.type==='视频',duration=video&&row.faceMode==='双人'&&row.usage!=='混剪';
       fields=fields.filter(field=>{const n=field.key.match(/^(?:duration|price|spec|method|source)(5|10|15)$/)?.[1];if(n)return duration&&(field.key.startsWith('duration')||row['duration'+n]!==false);return field.key!=='motion'||video&&row.method==='视频参考生成'});
-      fields.forEach(field=>{if(field.key==='model')field.options=optionsWithCurrent(models(db).filter(m=>(video?['视频生成','换脸']:['图片编辑']).includes(m.capability)&&m.status!=='已停用').map(m=>m.name),row.model);if(field.key==='spec')field.options=optionsWithCurrent(allSpecs(db).filter(s=>s.model===row.model&&s.status!=='已停用').map(s=>s.name),row.spec);if(field.key==='method')field.options=optionsWithCurrent(video?['模板换脸','视频参考生成']:['图片编辑'],row.method)});
+      fields.forEach(field=>{if(['cover','preview','source'].includes(field.key)||/^source(5|10|15)$/.test(field.key)){field.options=[['','未选择'],...(field.options||[])];}if(field.key==='model')field.options=optionsWithCurrent(models(db).filter(m=>(video?['视频生成','换脸']:['图片编辑']).includes(m.capability)&&m.status!=='已停用').map(m=>m.name),row.model);if(field.key==='spec')field.options=optionsWithCurrent(allSpecs(db).filter(s=>s.model===row.model&&s.status!=='已停用').map(s=>s.name),row.spec);if(field.key==='method')field.options=optionsWithCurrent(video?['模板换脸','视频参考生成']:['图片编辑'],row.method)});
     }
     if(id==='discovery'&&view.id==='banners'&&!['剧集详情','角色主页'].includes(row.target))fields=fields.filter(field=>field.key!=='targetId');
     return fields;
