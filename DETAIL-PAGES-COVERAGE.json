@@ -1,0 +1,184 @@
+{
+  "version": "detailpages1",
+  "baseline": "648a0678168f56918a329f0f3deb1fac4d731231",
+  "navigation": {
+    "primaryIcons": 8,
+    "maxLevels": 2,
+    "workspaces": 21,
+    "originalFeatures": 33
+  },
+  "pages": [
+    {
+      "page": "角色中心",
+      "container": "dialog → 主内容区独立详情",
+      "layout": "四个顶部标签；直播五个折叠分区取代第二层标签；图片区域带明确边框",
+      "saveScope": "当前角色统一保存；保存后停留当前角色；返回保持筛选"
+    },
+    {
+      "page": "模板详情",
+      "container": "dialog → 主内容区独立详情",
+      "layout": "生成/输出/售价三组；继承或单独售价；素材标签直接展示文件入口",
+      "saveScope": "当前模板记录；原图片/视频/双人时长/仅预览分支保留"
+    },
+    {
+      "page": "剧集与分集",
+      "container": "移除 reference-layout 的旧弹窗搬运",
+      "layout": "三标签；主内容区就地分集编辑；统一两列表单与上传边界",
+      "saveScope": "应用分集、保存草稿、发布仍独立"
+    },
+    {
+      "page": "模型与规格",
+      "container": "dialog → 主内容区独立详情",
+      "layout": "生成/计费/运行/引用四标签及分享参数",
+      "saveScope": "生成与计费分开保存；身份变更先保存后改计费的原约束保留"
+    },
+    {
+      "page": "商品",
+      "container": "dialog → 主内容区独立详情",
+      "layout": "商品售价、到账权益、展示发布分区；低频设置折叠",
+      "saveScope": "当前商品；实际权益核对保留"
+    },
+    {
+      "page": "创作工具、规则、支付、邮件",
+      "container": "保留当前任务页",
+      "layout": "统一分区边框、上传区域、就近保存；沿用现有独立规则组和语言预览",
+      "saveScope": "工具/规则组/收银台/邮件语言各自独立"
+    },
+    {
+      "page": "翻译",
+      "container": "保留字段校对抽屉",
+      "layout": "桌面原文与目标译文并排；窄屏顺排；版本语言工具栏固定",
+      "saveScope": "当前对象/版本/字段/语言；人工锁定、重试保留"
+    },
+    {
+      "page": "用户、订单、任务、日志、审核",
+      "container": "保留记录抽屉或工作台",
+      "layout": "任务/流程状态提前；原始请求响应继续折叠；客服继续会话工作台",
+      "saveScope": "查询与调账、复核等动作保持独立"
+    }
+  ],
+  "fieldComparisons": [
+    {
+      "name": "角色资料",
+      "before": 18,
+      "after": 18,
+      "missing": []
+    },
+    {
+      "name": "角色照片",
+      "before": 6,
+      "after": 6,
+      "missing": []
+    },
+    {
+      "name": "角色聊天",
+      "before": 12,
+      "after": 12,
+      "missing": []
+    },
+    {
+      "name": "角色直播",
+      "before": 25,
+      "after": 25,
+      "missing": []
+    },
+    {
+      "name": "剧集",
+      "before": 14,
+      "after": 14,
+      "missing": []
+    },
+    {
+      "name": "工具 wizard",
+      "before": 17,
+      "after": 17,
+      "missing": []
+    },
+    {
+      "name": "工具 photo",
+      "before": 10,
+      "after": 10,
+      "missing": []
+    },
+    {
+      "name": "工具 video",
+      "before": 15,
+      "after": 15,
+      "missing": []
+    },
+    {
+      "name": "工具 eraser",
+      "before": 10,
+      "after": 10,
+      "missing": []
+    },
+    {
+      "name": "工具 mix",
+      "before": 13,
+      "after": 13,
+      "missing": []
+    },
+    {
+      "name": "模板 face",
+      "before": 21,
+      "after": 24,
+      "missing": []
+    },
+    {
+      "name": "模板 couple",
+      "before": 31,
+      "after": 37,
+      "missing": []
+    },
+    {
+      "name": "模板 mix",
+      "before": 21,
+      "after": 24,
+      "missing": []
+    },
+    {
+      "name": "商品 coins",
+      "before": 9,
+      "after": 9,
+      "missing": []
+    },
+    {
+      "name": "商品 members",
+      "before": 12,
+      "after": 12,
+      "missing": []
+    },
+    {
+      "name": "商品 firstbuy",
+      "before": 12,
+      "after": 12,
+      "missing": []
+    },
+    {
+      "name": "商品 passes",
+      "before": 8,
+      "after": 8,
+      "missing": []
+    },
+    {
+      "name": "规格",
+      "before": 26,
+      "after": 26,
+      "missing": []
+    }
+  ],
+  "checks": {
+    "syntax": "pass",
+    "mainFlows": 17,
+    "edgesAndPermissions": 8,
+    "originalEntryRoutes": 33,
+    "viewports": [
+      "1440x1000",
+      "390x844"
+    ]
+  },
+  "boundaries": [
+    "Field comparison is against images3 prototype, not a new production audit.",
+    "Original backend rules and real API integration remain outside this UI prototype validation."
+  ]
+}

@@ -77,16 +77,19 @@ window.KaliaRoleDetails = (() => {
     '<details class="ops-group"><summary>聊天背景与开场媒体</summary>'+section('背景','<div class="form-grid">'+chatFields.slice(1).map(f=>field(f,d[f[0]])).join('')+'</div>')+chatMedia(role).replace('Send Photo 候选照片池','发送照片候选池')+(d.openingMedia?'<details class="ops-group"><summary>旧版开场媒体</summary>'+field(['openingMedia','旧版开场循环视频','media'],d.openingMedia)+'</details>':'')+'</details>';}
   function privateGiftCatalogue(role){const d=role.details;return '<div class="detail-toolbar">'+b('补齐内置私密礼物','builtin-private')+'</div>'+table(['私密礼物','私密加价（金币）','专属动作视频','操作'],d.privateGifts.map(r=>[e(r.name),e(r.price),e(r.media||'未配置视频'),b('编辑','edit-record','data-kind="privateGifts" data-id="'+e(r.id)+'"')]));}
   function more(role){return '<details class="ops-group ops-more" '+(ui.live==='operations'?'open':'')+'><summary>更多操作与记录</summary>'+liveBody(role,'operations')+'</details>';}
-  function live(role){const groups=[['basic','基本与关联'],['media','直播素材'],['comments','互动规则'],['gifts','礼物'],['private','私密房']],active=['series','operations'].includes(ui.live)?'basic':['heart','atmosphere'].includes(ui.live)?'comments':ui.live;
-    let body='';
-    if(active==='basic')body=section('基本设置',liveBody(role,'basic'))+section('关联剧集',liveBody(role,'series'));
-    if(active==='media')body=section('直播素材',liveBody(role,'media'));
-    if(active==='comments')body=section('评论与接话',liveBody(role,'comments'))+'<details class="ops-group" '+(ui.live==='heart'?'open':'')+'><summary>心动、目标与互动</summary>'+liveBody(role,'heart')+'</details><details class="ops-group" '+(ui.live==='atmosphere'?'open':'')+'><summary>气氛话术目录</summary>'+liveBody(role,'atmosphere')+'</details>';
-    if(active==='gifts')body='<div class="detail-subtabs" aria-label="礼物用途">'+[['public','公开礼物'],['private','私密礼物']].map(([id,label])=>b(label,'gift-kind','data-value="'+id+'" aria-pressed="'+((ui.giftKind||'public')===id)+'"',((ui.giftKind||'public')===id?'primary ':'')+'small')).join('')+'</div>'+section(ui.giftKind==='private'?'私密礼物':'公开礼物',ui.giftKind==='private'?privateGiftCatalogue(role):liveBody(role,'gifts'));
-    if(active==='private')body=section('私密房',liveBody(role,'private'));
-    return '<div class="detail-live-heading"><h3>直播配置</h3>'+api.switchLine('允许直播','','live',role.live)+'</div><div class="detail-subtabs" role="tablist" aria-label="直播配置">'+groups.map(([id,label])=>b(label,'live-tab','data-tab="'+id+'" role="tab" aria-selected="'+(active===id)+'"',active===id?'primary small':'small')).join('')+'</div>'+body;
+  function live(role){
+    const active=['series','operations'].includes(ui.live)?'basic':['heart','atmosphere'].includes(ui.live)?'comments':ui.live==='gifts'&&ui.giftKind==='private'?'private':ui.live;
+    const groups=[
+      ['basic','基本与关联',section('基本设置',liveBody(role,'basic'))+section('关联剧集',liveBody(role,'series'))],
+      ['media','直播素材',liveBody(role,'media')],
+      ['comments','评论、心动与话术',section('评论与接话',liveBody(role,'comments'))+'<details class="ops-group" '+(ui.live==='heart'?'open':'')+'><summary>心动、目标与互动</summary>'+liveBody(role,'heart')+'</details><details class="ops-group" '+(ui.live==='atmosphere'?'open':'')+'><summary>气氛话术</summary>'+liveBody(role,'atmosphere')+'</details>'],
+      ['gifts','公开礼物',liveBody(role,'gifts')],
+      ['private','私密房与私密礼物',liveBody(role,'private')+'<details class="ops-group"><summary>私密礼物目录</summary>'+privateGiftCatalogue(role)+'</details>']
+    ];
+    return '<div class="detail-live-heading"><h3>直播配置</h3>'+api.switchLine('允许直播','','live',role.live)+'</div>'+groups.map(([id,label,body])=>'<details class="ops-group dp-live-group" data-dp-live="'+id+'" '+(active===id?'open':'')+'><summary>'+label+'</summary><div>'+body+'</div></details>').join('');
   }
 
+  document.addEventListener('toggle',event=>{const panel=event.target;if(panel.dataset?.dpLive&&panel.open){ui.live=panel.dataset.dpLive;api?.setQuery({live:ui.live});}},true);
   function definitions(kind){if(kind==='album')return [['name','名称','text'],['type','媒体类型','select',['图片','视频']],['media','素材引用','media'],['previewOnly','仅供视频锁定预览','checkbox'],['free','免费观看','checkbox'],['likes','展示点赞基数（可选）','number'],['price','解锁价格（金币）','number'],['sort','展示顺序','number'],['status','生效状态','select',['已启用','已停用']]];if(kind==='liveMedia')return [['name','名称','text'],['type','用途','select',['待机','打字接话','背景音乐']],['media','素材引用','media'],['sort','展示顺序','number']];if(kind==='privateGifts')return [['name','私密礼物名称','text'],['price','私密加价（金币，0表示免费）','number'],['media','专属动作视频','media'],['transition','动作过渡时间（秒）','number',null,0,1.2,.1]];if(kind==='gifts')return [['name','礼物名称','text'],['price','价格（金币）','number'],['icon','礼物图标','media'],['media','触发动作视频','media'],['transition','动作过渡时间（秒）','number',null,0,1.2,.1],['enabled','启用礼物','checkbox']];return [['group','话术分类','select',[['entry','入场话术'],['idle','待机话术'],['interaction','互动话术'],['unassigned','待归类（旧配置）']]],['nickname','昵称','text'],['text','话术内容','textarea']];}
   function openRecord(kind,id,type){const role=api.getDraft(),row=role.details[kind].find(row=>row.id===id);pending={kind,row:clone(row||{id:'DEMO-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),name:'',type:type||'图片',price:0,sort:(role.details[kind].length+1)*10,status:'已启用',media:'',icon:'',enabled:true,nickname:'演示观众',text:''})};if(kind==='album'&&pending.row.free===undefined)pending.row.free=Number(pending.row.price||0)===0;if(kind==='phrases')pending.row.group=pending.row.group||(row?'unassigned':ui.phraseType);pendingOriginal=clone(pending);api.showAux(row?'编辑配置':'新增配置',`<form id="rd-record-form"><div class="form-grid">${definitions(kind).map(def=>field(def,pending.row[def[0]],'record')).join('')}</div><p class="detail-error" id="rd-error" role="alert"></p><div class="actions">${b('取消','cancel-pending')}<button class="button primary" type="submit">应用到角色草稿</button></div></form>`);}
   function dirty(){return !!pending&&!same(pending,pendingOriginal);}
@@ -105,7 +108,7 @@ window.KaliaRoleDetails = (() => {
     if(a==='pool-move'){const list=d.sendPhotoIds||[],i=list.indexOf(id),j=i+Number(el.dataset.direction);if(i>=0&&j>=0&&j<list.length)[list[i],list[j]]=[list[j],list[i]];changed();}
     if(a==='clear-opener'){d.openerAlbumId='';d.openerUpload='';delete d.openerFile;changed();}
     if(a==='opener-preview')preview(d.openingSource==='album'?d.album.find(x=>x.id===d.openerAlbumId)?.media:d.openerUpload);
-    if(a==='gift-kind'){ui.giftKind=el.dataset.value;ui.live='gifts';api.setQuery({live:'gifts'});api.render();}
+    if(a==='gift-kind'){ui.giftKind=el.dataset.value;ui.live=ui.giftKind==='private'?'private':'gifts';api.setQuery({live:ui.live});api.render();}
     if(a==='live-tab'){ui.live=el.dataset.tab;api.setQuery({live:ui.live});api.render();}
     if(a==='new-record'||a==='edit-record')openRecord(kind,id,el.dataset.type);
     if(a==='cancel-pending')cancelPending();

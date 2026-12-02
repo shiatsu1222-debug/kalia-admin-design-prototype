@@ -50,7 +50,7 @@ window.KaliaDetailExperience=(()=>{
   }
   function entityFromLink(link){
     if(link.closest('#editor-dialog')){const row=app.snapshot().roleDraft;return row?{key:'role:'+row.id,version:'draft',name:row.name,description:row.bio||'',business:'角色',source:'简体中文',persisted:app.characters().some(saved=>saved.id===row.id)}:null;}
-    if(link.closest('#reference-series-editor')){const state=app.series.snapshot();if(!state.draft)return null;return {key:'series:'+state.id,version:state.id==='city'?'live':'draft',name:state.draft.title,description:state.draft.description||'',business:'剧集',source:'简体中文',persisted:!!app.series.contentSource(state.id,'draft')};}
+    if(link.closest('#reference-series-editor,.series-detail')){const state=app.series.snapshot();if(!state.draft)return null;return {key:'series:'+state.id,version:state.id==='city'?'live':'draft',name:state.draft.title,description:state.draft.description||'',business:'剧集',source:'简体中文',persisted:!!app.series.contentSource(state.id,'draft')};}
     if(link.closest('#ws-dialog')&&api.state().id==='store'){const state=api.state(),row=state.modal;return row?{key:'product:'+state.tab+':'+row.id,version:row.status==='已上线'?'live':'draft',name:row.name,description:row.rights||'',business:'商品',source:'简体中文',persisted:!row.new}:null;}return null;
   }
   function resolveSource(key,version){
@@ -125,7 +125,7 @@ window.KaliaDetailExperience=(()=>{
     for(const control of root.querySelectorAll('input[readonly],textarea[readonly]')){const field=control.closest('.field');if(field)field.classList.add('dx-readonly');}
   }
   function sectionNavigation(root){
-    if(!root||root.querySelector(':scope>.dx-section-nav'))return;
+    if(!root||window.KaliaDetailPages||root.querySelector(':scope>.dx-section-nav'))return;
     const headingSelector=':scope>h3,:scope>summary,:scope>.detail-section-head h3,:scope>.series-section-head h3';
     const candidates=[...root.querySelectorAll('.ops-section,.detail-section,details.ops-group')].filter(node=>{let parent=node.parentElement;while(parent&&parent!==root){if(parent.matches('.ops-section,.detail-section,details.ops-group'))return false;parent=parent.parentElement;}return !!node.querySelector(headingSelector);});
     if(candidates.length<3)return;const nav=document.createElement('nav');nav.className='dx-section-nav';nav.setAttribute('aria-label','详情分区定位');

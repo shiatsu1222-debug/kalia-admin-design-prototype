@@ -68,7 +68,7 @@ window.KaliaReferenceLayout={controlHeight:32,tableRowHeight:62,mediaWidth:152,m
   function dialogs(){
     const editor=$('#editor-dialog');if(editor){editor.classList.add('ref-role-editor');const nav=$('.editor-nav',editor),layout=$('.editor-layout',editor);if(nav&&layout&&!nav.classList.contains('ref-top-editor-tabs')){nav.classList.add('ref-top-editor-tabs');layout.before(nav);nav.querySelector('.editor-nav-label')?.remove()}}
     document.querySelectorAll('.ws-dialog,.series-dialog,.aux-dialog').forEach(dialog=>dialog.classList.add('ref-dialog'));
-    const detail=$('#main .series-detail');const previous=$('#reference-series-editor');if(!detail&&previous&&!previous.open)previous.replaceChildren();if(detail){
+    const detail=$('#main .series-detail');if(window.KaliaDetailPages&&detail)return;const previous=$('#reference-series-editor');if(!detail&&previous&&!previous.open)previous.replaceChildren();if(detail){
       let dialog=$('#reference-series-editor');if(!dialog){dialog=document.createElement('dialog');dialog.id='reference-series-editor';dialog.className='ref-series-editor';dialog.setAttribute('aria-label','剧集资料与分集管理');dialog.addEventListener('cancel',event=>{event.preventDefault();(dialog.querySelector('#series-episode-inline [data-series-action="close-dialog"]')||dialog.querySelector('.series-back'))?.click()});document.body.append(dialog)}
       dialog.replaceChildren(detail);const back=$('.series-back',detail);if(back){back.textContent='关闭';back.setAttribute('aria-label','关闭剧集编辑')}
       const main=$('#main');const backdrop=document.createElement('section');backdrop.className='surface ref-series-backdrop';backdrop.innerHTML='<h1>剧集与单集</h1><div class="ref-backdrop-filters"></div><div class="ref-backdrop-table">'+Array.from({length:8},()=>'<div></div>').join('')+'</div>';main.append(backdrop);if(!dialog.open)dialog.showModal();
@@ -79,7 +79,7 @@ window.KaliaReferenceLayout={controlHeight:32,tableRowHeight:62,mediaWidth:152,m
     try{
       const main=$('#main'),id=pageId();document.body.dataset.referencePage=id;
       if(main){main.dataset.referencePage=id;clean(main);lists(main,id);if(id==='discovery')discovery(main);if(id==='overview')overview(main);reports(main,id);}
-      document.querySelectorAll('dialog').forEach(clean);dialogs();window.KaliaCenters?.decorate();window.KaliaDetailExperience?.decorate();
+      document.querySelectorAll('dialog').forEach(clean);dialogs();window.KaliaCenters?.decorate();window.KaliaDetailExperience?.decorate();window.KaliaDetailPages?.refresh();
     }finally{observer.observe(document.body,{subtree:true,childList:true})}
   }
   observer=new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(apply)}});window.KaliaReferenceLayout.refresh=apply;apply();

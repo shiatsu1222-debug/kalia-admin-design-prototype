@@ -22,8 +22,8 @@ window.KaliaOperations=(()=>{
   function rowFields(fields,draw,s){let groups=specs[s.id];
     if(s.id==='providers')groups=s.tab==='providers'?[['服务商',['name','type','status']],['连接设置',['endpoint','timeout','reason'],true],['访问凭据',['apiKey'],true]]:s.tab==='models'?[['模型',['name','provider','capability','status']],['上游标识',['modelId'],true],['输入约束与字段映射',['inputConstraints'],true]]:[['规格',['name','model','status']],['输出设置',['duration','resolution','ratio','generationParameters']],['运行与交付',['requestTimeout','pollInterval','taskTimeout','responseSizeLimit','textReturnMode','delivery'],true],['兼容参数 JSON',['parameters'],true]];
     if(s.id==='templates'){
-      const current=['基础资料','生成与价格','素材与预览'][s.modalTab],subset=fields.filter(f=>f.group===current);
-      groups=s.modalTab===0?[['资料与展示',['name','type','faceMode','usage','character','sort','status','displayDuration']]]:s.modalTab===1?[['售价与条件',['overridePrice','price','memberOnly','chatFaceTarget','templateTiers']],['生成路线与专用规格',['model','method','spec','motion'],true]]:[['媒体与布局',['ratio','previewLayout']]];
+      const current=['基础资料','生成与价格','素材与预览'][s.modalTab];fields=fields.map(f=>['faceMode','ratio'].includes(f.key)&&!KaliaFieldCompletion.previewOnly(s.modal)?{...f,group:'生成与价格'}:f);const subset=fields.filter(f=>f.group===current);
+      groups=s.modalTab===0?[['资料与展示',['name','type','usage','character','sort','status','displayDuration']]]:s.modalTab===1?[['生成配置',['model','method','faceMode','spec','motion']],['输出设置',['ratio']],['模板售价与使用条件',['overridePrice','price','memberOnly','chatFaceTarget','templateTiers']]]:[['媒体与布局',['ratio','previewLayout']]];
       fields=subset;
     }
     if(!groups)return fields.map(draw).join('');
