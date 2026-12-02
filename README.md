@@ -1,6 +1,8 @@
 # Kalia 运营后台 · 交互原型
 
-覆盖全站 33 个后台入口的详细原型：经营指标、内容与素材、商品交易、用户客服、AI 配置、多语言、经营报表、流程日志和系统设置。
+当前版本 centers1：原 33 项后台功能整理为 21 个工作区，保留原功能编号、链接、字段和独立保存范围。内容包括经营指标、内容与素材、商品交易、用户客服、AI 配置、多语言、经营报表、流程日志和系统设置。
+
+本轮实际调整、保存边界与验证结果见 [CENTERS-HANDOFF.md](CENTERS-HANDOFF.md)，逐入口对应见 [CENTER-MAPPING.json](CENTER-MAPPING.json)。整合前的 ops1 已保存为独立可访问版本，使用隔离的浏览器存储。
 
 原型使用虚构演示数据，支持浏览器本地保存。页面不连接生产后台；分享链接不包含本地修改或上传图片。
 
@@ -14,14 +16,17 @@
 
 ## 在线查看
 
-- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/workspace?module=overview)
-- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/workspace?module=discovery)
-- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/tools?tool=templates)
-- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/workspace?module=support)
+- [整合前 ops1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/ops1/index.html#/workspace?module=overview)
 
-- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/series)
 
-- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=ops1#/workspace?module=map)
+- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/workspace?module=overview)
+- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/workspace?module=discovery)
+- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/tools?tool=templates)
+- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/workspace?module=support)
+
+- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/series)
+
+- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/workspace?module=map)
 - [角色编辑](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/characters?edit=celia&tab=base)
 - [交易详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/orders?order=DEMO-1024)
 - [创作工具配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/tools?tool=video&tab=generation)
@@ -38,7 +43,7 @@ npm run dev
 
 ## 主要入口
 
-- `#/workspace?module=overview`：经营指标看板。`#/workspace?module=map`：完整功能地图。经营概览独立置顶，32 个业务入口分为内容管理、创作与 AI、商品与交易、用户与客服、经营分析、运行日志、系统设置七组。
+- `#/workspace?module=overview`：经营指标看板。`#/workspace?module=map`：完整功能地图。经营概览独立置顶，其余 20 个工作区分为内容管理、创作与 AI、商品与交易、用户与客服、经营分析、运行日志、系统设置七组。原 33 个功能的权限编号与深链接继续保留。
 - 侧栏采用两栏导航：左栏始终展示七个业务分区，右栏显示所选分区的功能。切换分区不会离开当前编辑页，选择功能时才进入对应页面。
 - 桌面侧栏右上角的小图标用于收起 / 展开。收起为 64 px 图标栏，只保留经营概览和七个业务分区共 8 个图标；悬停或点击分区显示浮动页面菜单，方向键和 Enter 也可操作。切换页面不自动展开，刷新保留偏好，Ctrl/Cmd K 可临时搜索。手机继续使用完整抽屉菜单。
 - 经营概览默认隐藏二级菜单，只保留业务分区栏，为主区域释放空间；选择分区时显示对应菜单。Ctrl/Cmd K 可临时打开全站搜索，Esc 退出搜索后恢复简洁布局。

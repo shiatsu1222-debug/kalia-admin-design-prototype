@@ -1,0 +1,2 @@
+// Isolated history copy: edits cannot overwrite the current prototype.
+(()=>{const get=Storage.prototype.getItem,set=Storage.prototype.setItem,remove=Storage.prototype.removeItem;const scoped=key=>String(key).startsWith('kalia-')?'kalia-history-ops1-'+key:key;Storage.prototype.getItem=function(key){return get.call(this,scoped(key));};Storage.prototype.setItem=function(key,value){return set.call(this,scoped(key),value);};Storage.prototype.removeItem=function(key){return remove.call(this,scoped(key));};})();

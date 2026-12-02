@@ -1,0 +1,1018 @@
+{
+  "version": "centers1",
+  "date": "2026-12-02",
+  "baseline": "ops1",
+  "baselineCommit": "cd9364b117766784df3d2394224fd9fcb2be9f34",
+  "scope": "已实现的原型工作区与详情整合；保留原字段、链接、权限编号和独立保存范围",
+  "entryCount": {
+    "before": 33,
+    "after": 21
+  },
+  "groups": [
+    {
+      "name": "经营概览",
+      "pages": [
+        [
+          "overview",
+          "经营概览",
+          [
+            "overview"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "内容管理",
+      "pages": [
+        [
+          "discovery",
+          "发现页编排",
+          [
+            "discovery"
+          ]
+        ],
+        [
+          "characters",
+          "角色中心",
+          [
+            "characters"
+          ]
+        ],
+        [
+          "series",
+          "剧集与单集",
+          [
+            "series"
+          ]
+        ],
+        [
+          "assets",
+          "素材库",
+          [
+            "assets"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "创作与 AI",
+      "pages": [
+        [
+          "creation",
+          "创作配置",
+          [
+            "tools"
+          ]
+        ],
+        [
+          "bindings",
+          "AI业务设置",
+          [
+            "functions"
+          ]
+        ],
+        [
+          "model-center",
+          "模型与计费",
+          [
+            "providers",
+            "pricing"
+          ]
+        ],
+        [
+          "tasks",
+          "AI任务记录",
+          [
+            "jobs"
+          ]
+        ],
+        [
+          "translation",
+          "多语言内容",
+          [
+            "translation"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "商品与交易",
+      "pages": [
+        [
+          "products",
+          "商品管理",
+          [
+            "store"
+          ]
+        ],
+        [
+          "trade",
+          "交易与对账",
+          [
+            "orders",
+            "revenue"
+          ]
+        ],
+        [
+          "payments",
+          "支付配置",
+          [
+            "payments"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "用户与客服",
+      "pages": [
+        [
+          "users",
+          "用户中心",
+          [
+            "users",
+            "behaviors"
+          ]
+        ],
+        [
+          "support",
+          "在线客服",
+          [
+            "support"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "经营分析",
+      "pages": [
+        [
+          "analytics",
+          "分析中心",
+          [
+            "activity",
+            "transactions",
+            "generation-cost",
+            "publication",
+            "acquisition"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "运行日志",
+      "pages": [
+        [
+          "flows",
+          "流程日志",
+          [
+            "order-logs",
+            "upload-logs",
+            "ai-logs",
+            "work-logs",
+            "chat-logs"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "系统设置",
+      "pages": [
+        [
+          "rules",
+          "全站规则",
+          [
+            "rules"
+          ]
+        ],
+        [
+          "access",
+          "账号与权限",
+          [
+            "admins",
+            "roles"
+          ]
+        ],
+        [
+          "mail",
+          "邮件设置",
+          [
+            "mail"
+          ]
+        ],
+        [
+          "audit",
+          "操作审计",
+          [
+            "audit"
+          ]
+        ]
+      ]
+    }
+  ],
+  "mapping": [
+    {
+      "id": "overview",
+      "label": "经营概览",
+      "route": "#/workspace?module=overview",
+      "target": {
+        "id": "overview",
+        "label": "经营概览",
+        "old": [
+          "overview"
+        ],
+        "group": "经营概览"
+      }
+    },
+    {
+      "id": "discovery",
+      "label": "发现页配置",
+      "route": "#/workspace?module=discovery",
+      "groupId": "content",
+      "groupLabel": "内容管理",
+      "target": {
+        "id": "discovery",
+        "label": "发现页编排",
+        "old": [
+          "discovery"
+        ],
+        "group": "内容管理"
+      }
+    },
+    {
+      "id": "characters",
+      "label": "角色中心",
+      "route": "#/characters",
+      "groupId": "content",
+      "groupLabel": "内容管理",
+      "target": {
+        "id": "characters",
+        "label": "角色中心",
+        "old": [
+          "characters"
+        ],
+        "group": "内容管理"
+      }
+    },
+    {
+      "id": "series",
+      "label": "剧集与单集",
+      "route": "#/series",
+      "groupId": "content",
+      "groupLabel": "内容管理",
+      "target": {
+        "id": "series",
+        "label": "剧集与单集",
+        "old": [
+          "series"
+        ],
+        "group": "内容管理"
+      }
+    },
+    {
+      "id": "assets",
+      "label": "素材库",
+      "route": "#/workspace?module=assets",
+      "groupId": "content",
+      "groupLabel": "内容管理",
+      "target": {
+        "id": "assets",
+        "label": "素材库",
+        "old": [
+          "assets"
+        ],
+        "group": "内容管理"
+      }
+    },
+    {
+      "id": "tools",
+      "label": "创作工具",
+      "route": "#/tools?tool=templates",
+      "groupId": "creation",
+      "groupLabel": "创作与 AI",
+      "target": {
+        "id": "creation",
+        "label": "创作配置",
+        "old": [
+          "tools"
+        ],
+        "group": "创作与 AI"
+      }
+    },
+    {
+      "id": "functions",
+      "label": "功能模型设置",
+      "route": "#/workspace?module=functions",
+      "groupId": "creation",
+      "groupLabel": "创作与 AI",
+      "target": {
+        "id": "bindings",
+        "label": "AI业务设置",
+        "old": [
+          "functions"
+        ],
+        "group": "创作与 AI"
+      }
+    },
+    {
+      "id": "pricing",
+      "label": "模型定价",
+      "route": "#/workspace?module=pricing",
+      "groupId": "creation",
+      "groupLabel": "创作与 AI",
+      "target": {
+        "id": "model-center",
+        "label": "模型与计费",
+        "old": [
+          "providers",
+          "pricing"
+        ],
+        "group": "创作与 AI"
+      }
+    },
+    {
+      "id": "providers",
+      "label": "AI 服务商与模型",
+      "route": "#/workspace?module=providers",
+      "groupId": "creation",
+      "groupLabel": "创作与 AI",
+      "target": {
+        "id": "model-center",
+        "label": "模型与计费",
+        "old": [
+          "providers",
+          "pricing"
+        ],
+        "group": "创作与 AI"
+      }
+    },
+    {
+      "id": "jobs",
+      "label": "AI 任务记录",
+      "route": "#/workspace?module=jobs",
+      "groupId": "creation",
+      "groupLabel": "创作与 AI",
+      "target": {
+        "id": "tasks",
+        "label": "AI任务记录",
+        "old": [
+          "jobs"
+        ],
+        "group": "创作与 AI"
+      }
+    },
+    {
+      "id": "translation",
+      "label": "自动翻译",
+      "route": "#/workspace?module=translation",
+      "groupId": "creation",
+      "groupLabel": "创作与 AI",
+      "target": {
+        "id": "translation",
+        "label": "多语言内容",
+        "old": [
+          "translation"
+        ],
+        "group": "创作与 AI"
+      }
+    },
+    {
+      "id": "store",
+      "label": "商店管理",
+      "route": "#/workspace?module=store",
+      "groupId": "commerce",
+      "groupLabel": "商品与交易",
+      "target": {
+        "id": "products",
+        "label": "商品管理",
+        "old": [
+          "store"
+        ],
+        "group": "商品与交易"
+      }
+    },
+    {
+      "id": "orders",
+      "label": "交易订单",
+      "route": "#/orders",
+      "groupId": "commerce",
+      "groupLabel": "商品与交易",
+      "target": {
+        "id": "trade",
+        "label": "交易与对账",
+        "old": [
+          "orders",
+          "revenue"
+        ],
+        "group": "商品与交易"
+      }
+    },
+    {
+      "id": "revenue",
+      "label": "收款与对账",
+      "route": "#/workspace?module=revenue",
+      "groupId": "commerce",
+      "groupLabel": "商品与交易",
+      "target": {
+        "id": "trade",
+        "label": "交易与对账",
+        "old": [
+          "orders",
+          "revenue"
+        ],
+        "group": "商品与交易"
+      }
+    },
+    {
+      "id": "payments",
+      "label": "支付方式",
+      "route": "#/workspace?module=payments",
+      "groupId": "commerce",
+      "groupLabel": "商品与交易",
+      "target": {
+        "id": "payments",
+        "label": "支付配置",
+        "old": [
+          "payments"
+        ],
+        "group": "商品与交易"
+      }
+    },
+    {
+      "id": "users",
+      "label": "用户管理",
+      "route": "#/workspace?module=users",
+      "groupId": "users",
+      "groupLabel": "用户与客服",
+      "target": {
+        "id": "users",
+        "label": "用户中心",
+        "old": [
+          "users",
+          "behaviors"
+        ],
+        "group": "用户与客服"
+      }
+    },
+    {
+      "id": "behaviors",
+      "label": "用户作品与行为",
+      "route": "#/workspace?module=behaviors",
+      "groupId": "users",
+      "groupLabel": "用户与客服",
+      "target": {
+        "id": "users",
+        "label": "用户中心",
+        "old": [
+          "users",
+          "behaviors"
+        ],
+        "group": "用户与客服"
+      }
+    },
+    {
+      "id": "support",
+      "label": "在线客服",
+      "route": "#/workspace?module=support",
+      "groupId": "users",
+      "groupLabel": "用户与客服",
+      "target": {
+        "id": "support",
+        "label": "在线客服",
+        "old": [
+          "support"
+        ],
+        "group": "用户与客服"
+      }
+    },
+    {
+      "id": "activity",
+      "label": "用户与活跃",
+      "route": "#/workspace?module=activity",
+      "groupId": "analytics",
+      "groupLabel": "经营分析",
+      "target": {
+        "id": "analytics",
+        "label": "分析中心",
+        "old": [
+          "activity",
+          "transactions",
+          "generation-cost",
+          "publication",
+          "acquisition"
+        ],
+        "group": "经营分析"
+      }
+    },
+    {
+      "id": "transactions",
+      "label": "支付分析",
+      "route": "#/workspace?module=transactions",
+      "groupId": "analytics",
+      "groupLabel": "经营分析",
+      "target": {
+        "id": "analytics",
+        "label": "分析中心",
+        "old": [
+          "activity",
+          "transactions",
+          "generation-cost",
+          "publication",
+          "acquisition"
+        ],
+        "group": "经营分析"
+      }
+    },
+    {
+      "id": "generation-cost",
+      "label": "创作与 AI 成本",
+      "route": "#/workspace?module=generation-cost",
+      "groupId": "analytics",
+      "groupLabel": "经营分析",
+      "target": {
+        "id": "analytics",
+        "label": "分析中心",
+        "old": [
+          "activity",
+          "transactions",
+          "generation-cost",
+          "publication",
+          "acquisition"
+        ],
+        "group": "经营分析"
+      }
+    },
+    {
+      "id": "publication",
+      "label": "内容发布统计",
+      "route": "#/workspace?module=publication",
+      "groupId": "analytics",
+      "groupLabel": "经营分析",
+      "target": {
+        "id": "analytics",
+        "label": "分析中心",
+        "old": [
+          "activity",
+          "transactions",
+          "generation-cost",
+          "publication",
+          "acquisition"
+        ],
+        "group": "经营分析"
+      }
+    },
+    {
+      "id": "acquisition",
+      "label": "投放与归因",
+      "route": "#/workspace?module=acquisition",
+      "groupId": "analytics",
+      "groupLabel": "经营分析",
+      "target": {
+        "id": "analytics",
+        "label": "分析中心",
+        "old": [
+          "activity",
+          "transactions",
+          "generation-cost",
+          "publication",
+          "acquisition"
+        ],
+        "group": "经营分析"
+      }
+    },
+    {
+      "id": "order-logs",
+      "label": "订单日志",
+      "route": "#/workspace?module=order-logs",
+      "groupId": "logs",
+      "groupLabel": "运行日志",
+      "target": {
+        "id": "flows",
+        "label": "流程日志",
+        "old": [
+          "order-logs",
+          "upload-logs",
+          "ai-logs",
+          "work-logs",
+          "chat-logs"
+        ],
+        "group": "运行日志"
+      }
+    },
+    {
+      "id": "upload-logs",
+      "label": "上传日志",
+      "route": "#/workspace?module=upload-logs",
+      "groupId": "logs",
+      "groupLabel": "运行日志",
+      "target": {
+        "id": "flows",
+        "label": "流程日志",
+        "old": [
+          "order-logs",
+          "upload-logs",
+          "ai-logs",
+          "work-logs",
+          "chat-logs"
+        ],
+        "group": "运行日志"
+      }
+    },
+    {
+      "id": "ai-logs",
+      "label": "AI 生成日志",
+      "route": "#/workspace?module=ai-logs",
+      "groupId": "logs",
+      "groupLabel": "运行日志",
+      "target": {
+        "id": "flows",
+        "label": "流程日志",
+        "old": [
+          "order-logs",
+          "upload-logs",
+          "ai-logs",
+          "work-logs",
+          "chat-logs"
+        ],
+        "group": "运行日志"
+      }
+    },
+    {
+      "id": "work-logs",
+      "label": "作品展示日志",
+      "route": "#/workspace?module=work-logs",
+      "groupId": "logs",
+      "groupLabel": "运行日志",
+      "target": {
+        "id": "flows",
+        "label": "流程日志",
+        "old": [
+          "order-logs",
+          "upload-logs",
+          "ai-logs",
+          "work-logs",
+          "chat-logs"
+        ],
+        "group": "运行日志"
+      }
+    },
+    {
+      "id": "chat-logs",
+      "label": "聊天与直播日志",
+      "route": "#/workspace?module=chat-logs",
+      "groupId": "logs",
+      "groupLabel": "运行日志",
+      "target": {
+        "id": "flows",
+        "label": "流程日志",
+        "old": [
+          "order-logs",
+          "upload-logs",
+          "ai-logs",
+          "work-logs",
+          "chat-logs"
+        ],
+        "group": "运行日志"
+      }
+    },
+    {
+      "id": "rules",
+      "label": "全站规则",
+      "route": "#/workspace?module=rules",
+      "groupId": "system",
+      "groupLabel": "系统设置",
+      "target": {
+        "id": "rules",
+        "label": "全站规则",
+        "old": [
+          "rules"
+        ],
+        "group": "系统设置"
+      }
+    },
+    {
+      "id": "admins",
+      "label": "管理员",
+      "route": "#/workspace?module=admins",
+      "groupId": "system",
+      "groupLabel": "系统设置",
+      "target": {
+        "id": "access",
+        "label": "账号与权限",
+        "old": [
+          "admins",
+          "roles"
+        ],
+        "group": "系统设置"
+      }
+    },
+    {
+      "id": "roles",
+      "label": "角色权限",
+      "route": "#/workspace?module=roles",
+      "groupId": "system",
+      "groupLabel": "系统设置",
+      "target": {
+        "id": "access",
+        "label": "账号与权限",
+        "old": [
+          "admins",
+          "roles"
+        ],
+        "group": "系统设置"
+      }
+    },
+    {
+      "id": "mail",
+      "label": "账号发信设置",
+      "route": "#/workspace?module=mail",
+      "groupId": "system",
+      "groupLabel": "系统设置",
+      "target": {
+        "id": "mail",
+        "label": "邮件设置",
+        "old": [
+          "mail"
+        ],
+        "group": "系统设置"
+      }
+    },
+    {
+      "id": "audit",
+      "label": "操作审计日志",
+      "route": "#/workspace?module=audit",
+      "groupId": "system",
+      "groupLabel": "系统设置",
+      "target": {
+        "id": "audit",
+        "label": "操作审计",
+        "old": [
+          "audit"
+        ],
+        "group": "系统设置"
+      }
+    }
+  ],
+  "workspaces": [
+    {
+      "id": "model-center",
+      "title": "模型规格定义 + 模型定价",
+      "features": [
+        "providers",
+        "pricing"
+      ],
+      "layout": [
+        [
+          "服务商目录",
+          "连接地址、凭据、超时、连接状态；技术人员使用。"
+        ],
+        [
+          "模型目录",
+          "模型名称、能力、上游标识、输入约束。"
+        ],
+        [
+          "规格与价格",
+          "一个规格列表：所属模型、时长/画幅、售价、免费与会员条件、状态。"
+        ],
+        [
+          "同一规格详情",
+          "生成设置 / 价格与使用条件 / 运行与交付 / 引用影响。"
+        ]
+      ],
+      "saveBoundary": "生成设置与计费设置先分别保存并核对影响。只有后端支持同一配置版本或原子提交后，才考虑统一发布；不让界面上的一个保存动作掩盖部分成功。",
+      "status": "已整合；生产接口及服务端权限不在原型实现范围"
+    },
+    {
+      "id": "users",
+      "title": "用户管理 + 用户作品与行为",
+      "features": [
+        "users",
+        "behaviors"
+      ],
+      "layout": [
+        [
+          "工作区入口",
+          "用户列表 / 全站活动记录。"
+        ],
+        [
+          "全站活动记录",
+          "作品 / 聊天 / 解锁 / 直播与私密房，支持用户筛选。"
+        ],
+        [
+          "用户详情",
+          "概览 / 资产权益 / 当前用户活动。"
+        ],
+        [
+          "记录详情",
+          "复用一套作品、聊天、解锁、送礼详情；就近打开关联订单、任务或用户。"
+        ]
+      ],
+      "saveBoundary": "资料保存与资产/会员调整独立；调账、发放或撤销权益均单独核对并写审计。",
+      "status": "已整合；生产接口及服务端权限不在原型实现范围"
+    },
+    {
+      "id": "trade",
+      "title": "交易订单 + 收款与对账",
+      "features": [
+        "orders",
+        "revenue"
+      ],
+      "layout": [
+        [
+          "订单处理",
+          "订单列表、交易详情、支付结果、权益交付与事件时间线。"
+        ],
+        [
+          "收款汇总",
+          "按支付方式、原币种显示入账、退款、订单金额及实收净额。"
+        ],
+        [
+          "关联查看",
+          "从订单查看对应用户和流程；汇总下钻仅在可关联的维度和数据范围内提供。"
+        ]
+      ],
+      "saveBoundary": "现有查询与详情保持只读；不因合并导航新增退款、结算或权益补发动作。",
+      "status": "已整合；生产接口及服务端权限不在原型实现范围"
+    },
+    {
+      "id": "analytics",
+      "title": "5类经营分析页面",
+      "features": [
+        "activity",
+        "transactions",
+        "generation-cost",
+        "publication",
+        "acquisition"
+      ],
+      "layout": [
+        [
+          "用户与活跃",
+          "新增、活跃、绑定、留存、互动与消耗。"
+        ],
+        [
+          "支付分析",
+          "订单、唤起、成功、首次付款、Mock与转化。"
+        ],
+        [
+          "AI成本",
+          "任务状态、已确认/未知成本、金额与Token。"
+        ],
+        [
+          "内容发布",
+          "内容类型、发布动作、数量与来源。"
+        ],
+        [
+          "投放与归因",
+          "渠道/设备漏斗、花费台账和接入状态。"
+        ]
+      ],
+      "saveBoundary": "各报表缓存自身筛选；只有时区、账号范围、日期含义一致时才允许显式同步。花费录入单独保存。",
+      "status": "已整合；生产接口及服务端权限不在原型实现范围"
+    },
+    {
+      "id": "flows",
+      "title": "5类流程日志页面",
+      "features": [
+        "order-logs",
+        "upload-logs",
+        "ai-logs",
+        "work-logs",
+        "chat-logs"
+      ],
+      "layout": [
+        [
+          "统一查询",
+          "业务类型、关键词、关联编号、用户、时间、状态与失败节点。"
+        ],
+        [
+          "业务专属字段",
+          "订单/上传/AI/作品/聊天各保留自己的列和失败节点选项。"
+        ],
+        [
+          "流程详情",
+          "节点时间线、状态、请求/响应；原始JSON按需展开。"
+        ],
+        [
+          "对象上下文",
+          "从订单、任务、作品或聊天详情打开时，自动带对应对象范围。"
+        ]
+      ],
+      "saveBoundary": "日志查看只读；合并查看器不引入重试、重复扣款或重新交付操作。",
+      "status": "已整合；生产接口及服务端权限不在原型实现范围"
+    },
+    {
+      "id": "access",
+      "title": "管理员 + 角色权限",
+      "features": [
+        "admins",
+        "roles"
+      ],
+      "layout": [
+        [
+          "管理员",
+          "身份资料、部门、角色绑定、状态与安全。"
+        ],
+        [
+          "权限角色",
+          "角色资料、数据范围、页面与操作矩阵。"
+        ],
+        [
+          "关联预览",
+          "管理员旁展示角色权限摘要；编辑角色时列明受影响管理员。"
+        ]
+      ],
+      "saveBoundary": "分别保存管理员和权限角色；批量部门调整、删除、安全重置继续独立确认。",
+      "status": "已整合；生产接口及服务端权限不在原型实现范围"
+    }
+  ],
+  "detailEditors": [
+    "规格四分区与生成/计费独立保存",
+    "全部模板跨目录查找和原记录编辑",
+    "模板素材与时长共用媒体抽屉",
+    "商品统一列表按类型筛选、原类型编辑及权益摘要",
+    "关联用户、订单、任务、作品和流程详情逐层返回",
+    "内容与翻译中心共用已知对象/版本/语言记录"
+  ],
+  "preserved": [
+    [
+      "经营概览 / 详细分析",
+      "摘要与深度分析属于不同任务；通过指标下钻并带条件，保留概览首屏密度。"
+    ],
+    [
+      "在线客服 / 用户中心",
+      "客服会话和回复草稿持续保留；用户、订单和资产在旁边打开共享详情，不强制离开会话。"
+    ],
+    [
+      "素材库 / 角色、模板等业务详情",
+      "素材库管理文件，业务详情管理某位置的用途、价格和展示规则；共用选择器与引用关系。"
+    ],
+    [
+      "全站规则 / 角色、工具的独立设置",
+      "全站、单对象和历史保留值作用范围不同；展示有效值与来源，例外仍独立保存。"
+    ],
+    [
+      "角色资料 / 发现页编排",
+      "一个编辑内容身份，一个决定出现位置与排序；发现页可开角色抽屉，但不复制角色资料表单。"
+    ],
+    [
+      "AI任务 / 用户作品 / AI日志",
+      "一次任务可能有多个成果；作品可有不同来源；日志有多条技术节点。通过关联编号查看，不合并状态或数据对象。"
+    ],
+    [
+      "邮件模板 / 自动翻译 / SMTP连接",
+      "可以复用语言切换和预览；发信协议、安全配置、内容译文仍归各自对象。"
+    ],
+    [
+      "操作审计 / 业务流程日志",
+      "审计说明谁改了什么，业务日志说明某次执行发生了什么；可关联查看，保持各自权限与记录结构。"
+    ]
+  ],
+  "compatibility": {
+    "oldFeatureIds": 33,
+    "visibleWorkspaces": 21,
+    "primaryIcons": 8,
+    "templateCard": {
+      "width": 190,
+      "height": 330
+    },
+    "collapsedSidebarWidth": 64,
+    "legacyVersion": "docs/versions/ops1/index.html",
+    "archiveStoragePrefix": "kalia-history-ops1-",
+    "unknownFields": "保留，不按名称去重",
+    "oldPricingLink": "providers/specs?pane=pricing"
+  },
+  "validation": {
+    "base": "http://127.0.0.1:4186/?v=centers1",
+    "checks": [
+      {
+        "name": "整合前字段及模板条件定义全部保留",
+        "tabs": 57,
+        "variants": 191,
+        "fieldOccurrences": 2027
+      },
+      {
+        "name": "旧版33入口和独立存储，旧版修改不覆盖新版"
+      },
+      {
+        "name": "33原入口在桌面和390px均可访问且无页面横向溢出",
+        "states": 66
+      },
+      {
+        "name": "模板190×330和折叠导航64px、8主图标保留"
+      },
+      {
+        "name": "统一规格参数与高级运行交付字段仍可保存"
+      },
+      {
+        "name": "统一规格四分区在390px无弹层横向溢出"
+      }
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "字段定义对照基于 ops1，不等同于生产后台全量验收",
+    "共享工作区不合并业务数据、保存和不同口径",
+    "权限预览沿用原33功能及动作，未新增成本字段级授权",
+    "生产接口、并发保存与发布原子性仍需开发实现"
+  ],
+  "handoff": "CENTERS-HANDOFF.md"
+}
