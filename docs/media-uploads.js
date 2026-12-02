@@ -28,7 +28,7 @@ window.KaliaMediaUploads=(()=>{
     if(control.dataset.muSeries==='cover'){const record=app.series.mediaTarget('cover');return record?{record,key:'cover',feature:'series',control,target:()=>app.series.mediaTarget('cover'),notify:()=>app.series.mediaChanged('cover'),scope:'series'}:null;}
     const key=control.dataset.restImage||control.dataset.wdTemplateFile||control.dataset.wsField||(control.id==='ws-upload-file'?'cover':null),scope=control.dataset.wsScope||'modal',record=scope==='config'?s.config:s.modal;if(!key||!record)return null;
     const field=[...(s.view?.sections||[]).flatMap(x=>x.fields),...(s.view?.fields||[])].find(f=>f.key===key);
-    const template=s.id==='templates',image=control.id==='ws-upload-file'||key==='sourceImage'||key==='logo'&&s.id==='mail'||template&&(key==='cover'||['preview','source'].includes(key)&&record.type==='图片')||!template&&(['cover','example','media'].includes(key)||/^(image|media)\d+$/.test(key)||field?.type==='static-image');
+    const template=s.id==='templates',image=control.id==='ws-upload-file'||key==='avatar'&&s.id==='admins'||key==='sourceImage'||key==='logo'&&s.id==='mail'||template&&(key==='cover'||['preview','source'].includes(key)&&record.type==='图片')||!template&&(['cover','example','media'].includes(key)||/^(image|media)\d+$/.test(key)||field?.type==='static-image');
     if(!image)return null;return {record,key,control,feature:['templates','tool-settings'].includes(s.id)?'tools':s.id,target:()=>scope==='config'?api.state().config:api.state().modal,notify:()=>scope==='config'?api.updateSaveState():null,scope:control.id==='ws-upload-file'?'asset':'workspace',template,workspaceScope:scope};
   }
   function labelFor(control,d){return (control.labels?.[0]?.textContent||control.getAttribute('aria-label')||({avatar:'头像',desktop:'桌面展示图',mobile:'移动端展示图',cover:'封面',media:'素材图片',sourceImage:'静态原图',openerUpload:'独立开场图片'}[d.key])||'图片').replace(/\s+/g,' ').replace(/\*/g,'').trim().slice(0,60);}
@@ -86,7 +86,7 @@ window.KaliaMediaUploads=(()=>{
   function preview(value){if(!value)return;let dialog=$('#mu-preview-dialog');if(!dialog){dialog=document.createElement('dialog');dialog.id='mu-preview-dialog';dialog.className='aux-dialog mu-preview-dialog';document.body.append(dialog);}dialog.innerHTML='<div class="modal-head"><h2>图片预览</h2><button type="button" class="icon-button" data-mu-close aria-label="关闭图片预览">×</button></div><div class="aux-body"><img alt="所选图片" src="'+e(resolve(value))+'"></div>';dialog.showModal();}
   document.addEventListener('change',event=>{
     const input=event.target;if(input.type!=='file')return;const own=input.hasAttribute('data-mu-upload'),d=own?descriptors.get(input.closest('.mu-widget')):descriptor(input);if(!d)return;
-    if(input.id==='ws-upload-file'&&input.files?.[0]?.type.startsWith('video/'))return;
+    if(input.id==='ws-upload-file'&&/^(video|audio)\//.test(input.files?.[0]?.type||''))return;
     event.stopImmediatePropagation();const widget=own?input.closest('.mu-widget'):input.closest('fieldset,.center-section,.field')?.querySelector('.mu-widget')||input._muWidget;upload(input,d,widget);
   },true);
   document.addEventListener('click',event=>{

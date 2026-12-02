@@ -1,7 +1,7 @@
 // Business forms share a right-side sheet; existing form IDs and submit handlers stay intact.
 window.KaliaRightDrawers=(()=>{
   'use strict';
-  const ids=['ws-dialog','aux-dialog','order-dialog','wd-dialog','rest-dialog','sp-dialog','series-dialog','center-media-dialog','dx-measure-dialog','ops-media-picker'];
+  const ids=['completion-dialog','ws-dialog','aux-dialog','order-dialog','wd-dialog','rest-dialog','sp-dialog','series-dialog','center-media-dialog','dx-measure-dialog','ops-media-picker'];
   function eligible(dialog){return !dialog.classList.contains('dp-page-dialog')&&!dialog.querySelector('.preview-large');}
   function frameForm(dialog){
     // A form which already owns its header/body/footer needs no restructuring.

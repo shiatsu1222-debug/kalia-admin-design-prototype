@@ -48,7 +48,7 @@ window.KaliaDetailExperience=(()=>{
       api.audit(next,'更新测算口径','USD / 金币',JSON.stringify(before),JSON.stringify(after),'原型测算设置');if(api.commit(next)){closeMeasurement(true);if(api.state().modalView==='center-spec')api.renderModal();api.host.toast('测算口径已保存。');}
     },'保存测算口径');
   }
-  function entityFromLink(link){
+  function entityFromLink(link){const actual=window.KaliaCoverageCompletion?.translationEntity(link);if(actual)return actual;
     if(link.closest('#editor-dialog')){const row=app.snapshot().roleDraft;return row?{key:'role:'+row.id,version:'draft',name:row.name,description:row.bio||'',business:'角色',source:'简体中文',persisted:app.characters().some(saved=>saved.id===row.id)}:null;}
     if(link.closest('#reference-series-editor,.series-detail')){const state=app.series.snapshot();if(!state.draft)return null;return {key:'series:'+state.id,version:state.id==='city'?'live':'draft',name:state.draft.title,description:state.draft.description||'',business:'剧集',source:'简体中文',persisted:!!app.series.contentSource(state.id,'draft')};}
     if(link.closest('#ws-dialog')&&api.state().id==='store'){const state=api.state(),row=state.modal;return row?{key:'product:'+state.tab+':'+row.id,version:row.status==='已上线'?'live':'draft',name:row.name,description:row.rights||'',business:'商品',source:'简体中文',persisted:!row.new}:null;}return null;
@@ -82,7 +82,7 @@ window.KaliaDetailExperience=(()=>{
     if(!C.canFeature('translation','edit'))return;const params=route().searchParams,key=params.get('entity'),version=params.get('entityVersion')||'draft',source=resolveSource(key,version);if(!source||source.persisted===false)return;
     const existing=translatedRecord(key,version);if(existing){api.openRow(existing.id);return;}
     api.openRow(null,true,true);const row=api.state().modal;
-    Object.assign(row,{id:'translation-'+encodeURIComponent(key).replace(/%/g,'_')+'-'+version,name:source.name,original:source.name,originalDescription:source.description,business:source.business,source:source.source,version:version==='live'?'已生效版本':'草稿版本',entityKey:key,entityVersion:version,language:language(),translated:'',description:'',locked:true,progress:'0 / 6 语言',translations:{},reason:'',new:true});api.state().modalOriginal=cp(row);api.renderModal();
+    Object.assign(row,{id:'translation-'+encodeURIComponent(key).replace(/%/g,'_')+'-'+version,name:source.name,original:source.name,originalDescription:source.description,business:source.business,source:source.source,version:version==='live'?'已生效版本':'草稿版本',entityKey:key,entityVersion:version,originRoute:source.originRoute,fields:source.values?Object.fromEntries(Object.entries(source.values).map(([key,value])=>[key,{label:KaliaSourceParity.domains().find(d=>d.label===source.business)?.labels[KaliaSourceParity.domains().find(d=>d.label===source.business)?.keys.indexOf(key)]||key,source:value,targets:{}}])):undefined,language:language(),translated:'',description:'',locked:true,progress:'0 / 6 语言',translations:{},reason:'',new:true});api.state().modalOriginal=cp(row);api.renderModal();
   }
   function refreshCachedTranslation(params,snapshot){
     const state=api.state(),clean=snapshot?eq(snapshot.state.modal,snapshot.state.modalOriginal):eq(state.modal,state.modalOriginal);if(state.id!=='translation'||!['translation','translation-empty'].includes(state.modalView)||!state.modal||state.modal.new||!clean)return;

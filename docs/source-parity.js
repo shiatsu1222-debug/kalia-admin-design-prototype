@@ -143,7 +143,7 @@ window.KaliaSourceParity=(()=>{
     }
     return row;
   }
-  function nativeSources(row){const key=row.entityKey||'',type=key.split(':')[0],id=key.split(':')[1];
+  function nativeSources(row){const actual=window.KaliaCoverageCompletion?.translationSource(row.entityKey,row.entityVersion);if(actual?.values)return actual.values;const key=row.entityKey||'',type=key.split(':')[0],id=key.split(':')[1];
     if(type==='role'){const role=app?.characters().find(r=>r.id===id);if(role)return {name:role.name,description:role.bio||'',shortIntro:role.shortIntro||'',opening:role.opening||'',occupation:role.details?.occupation||'',personality:role.details?.publicPersonality||role.personality||'',appearance:role.details?.appearance||''};}
     if(type==='series'){const value=app?.series.contentSource(id,row.entityVersion||'draft');if(value)return {name:value.title,description:value.description||''};}
     if(type==='product'){const [,tab,rid]=key.split(':'),value=WF.rows(api.db(),'store',tab).find(r=>r.id===rid);if(value)return {name:value.name,description:value.rights||''};}
@@ -190,7 +190,7 @@ window.KaliaSourceParity=(()=>{
       const s=api.state();s.modal=cp(other);s.modalOriginal=cp(other);api.host.setQuery({detail:other.id,entity:other.entityKey,entityVersion:version});renderTranslation();
     };if(!eq(api.state().modal,api.state().modalOriginal))api.host.showConfirm('放弃当前未保存译文并切换版本？','已保存的其他字段保持不变。',proceed,'切换版本');else proceed();
   }
-  function resolveSource(key,version){const [type,id]=key.split(':'),domain=domains.find(d=>d.id===type);if(!domain)return null;
+  function resolveSource(key,version){const actual=window.KaliaCoverageCompletion?.translationSource(key,version);if(actual)return actual;const [type,id]=key.split(':'),domain=domains.find(d=>d.id===type);if(!domain)return null;
     if(type==='series'){const row=app?.series.contentSource(id,version);if(!row)return null;return {key,version,name:row.title,description:row.description||'',business:domain.label,source:'简体中文',values:{name:row.title,description:row.description||''}};}
     if(type==='role'){const row=app?.characters().find(r=>r.id===id);if(!row)return null;const known=allTranslationRows().find(r=>r.entityKey===key&&r.entityVersion===version);if(version==='live'&&!known)return null;return {key,version,name:row.name,description:row.bio||'',business:domain.label,source:'简体中文'};}
     const known=allTranslationRows().find(r=>r.entityKey===key&&r.entityVersion===version);if(known)return {key,version,name:known.name,description:known.originalDescription||'',business:domain.label,source:known.source};return null;

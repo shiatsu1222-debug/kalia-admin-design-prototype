@@ -11,7 +11,7 @@ window.KaliaOperations=(()=>{
   function group(title,html,advanced=false,id=title){if(!html)return '';const s=state(),key=[s.id,s.tab,s.modal?.id||s.toolPanel,id].join(':');return advanced?'<details class="ops-group full" data-ops-group="'+e(key)+'" '+(opened.get(key)?'open':'')+'><summary>'+e(title)+'</summary><div class="form-grid">'+html+'</div></details>':'<section class="ops-section full"><h3>'+e(title)+'</h3><div class="form-grid">'+html+'</div></section>';}
   const specs={
     store:[['商品与售价',['name','price']],['到账与有效期',['coins','bonus','firstBonus','days','series']],['购买条件与权益',['onceFirst','memberCoinBonus','changePolicy']],['随单内容',['giftContent'],true],['展示与发布',['rights','popular','sort','status']]],
-    admins:[['身份资料',['name','realname','nickname','department','phone','email','note']],['授权',['role','status','reason']],['安全设置',['initialPassword'],true]],
+    admins:[['身份资料',['name','avatar','realname','nickname','department','phone','email','note']],['授权',['role','status','reason']],['安全设置',['initialPassword']]],
     roles:[['角色资料',['name','note']],['数据范围',['scope','cascade']],['角色标识与变更说明',['code','reason'],true]],
     functions:[['默认执行路线',['purpose','model','spec']],['业务提示词',['prompt','negative']]],
     pricing:[['规格与售价',['name','model','price','status']],['免费额度与会员条件',['freeOnly','daily','memberOnly']],['成本与变更说明',['cost','reason'],true]],
@@ -20,6 +20,7 @@ window.KaliaOperations=(()=>{
     payments:[['通道与接单',['name','status','reason']],['USDT 规则',['networks','inrPerUsd','invoiceMinutes']],['商户与连接凭据',['merchant','gateway','apiKey','secret'],true],['回调地址',['callback'],true]]
   };
   function rowFields(fields,draw,s){let groups=specs[s.id];
+    if(s.id==='payments'&&s.modal?.name==='Mock')groups=[['通道与接单',['name','status']],['适用账号',['mockAudience','mockWhitelist']],['奖励与统计',['mockRepeatBonus','mockAdConversion','mockBusinessStats']],['变更说明',['reason']]];
     if(s.id==='providers')groups=s.tab==='providers'?[['服务商',['name','type','status']],['连接设置',['endpoint','timeout','reason'],true],['访问凭据',['apiKey'],true]]:s.tab==='models'?[['模型',['name','provider','capability','status']],['上游标识',['modelId'],true],['输入约束与字段映射',['inputConstraints'],true]]:[['规格',['name','model','status']],['输出设置',['duration','resolution','ratio','generationParameters']],['运行与交付',['requestTimeout','pollInterval','taskTimeout','responseSizeLimit','textReturnMode','delivery'],true],['兼容参数 JSON',['parameters'],true]];
     if(s.id==='templates'){
       const current=['基础资料','生成与价格','素材与预览'][s.modalTab];fields=fields.map(f=>['faceMode','ratio'].includes(f.key)&&!KaliaFieldCompletion.previewOnly(s.modal)?{...f,group:'生成与价格'}:f);const subset=fields.filter(f=>f.group===current);
