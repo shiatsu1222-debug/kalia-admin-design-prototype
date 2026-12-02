@@ -48,6 +48,6 @@ Chrome 隔离数据验证：
 
 ## 版本与边界
 
-当前在线地址使用 ?v=centers1。旧版实际文件位于 docs/versions/ops1/index.html，独立存储前缀 kalia-history-ops1-，可直接比较整合前后。主版本与旧版本的本地修改互不覆盖。
+本文件记录 centers1；其实际归档位于 docs/versions/centers1/index.html，存储前缀 kalia-history-centers1-。更早的 ops1 位于 docs/versions/ops1/index.html，存储前缀 kalia-history-ops1-。最新版及最新验收见 DETAILS-HANDOFF.md，归档与主版本的本地修改互不覆盖。
 
 本原型只使用演示记录及本地存储，不发起真实支付、退款、发信、媒体处理或生产配置变更。当前验证证明相对 ops1 的保留情况和上述交互；不等同于重新登录生产后台完成全量功能验收。原采集未确认的接口协议、权益叠加、并发保存和发布原子性仍需开发核对。

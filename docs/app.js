@@ -274,7 +274,7 @@
   RoleDetails.init({setQuery,globalRules:()=>Workspace.globalRules(),seriesCatalog:()=>Series.catalog(),replySpecs:()=>Workspace.roleReplySpecs(),getDraft:()=>S.roleDraft,render:renderRoleSection,changed:refreshRoleChrome,showConfirm,showAux,toast,esc,field,switchLine,deleteRole:()=>{const role=S.roleDraft;if(!role)return;showConfirm('永久删除演示角色？','仅删除当前浏览器中的角色及其本地配置。',()=>{const previous=database.characters;database.characters=database.characters.filter(r=>r.id!==role.id);if(!persist()){database.characters=previous;return}S.roleDraft=null;S.roleOriginal=null;RoleDetails.reset();performNavigation('#/characters');toast('演示角色已删除。')},'确认删除')}});
   Series.init({navigate,setQuery,showConfirm,toast,showAux,esc,icon,button});
   Workspace.init({navigate,setQuery,showConfirm,toast,showAux,esc,icon,button});
-  KaliaCenters.initApp({source:()=>S.page==='workspace'?S.moduleId:S.page,hash:()=>S.currentHash,navigate,direct:performNavigation,setQuery,toast,showConfirm,showAux,localDirty:()=>roleDirty()||RoleDetails.dirty()||Series.dirty()||toolDirty(),snapshot:()=>copy(S),restore:snapshot=>{Object.assign(S,snapshot);history.replaceState(null,'',S.currentHash);document.title=KaliaCenters.title();},series:Series,role:RoleDetails});
+  KaliaCenters.initApp({source:()=>S.page==='workspace'?S.moduleId:S.page,hash:()=>S.currentHash,navigate,direct:performNavigation,setQuery,toast,showConfirm,showAux,characters:()=>copy(database.characters),localDirty:()=>roleDirty()||RoleDetails.dirty()||Series.dirty()||toolDirty(),snapshot:()=>copy(S),restore:snapshot=>{Object.assign(S,snapshot);history.replaceState(null,'',S.currentHash);document.title=KaliaCenters.title();},series:Series,role:RoleDetails});
   applyRoute();
 })();
 

@@ -1,0 +1,2254 @@
+{
+  "version": "details2",
+  "date": "2026-12-02",
+  "baseline": "centers1",
+  "baselineCommit": "fce1db4412036b81dd049ee4126bd013d8143ebf",
+  "scope": "21工作区逐页处理；已合理结构保留并复核，不以逐页重绘作为完成标准",
+  "coverage": {
+    "originalFeatures": 33,
+    "workspaces": 21,
+    "previousNamedUiStates": 272,
+    "currentUiStates": 293,
+    "missingNamedUiStates": [],
+    "mappedControlOccurrences": 2018,
+    "unmappedControls": [],
+    "runtimeErrors": [],
+    "inspectionOmissions": [],
+    "countMeaning": "状态含列表、标签、弹窗和临时开关；控件数含相同字段在多个状态重复出现；不代表独立页面/字段数或生产全量验收"
+  },
+  "resolvedGaps": [
+    "页级测算口径缺编辑入口",
+    "其他对象校对缺少建立同对象版本译文的入口",
+    "两组旧定价与规格编号碰撞导致错开对象",
+    "新增素材保存后被原来源筛选隐藏",
+    "剧集关闭被误当作打开关联页面"
+  ],
+  "pages": [
+    {
+      "id": "overview",
+      "title": "经营概览",
+      "priority": "P2",
+      "originalFeatures": [
+        "overview"
+      ],
+      "detailScope": [
+        "核心、逐日、趋势、业务摘要、录入花费"
+      ],
+      "actions": [
+        "已整合查询，继续核对信息密度",
+        "保留核心指标与原卡片规格；指标解释放帮助入口，非必要说明移除",
+        "首屏显示关键指标，扩展指标由“显示更多”进入；逐日明细按任务分组",
+        "默认共用日期/时区/账号范围；独立查询保留显式开关，导出带当前范围"
+      ],
+      "saveBoundary": "花费单独录入；查询与统计不修改业务数据",
+      "status": "保留并复核",
+      "implementedChanges": [
+        "保留原核心卡片与指标层级，验证同筛选/独立筛选切换",
+        "核对花费独立录入、完整逐日指标及导出入口"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "经营概览 / 主页面",
+          "route": "#/workspace?module=overview",
+          "condition": "默认状态"
+        },
+        {
+          "name": "概览 / 花费录入",
+          "route": "#/workspace?module=overview",
+          "condition": "默认状态"
+        },
+        {
+          "name": "概览 / 逐日全部指标",
+          "route": "#/workspace?module=overview",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "discovery",
+      "title": "发现页编排",
+      "priority": "P1",
+      "originalFeatures": [
+        "discovery"
+      ],
+      "detailScope": [
+        "分类频道、频道管理、For You、榜单、轮播、首次选角、名单条目"
+      ],
+      "actions": [
+        "保留四种展示位置，分别逐页复核",
+        "每个位置集中展示来源、名单、顺序、落点；自动规则与人工名单按模式显示",
+        "榜单、推荐、首次选角分别保留自己的名单，不合并成一套",
+        "频道管理就近打开，编辑角色走共享角色详情；保存后只刷新对应区块"
+      ],
+      "saveBoundary": "按当前展示位置保存，频道目录独立确认",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "保存按钮明确为当前展示区块",
+        "分类频道、管理频道、推荐/榜单、轮播、首次选角逐项复核，不混合名单"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "发现页配置 / 主页面",
+          "route": "#/workspace?module=discovery",
+          "condition": "默认状态"
+        },
+        {
+          "name": "分类角色 / 配置与列表",
+          "route": "#/workspace?module=discovery&tab=categories",
+          "condition": "默认状态"
+        },
+        {
+          "name": "分类角色 / New 上新",
+          "route": "#/workspace?module=discovery&tab=categories&sub=1&channel=new",
+          "condition": "默认状态"
+        },
+        {
+          "name": "分类角色 / Hot 热门",
+          "route": "#/workspace?module=discovery&tab=categories&sub=2&channel=hot",
+          "condition": "默认状态"
+        },
+        {
+          "name": "分类角色 / Sweet 甜美",
+          "route": "#/workspace?module=discovery&tab=categories&sub=3&channel=sweet",
+          "condition": "默认状态"
+        },
+        {
+          "name": "分类角色 / Playful 俏皮",
+          "route": "#/workspace?module=discovery&tab=categories&sub=4&channel=playful",
+          "condition": "默认状态"
+        },
+        {
+          "name": "分类角色 / Seductive 迷人",
+          "route": "#/workspace?module=discovery&tab=categories&sub=5&channel=seductive",
+          "condition": "默认状态"
+        },
+        {
+          "name": "分类角色 / Dominant 强势",
+          "route": "#/workspace?module=discovery&tab=categories&sub=6&channel=dominant",
+          "condition": "默认状态"
+        },
+        {
+          "name": "For You 首页 / 配置与列表",
+          "route": "#/workspace?module=discovery&tab=home",
+          "condition": "默认状态"
+        },
+        {
+          "name": "For You 首页 / Top10 / Top50 榜单",
+          "route": "#/workspace?module=discovery&tab=home&sub=1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "For You 首页 / 记录详情",
+          "route": "#/workspace?module=discovery&tab=home&detail=home-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "顶部轮播 / 配置与列表",
+          "route": "#/workspace?module=discovery&tab=banners",
+          "condition": "默认状态"
+        },
+        {
+          "name": "顶部轮播 / 记录详情",
+          "route": "#/workspace?module=discovery&tab=banners&detail=banners-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "首次选角 / 配置与列表",
+          "route": "#/workspace?module=discovery&tab=first",
+          "condition": "默认状态"
+        },
+        {
+          "name": "首次选角 / 记录详情",
+          "route": "#/workspace?module=discovery&tab=first&detail=first-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "发现页 / 频道管理",
+          "route": "#/workspace?module=discovery",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 固定频道 0",
+          "route": "#/workspace?module=discovery&tab=categories&sub=0",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 名单详情 0",
+          "route": "#/workspace?module=discovery&tab=categories&sub=0&detail=categories-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 固定频道 1",
+          "route": "#/workspace?module=discovery&tab=categories&sub=1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 名单详情 1",
+          "route": "#/workspace?module=discovery&tab=categories&sub=1&detail=categories-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 固定频道 2",
+          "route": "#/workspace?module=discovery&tab=categories&sub=2",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 名单详情 2",
+          "route": "#/workspace?module=discovery&tab=categories&sub=2&detail=categories-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 固定频道 3",
+          "route": "#/workspace?module=discovery&tab=categories&sub=3",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 名单详情 3",
+          "route": "#/workspace?module=discovery&tab=categories&sub=3&detail=categories-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 固定频道 4",
+          "route": "#/workspace?module=discovery&tab=categories&sub=4",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 名单详情 4",
+          "route": "#/workspace?module=discovery&tab=categories&sub=4&detail=categories-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 固定频道 5",
+          "route": "#/workspace?module=discovery&tab=categories&sub=5",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 名单详情 5",
+          "route": "#/workspace?module=discovery&tab=categories&sub=5&detail=categories-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 固定频道 6",
+          "route": "#/workspace?module=discovery&tab=categories&sub=6",
+          "condition": "默认状态"
+        },
+        {
+          "name": "频道分类 / 名单详情 6",
+          "route": "#/workspace?module=discovery&tab=categories&sub=6&detail=categories-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "For You / 指定分类来源",
+          "route": "#/workspace?module=discovery&tab=home",
+          "condition": "source=指定分类"
+        }
+      ]
+    },
+    {
+      "id": "characters",
+      "title": "角色中心",
+      "priority": "P1",
+      "originalFeatures": [
+        "characters"
+      ],
+      "detailScope": [
+        "公开资料、展示、解锁、相册图片/视频、聊天人设、开场、照片池、直播五组及私密分支"
+      ],
+      "actions": [
+        "已有分组，需逐条复核使用顺序",
+        "角色基础首屏保留常改资料；展示基数与技术项收进明确的高级分区",
+        "相册目录集中维护媒体，开场/背景/候选池按用途引用；各用途和价格仍独立",
+        "直播保留基本、素材、互动、气氛、礼物等任务；私密房、心动、打字接话按开关展开",
+        "公开/私密礼物共用结构但保留归属；相册、话术、礼物子编辑均明确应用到角色草稿"
+      ],
+      "saveBoundary": "子编辑应用到角色草稿；保存角色才提交当前角色配置",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "公开资料中的职业/外貌补充与背景故事按需展开",
+        "聊天人设与开场白分区，提供详情分区定位",
+        "直播停用配置可展开预配；启停保留原私密房与互动值",
+        "相册、公开/私密礼物、话术及原条件分支保存回归"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "角色中心 / 主页面",
+          "route": "#/characters",
+          "condition": "默认状态"
+        },
+        {
+          "name": "角色性格标签 / 配置与列表",
+          "route": "#/workspace?module=content-tags&tab=role-tags",
+          "condition": "默认状态"
+        },
+        {
+          "name": "角色性格标签 / 记录详情",
+          "route": "#/workspace?module=content-tags&tab=role-tags&detail=role-tags-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "剧集题材分类 / 配置与列表",
+          "route": "#/workspace?module=content-tags&tab=series-tags",
+          "condition": "默认状态"
+        },
+        {
+          "name": "剧集题材分类 / 记录详情",
+          "route": "#/workspace?module=content-tags&tab=series-tags&detail=series-tags-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "角色 / base",
+          "route": "#/characters?edit=celia&tab=base",
+          "condition": "默认状态"
+        },
+        {
+          "name": "角色 / media",
+          "route": "#/characters?edit=celia&tab=media",
+          "condition": "默认状态"
+        },
+        {
+          "name": "角色 / chat",
+          "route": "#/characters?edit=celia&tab=chat",
+          "condition": "默认状态"
+        },
+        {
+          "name": "角色聊天 / 独立开场图与手选照片池",
+          "route": "#/characters?edit=celia&tab=chat",
+          "condition": "开场来源=独立图片；照片池=手动选择"
+        },
+        {
+          "name": "直播 / basic",
+          "route": "#/characters?edit=celia&tab=live&live=basic",
+          "condition": "默认状态"
+        },
+        {
+          "name": "直播 / media",
+          "route": "#/characters?edit=celia&tab=live&live=media",
+          "condition": "默认状态"
+        },
+        {
+          "name": "直播 / comments",
+          "route": "#/characters?edit=celia&tab=live&live=comments",
+          "condition": "默认状态"
+        },
+        {
+          "name": "直播 / 房间独立评论与接话",
+          "route": "#/characters?edit=celia&tab=live&live=comments",
+          "condition": "typing=开启；评论次数/冷却=本角色配置"
+        },
+        {
+          "name": "直播 / heart",
+          "route": "#/characters?edit=celia&tab=live&live=heart",
+          "condition": "默认状态"
+        },
+        {
+          "name": "直播 / 全部互动分支开启",
+          "route": "#/characters?edit=celia&tab=live&live=heart",
+          "condition": "心动、目标提示、气氛话术、礼物展示均开启"
+        },
+        {
+          "name": "直播 / atmosphere",
+          "route": "#/characters?edit=celia&tab=live&live=atmosphere",
+          "condition": "默认状态"
+        },
+        {
+          "name": "直播 / gifts",
+          "route": "#/characters?edit=celia&tab=live&live=gifts",
+          "condition": "默认状态"
+        },
+        {
+          "name": "直播 / private",
+          "route": "#/characters?edit=celia&tab=live&live=private",
+          "condition": "默认状态"
+        },
+        {
+          "name": "直播 / 私密房开启",
+          "route": "#/characters?edit=celia&tab=live&live=private",
+          "condition": "privateEnabled=true"
+        },
+        {
+          "name": "直播 / series",
+          "route": "#/characters?edit=celia&tab=live&live=series",
+          "condition": "默认状态"
+        },
+        {
+          "name": "直播 / operations",
+          "route": "#/characters?edit=celia&tab=live&live=operations",
+          "condition": "默认状态"
+        },
+        {
+          "name": "album / 图片",
+          "route": "#/characters?edit=celia&tab=media",
+          "condition": "付费解锁分支"
+        },
+        {
+          "name": "album / 视频",
+          "route": "#/characters?edit=celia&tab=media",
+          "condition": "付费解锁分支"
+        },
+        {
+          "name": "liveMedia / 待机",
+          "route": "#/characters?edit=celia&tab=live&live=media",
+          "condition": "默认编辑状态"
+        },
+        {
+          "name": "liveMedia / 打字接话",
+          "route": "#/characters?edit=celia&tab=live&live=media",
+          "condition": "默认编辑状态"
+        },
+        {
+          "name": "liveMedia / 背景音乐",
+          "route": "#/characters?edit=celia&tab=live&live=media",
+          "condition": "默认编辑状态"
+        },
+        {
+          "name": "gifts / 编辑详情",
+          "route": "#/characters?edit=celia&tab=live&live=gifts",
+          "condition": "默认编辑状态"
+        },
+        {
+          "name": "phrases / 编辑详情",
+          "route": "#/characters?edit=celia&tab=live&live=atmosphere",
+          "condition": "默认编辑状态"
+        },
+        {
+          "name": "私密礼物 / 动作编辑",
+          "route": "#/characters?edit=celia&tab=live&live=gifts",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "series",
+      "title": "剧集与单集",
+      "priority": "P1",
+      "originalFeatures": [
+        "series"
+      ],
+      "detailScope": [
+        "剧集资料、AI重拍、分集列表、单集媒体、播放解锁、六语言字幕、导入、发布"
+      ],
+      "actions": [
+        "已有三任务结构，继续处理单集长表单",
+        "保留资料与展示、分集管理、销售与发布；不重复创建第二个剧集编辑器",
+        "单集在同一容器编辑，按资料/媒体与播放/字幕分区，返回时保留父草稿",
+        "字幕按语言编辑，提供完成状态摘要；AI重拍开启后显示角色位和模型项",
+        "价格、可播、发布状态分别展示；暂不可播计价关系待确认，不在界面整理中变更"
+      ],
+      "saveBoundary": "应用单集→剧集草稿→保存草稿/发布，三层动作保持明确",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "单集基本信息、媒体、解锁、字幕提供分区定位",
+        "单集固定编辑头和应用按钮，内容独立滚动，减少重复内框",
+        "字幕显示已配置语言摘要；验证应用/草稿/发布边界及Escape返回"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "剧集与单集 / 主页面",
+          "route": "#/series",
+          "condition": "默认状态"
+        },
+        {
+          "name": "剧集 / base",
+          "route": "#/series?edit=city&tab=base",
+          "condition": "默认状态"
+        },
+        {
+          "name": "剧集 / AI 重拍开启与角色位",
+          "route": "#/series?edit=city&tab=base",
+          "condition": "AI重拍=true；至少一个角色位"
+        },
+        {
+          "name": "剧集 / episodes",
+          "route": "#/series?edit=city&tab=episodes",
+          "condition": "默认状态"
+        },
+        {
+          "name": "单集 / 基础、媒体、字幕",
+          "route": "#/series?edit=city&tab=episodes",
+          "condition": "默认状态"
+        },
+        {
+          "name": "单集 / 付费分支",
+          "route": "#/series?edit=city&tab=episodes",
+          "condition": "free=false"
+        },
+        {
+          "name": "剧集 / publish",
+          "route": "#/series?edit=city&tab=publish",
+          "condition": "默认状态"
+        },
+        {
+          "name": "分集 / 批量导入核对",
+          "route": "#/series?edit=city&tab=episodes",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "素材库",
+      "priority": "P2",
+      "originalFeatures": [
+        "assets"
+      ],
+      "detailScope": [
+        "素材目录、上传、文件详情、引用关系、选择器"
+      ],
+      "actions": [
+        "已有共享选择器，继续统一详情",
+        "文件详情集中维护名称、类型、尺寸和引用；固定元信息改只读",
+        "业务页选素材后就近预览/替换/清除，复用同一选择器",
+        "公开封面、生成输入、付费媒体等按用途限制候选，不把引用规则写回素材本身"
+      ],
+      "saveBoundary": "素材记录独立保存；业务用途在业务对象草稿中保存",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "新增素材保存后切换到对应来源并展示结果",
+        "保留共享素材选择器、类型候选和业务引用",
+        "只读元信息保持只读，原文件名和类型记录保留"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "素材库 / 主页面",
+          "route": "#/workspace?module=assets",
+          "condition": "默认状态"
+        },
+        {
+          "name": "素材库 / 配置与列表",
+          "route": "#/workspace?module=assets&tab=library",
+          "condition": "默认状态"
+        },
+        {
+          "name": "素材库 / 记录详情",
+          "route": "#/workspace?module=assets&tab=library&detail=library-1",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "creation",
+      "title": "创作配置",
+      "priority": "P1",
+      "originalFeatures": [
+        "tools"
+      ],
+      "detailScope": [
+        "全部模板、原三目录、模板三组、时长档位、素材抽屉、照片/视频、向导九类选项、擦除、混剪、创作首页"
+      ],
+      "actions": [
+        "目录和素材抽屉已整合，继续逐工具核对",
+        "模板按类型/用途/人脸/时长显示对应字段；每个时长行展示规格、售价、素材摘要",
+        "素材维护只留共享抽屉；技术路线默认折叠，仍可查看有效模型与来源",
+        "照片与视频保持明确模式；基础、生成条件、素材选项共用任务结构",
+        "向导九类选项保留筛选和子编辑；选项应用到工具草稿，父页保存本工具",
+        "混剪2—5段阶梯价保留；创作首页六入口集中维护显示、排序和默认入口"
+      ],
+      "saveBoundary": "模板按原目录/记录保存；工具各自保存；素材完成不等于模板已保存",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "保存本工具与应用到工具草稿的动作区分",
+        "模板三目录、时长素材抽屉、照片/视频及向导选项逐分支复核",
+        "验证逐画幅、5/10/15秒、仅预览、静态原图/循环视频及原独立价格"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "创作工具 / 主页面",
+          "route": "#/tools?tool=templates",
+          "condition": "默认状态"
+        },
+        {
+          "name": "全部模板 / 配置与列表",
+          "route": "#/workspace?module=templates&tab=all",
+          "condition": "默认状态"
+        },
+        {
+          "name": "全部模板 / 记录详情",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "全部模板 / 详情标签 1",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "全部模板 / 详情标签 2",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "换脸模板 / 配置与列表",
+          "route": "#/workspace?module=templates&tab=face",
+          "condition": "默认状态"
+        },
+        {
+          "name": "换脸模板 / 记录详情",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "换脸模板 / 详情标签 1",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "换脸模板 / 详情标签 2",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "情侣模板 / 配置与列表",
+          "route": "#/workspace?module=templates&tab=couple",
+          "condition": "默认状态"
+        },
+        {
+          "name": "情侣模板 / 记录详情",
+          "route": "#/workspace?module=templates&tab=couple&detail=couple-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "情侣模板 / 详情标签 1",
+          "route": "#/workspace?module=templates&tab=couple&detail=couple-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "情侣模板 / 详情标签 2",
+          "route": "#/workspace?module=templates&tab=couple&detail=couple-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "场景混剪素材 / 配置与列表",
+          "route": "#/workspace?module=templates&tab=mix",
+          "condition": "默认状态"
+        },
+        {
+          "name": "场景混剪素材 / 记录详情",
+          "route": "#/workspace?module=templates&tab=mix&detail=mix-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "场景混剪素材 / 详情标签 1",
+          "route": "#/workspace?module=templates&tab=mix&detail=mix-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "场景混剪素材 / 详情标签 2",
+          "route": "#/workspace?module=templates&tab=mix&detail=mix-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "创作首页 / 配置与列表",
+          "route": "#/workspace?module=tool-settings&tab=home",
+          "condition": "默认状态"
+        },
+        {
+          "name": "角色创建向导 / 配置与列表",
+          "route": "#/tools?tool=wizard&tab=generation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "AI 擦除 / 配置与列表",
+          "route": "#/tools?tool=eraser&tab=generation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "自定义照片 / 配置与列表",
+          "route": "#/tools?tool=photo&tab=generation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "自定义视频 / 配置与列表",
+          "route": "#/tools?tool=video&tab=generation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "场景混剪 / 配置与列表",
+          "route": "#/tools?tool=mix&tab=generation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "wizard / basic",
+          "route": "#/tools?tool=wizard&tab=basic",
+          "condition": "默认状态"
+        },
+        {
+          "name": "wizard / generation",
+          "route": "#/tools?tool=wizard&tab=generation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "wizard / materials",
+          "route": "#/tools?tool=wizard&tab=materials",
+          "condition": "默认状态"
+        },
+        {
+          "name": "wizard / 素材选项详情",
+          "route": "#/tools?tool=wizard&tab=materials",
+          "condition": "默认状态"
+        },
+        {
+          "name": "photo / basic",
+          "route": "#/tools?tool=photo&tab=basic",
+          "condition": "默认状态"
+        },
+        {
+          "name": "photo / generation",
+          "route": "#/tools?tool=photo&tab=generation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "photo / materials",
+          "route": "#/tools?tool=photo&tab=materials",
+          "condition": "默认状态"
+        },
+        {
+          "name": "photo / 素材选项详情",
+          "route": "#/tools?tool=photo&tab=materials",
+          "condition": "默认状态"
+        },
+        {
+          "name": "video / basic",
+          "route": "#/tools?tool=video&tab=basic",
+          "condition": "默认状态"
+        },
+        {
+          "name": "video / generation",
+          "route": "#/tools?tool=video&tab=generation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "video / materials",
+          "route": "#/tools?tool=video&tab=materials",
+          "condition": "默认状态"
+        },
+        {
+          "name": "video / 素材选项详情",
+          "route": "#/tools?tool=video&tab=materials",
+          "condition": "默认状态"
+        },
+        {
+          "name": "eraser / basic",
+          "route": "#/tools?tool=eraser&tab=basic",
+          "condition": "默认状态"
+        },
+        {
+          "name": "eraser / generation",
+          "route": "#/tools?tool=eraser&tab=generation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "mix / basic",
+          "route": "#/tools?tool=mix&tab=basic",
+          "condition": "默认状态"
+        },
+        {
+          "name": "mix / generation",
+          "route": "#/tools?tool=mix&tab=generation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "mix / materials",
+          "route": "#/tools?tool=mix&tab=materials",
+          "condition": "默认状态"
+        },
+        {
+          "name": "photo / 逐画幅规格新增行",
+          "route": "#/tools?tool=photo&tab=generation",
+          "condition": "至少一个画幅专用规格行"
+        },
+        {
+          "name": "video / 逐画幅规格新增行",
+          "route": "#/tools?tool=video&tab=generation",
+          "condition": "至少一个画幅专用规格行"
+        },
+        {
+          "name": "eraser / 逐画幅规格新增行",
+          "route": "#/tools?tool=eraser&tab=generation",
+          "condition": "至少一个画幅专用规格行"
+        },
+        {
+          "name": "wizard / 静态原图分支",
+          "route": "#/tools?tool=wizard&tab=materials",
+          "condition": "静态原图已选择；循环预览禁用但保留值"
+        },
+        {
+          "name": "photo / 静态原图分支",
+          "route": "#/tools?tool=photo&tab=materials",
+          "condition": "静态原图已选择；循环预览禁用但保留值"
+        },
+        {
+          "name": "video / 静态原图分支",
+          "route": "#/tools?tool=video&tab=materials",
+          "condition": "静态原图已选择；循环预览禁用但保留值"
+        },
+        {
+          "name": "模板 / 批量状态",
+          "route": "#/tools?tool=templates",
+          "condition": "默认状态"
+        },
+        {
+          "name": "模板 / 图片/单人/换脸 / 0",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "图片；单人；换脸"
+        },
+        {
+          "name": "模板 / 图片/单人/换脸 / 1",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "图片；单人；换脸"
+        },
+        {
+          "name": "模板 / 图片/单人/换脸 / 2",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "图片；单人；换脸"
+        },
+        {
+          "name": "模板 / 视频/单人/换脸 / 0",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；换脸"
+        },
+        {
+          "name": "模板 / 视频/单人/换脸 / 1",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；换脸"
+        },
+        {
+          "name": "模板 / 视频/单人/换脸 / 2",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；换脸"
+        },
+        {
+          "name": "模板 / 视频/双人/换脸 / 0",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；双人；换脸"
+        },
+        {
+          "name": "模板 / 视频/双人/换脸 / 1",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；双人；换脸"
+        },
+        {
+          "name": "模板 / 视频/双人/换脸 / 2",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；双人；换脸"
+        },
+        {
+          "name": "模板 / 图片/单人/仅预览 / 0",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "图片；单人；仅预览"
+        },
+        {
+          "name": "模板 / 图片/单人/仅预览 / 1",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "图片；单人；仅预览"
+        },
+        {
+          "name": "模板 / 图片/单人/仅预览 / 2",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "图片；单人；仅预览"
+        },
+        {
+          "name": "模板 / 视频/单人/仅预览 / 0",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；仅预览"
+        },
+        {
+          "name": "模板 / 视频/单人/仅预览 / 1",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；仅预览"
+        },
+        {
+          "name": "模板 / 视频/单人/仅预览 / 2",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；仅预览"
+        },
+        {
+          "name": "模板 / 视频/单人/仅场景混剪 / 0",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；仅场景混剪"
+        },
+        {
+          "name": "模板 / 视频/单人/仅场景混剪 / 1",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；仅场景混剪"
+        },
+        {
+          "name": "模板 / 视频/单人/仅场景混剪 / 2",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；仅场景混剪"
+        },
+        {
+          "name": "模板 / 视频/单人/换脸和场景混剪 / 0",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；换脸和场景混剪"
+        },
+        {
+          "name": "模板 / 视频/单人/换脸和场景混剪 / 1",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；换脸和场景混剪"
+        },
+        {
+          "name": "模板 / 视频/单人/换脸和场景混剪 / 2",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "视频；单人；换脸和场景混剪"
+        },
+        {
+          "name": "共享素材编辑 / cover",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "共享素材编辑 / preview",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "共享素材编辑 / source",
+          "route": "#/workspace?module=templates&tab=face&detail=face-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "共享素材编辑 / source5",
+          "route": "#/workspace?module=templates&tab=couple&detail=couple-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "共享素材编辑 / source10",
+          "route": "#/workspace?module=templates&tab=couple&detail=couple-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "共享素材编辑 / source15",
+          "route": "#/workspace?module=templates&tab=couple&detail=couple-1",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "AI业务设置",
+      "priority": "P2",
+      "originalFeatures": [
+        "functions"
+      ],
+      "detailScope": [
+        "业务绑定、执行路线、业务提示词、协议摘要"
+      ],
+      "actions": [
+        "沿用已有业务分组，继续核对来源",
+        "先展示业务用途、有效路线、模型和规格；提示词按实际能力展开",
+        "业务默认只在此维护，工具/角色例外显示来源并跳到所属对象",
+        "协议映射改为只读或高级项；不按模型名称误删多模态字段"
+      ],
+      "saveBoundary": "保存当前业务绑定，其他对象例外不连带覆盖",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "只读协议默认收起，业务路线与提示词分区保留",
+        "核对默认模型/规格来源及原能力条件，不改变执行绑定"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "功能模型设置 / 主页面",
+          "route": "#/workspace?module=functions",
+          "condition": "默认状态"
+        },
+        {
+          "name": "业务功能绑定 / 配置与列表",
+          "route": "#/workspace?module=functions&tab=bindings",
+          "condition": "默认状态"
+        },
+        {
+          "name": "业务功能绑定 / 记录详情",
+          "route": "#/workspace?module=functions&tab=bindings&detail=bindings-1",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "model-center",
+      "title": "模型与计费",
+      "priority": "P0",
+      "originalFeatures": [
+        "providers",
+        "pricing"
+      ],
+      "detailScope": [
+        "服务商、模型、输入约束、规格生成、计费、运行交付、引用影响、测算口径"
+      ],
+      "actions": [
+        "共享规格详情已完成，确认遗漏一个页级入口",
+        "补回规格与价格页的“测算口径”入口，恢复测算币值 USD/金币字段",
+        "测算口径为页级设置，单独保存；不得混进每条规格价格或当成真实汇率",
+        "规格四分区继续保留，生成/运行草稿与计费草稿分别保存",
+        "成本默认收起；显示当前规格与引用影响，参数表与高级JSON不重复维护同一参数",
+        "服务商连接与模型能力保留技术目录，按能力显示输入/输出约束"
+      ],
+      "saveBoundary": "测算口径、服务商、模型、规格定义、规格计费分别保存",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "恢复页级测算口径，独立保存并遵循计费权限",
+        "运行区拆为输入响应与成果交付，字段完整保留",
+        "14个旧定价链接按规格关联定位，修复两组编号碰撞",
+        "未关联旧价格只读保留；仅模型权限不显示计费列/筛选/详情"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "模型定价 / 主页面",
+          "route": "#/workspace?module=providers&tab=specs&pane=pricing",
+          "condition": "默认状态"
+        },
+        {
+          "name": "AI 服务商与模型 / 主页面",
+          "route": "#/workspace?module=providers",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定价 / 配置与列表",
+          "route": "#/workspace?module=providers&tab=specs&pane=pricing",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定价 / 记录详情",
+          "route": "#/workspace?module=providers&tab=specs&pane=pricing&detail=specs-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定价 / 规格详情 generation",
+          "route": "#/workspace?module=providers&tab=specs&pane=pricing&detail=specs-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定价 / 规格详情 pricing",
+          "route": "#/workspace?module=providers&tab=specs&pane=pricing&detail=specs-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定价 / 规格详情 runtime",
+          "route": "#/workspace?module=providers&tab=specs&pane=pricing&detail=specs-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定价 / 规格详情 references",
+          "route": "#/workspace?module=providers&tab=specs&pane=pricing&detail=specs-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "AI 服务商 / 配置与列表",
+          "route": "#/workspace?module=providers&tab=providers",
+          "condition": "默认状态"
+        },
+        {
+          "name": "AI 服务商 / 记录详情",
+          "route": "#/workspace?module=providers&tab=providers&detail=providers-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "模型目录 / 配置与列表",
+          "route": "#/workspace?module=providers&tab=models",
+          "condition": "默认状态"
+        },
+        {
+          "name": "模型目录 / 记录详情",
+          "route": "#/workspace?module=providers&tab=models&detail=models-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定义 / 配置与列表",
+          "route": "#/workspace?module=providers&tab=specs",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定义 / 记录详情",
+          "route": "#/workspace?module=providers&tab=specs&detail=specs-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定义 / 规格详情 generation",
+          "route": "#/workspace?module=providers&tab=specs&detail=specs-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定义 / 规格详情 pricing",
+          "route": "#/workspace?module=providers&tab=specs&detail=specs-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定义 / 规格详情 runtime",
+          "route": "#/workspace?module=providers&tab=specs&detail=specs-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "规格定义 / 规格详情 references",
+          "route": "#/workspace?module=providers&tab=specs&detail=specs-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "models / 记录分支 2",
+          "route": "#/workspace?module=providers&tab=models&detail=models-3",
+          "condition": "默认状态"
+        },
+        {
+          "name": "模型 / 列表输入约束及枚举",
+          "route": "#/workspace?module=providers&tab=models&detail=models-3",
+          "condition": "输入类型=array；限制可选值=true"
+        },
+        {
+          "name": "模型 / 数字输入约束",
+          "route": "#/workspace?module=providers&tab=models&detail=models-3",
+          "condition": "输入类型=number"
+        },
+        {
+          "name": "specs / 记录分支 2",
+          "route": "#/workspace?module=providers&tab=specs&detail=definition-persona",
+          "condition": "默认状态"
+        },
+        {
+          "name": "specs / 记录分支 1",
+          "route": "#/workspace?module=providers&tab=specs&detail=specs-2",
+          "condition": "默认状态"
+        },
+        {
+          "name": "页级测算口径",
+          "route": "#/workspace?module=providers&tab=specs&pane=pricing",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "AI任务记录",
+      "priority": "P2",
+      "originalFeatures": [
+        "jobs"
+      ],
+      "detailScope": [
+        "任务筛选、任务摘要、输入输出、计费成本、失败原因、关联作品/流程"
+      ],
+      "actions": [
+        "关联查看已调整，继续复核详情密度",
+        "顶部先展示任务对象、状态、模型规格和失败原因",
+        "结果与扣款分开；成功打开关联成果，失败不伪造成功成果",
+        "技术报文放高级区，通过固定编号打开用户/作品/流程"
+      ],
+      "saveBoundary": "详情只读；不新增真实重试、扣费或重新交付动作",
+      "status": "保留并复核",
+      "implementedChanges": [
+        "保留任务状态、预留/已确认成本、钱包扣款与失败原因",
+        "成功任务关联成果，失败任务关联失败节点，共用详情返回"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "AI 任务记录 / 主页面",
+          "route": "#/workspace?module=jobs",
+          "condition": "默认状态"
+        },
+        {
+          "name": "近期任务 / 配置与列表",
+          "route": "#/workspace?module=jobs&tab=recent",
+          "condition": "默认状态"
+        },
+        {
+          "name": "近期任务 / 记录详情",
+          "route": "#/workspace?module=jobs&tab=recent&detail=recent-1",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "translation",
+      "title": "多语言内容",
+      "priority": "P1",
+      "originalFeatures": [
+        "translation"
+      ],
+      "detailScope": [
+        "全站目录、内容版本、六语言校对、翻译服务配置、原内容校对入口"
+      ],
+      "actions": [
+        "共用译文记录已实现，部分关联仅有示例",
+        "源文案只读，译文按对象编号、版本和语言组织",
+        "内容详情和翻译中心使用同一校对编辑器；完善未关联对象的待翻译/空态入口",
+        "草稿与已生效版本分开；同语言版本不复制一套编辑状态",
+        "服务连接单独配置，人工校对不混入连接凭据"
+      ],
+      "saveBoundary": "按对象/版本/语言保存；翻译服务配置独立保存",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "未建立译文的对象显示空态，可新建同对象/版本记录",
+        "校对链接明确对象、版本、语言；不同语言和版本分别保存",
+        "草稿缓存按对象/版本隔离；新对象未保存前不建立孤立译文",
+        "其他入口保存译文后，返回读取最新记录，不覆盖未保存草稿",
+        "源文案只读，原人工锁定与译文服务设置保留"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "自动翻译 / 主页面",
+          "route": "#/workspace?module=translation",
+          "condition": "默认状态"
+        },
+        {
+          "name": "内容译文 / 配置与列表",
+          "route": "#/workspace?module=translation&tab=content",
+          "condition": "默认状态"
+        },
+        {
+          "name": "内容译文 / 记录详情",
+          "route": "#/workspace?module=translation&tab=content&detail=content-1",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "title": "商品管理",
+      "priority": "P1",
+      "originalFeatures": [
+        "store"
+      ],
+      "detailScope": [
+        "全部商品、金币包、会员、首购、剧票、随单赠品、商店设置"
+      ],
+      "actions": [
+        "聚合列表已完成，继续核对商品适用分支",
+        "共用资料/售价/展示骨架，按商品类型显示购买条件、到账和有效期",
+        "金币、会员期限、剧票、永久赠品保持不同字段和摘要",
+        "不适用设置隐藏但保留旧值；首购是否含订阅、权益叠加规则未确认前不删除",
+        "赠品复用素材选择器；商店开关与单个商品权益分开"
+      ],
+      "saveBoundary": "保存当前原类型商品；全店展示设置独立保存",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "商品详情增加分区定位；低频展示文案/排序收起",
+        "非会员商品的旧套餐策略收进保留配置，不删除未确认字段",
+        "明确保存当前商品；四类商品、永久赠品与权益摘要回归"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "商店管理 / 主页面",
+          "route": "#/workspace?module=store",
+          "condition": "默认状态"
+        },
+        {
+          "name": "全部商品 / 配置与列表",
+          "route": "#/workspace?module=store&tab=all",
+          "condition": "默认状态"
+        },
+        {
+          "name": "全部商品 / 记录详情",
+          "route": "#/workspace?module=store&tab=coins&detail=coins-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "金币 / 配置与列表",
+          "route": "#/workspace?module=store&tab=coins",
+          "condition": "默认状态"
+        },
+        {
+          "name": "金币 / 记录详情",
+          "route": "#/workspace?module=store&tab=coins&detail=coins-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "会员 / 配置与列表",
+          "route": "#/workspace?module=store&tab=members",
+          "condition": "默认状态"
+        },
+        {
+          "name": "会员 / 记录详情",
+          "route": "#/workspace?module=store&tab=members&detail=members-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "首购 / 配置与列表",
+          "route": "#/workspace?module=store&tab=firstbuy",
+          "condition": "默认状态"
+        },
+        {
+          "name": "首购 / 记录详情",
+          "route": "#/workspace?module=store&tab=firstbuy&detail=firstbuy-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "剧票 / 配置与列表",
+          "route": "#/workspace?module=store&tab=passes",
+          "condition": "默认状态"
+        },
+        {
+          "name": "剧票 / 记录详情",
+          "route": "#/workspace?module=store&tab=passes&detail=passes-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "商店设置 / 配置与列表",
+          "route": "#/workspace?module=store&tab=settings",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "title": "交易与对账",
+      "priority": "P2",
+      "originalFeatures": [
+        "orders",
+        "revenue"
+      ],
+      "detailScope": [
+        "订单列表、交易与权益、事件时间线、关联用户、收款汇总"
+      ],
+      "actions": [
+        "工作区已整合，详情沿用并继续核对",
+        "订单详情先看是否付款、实收与权益交付；流程报文按需展开",
+        "关联用户、任务和流程就近打开并保留原订单位置",
+        "收款汇总保留支付方式、原币种和退款口径，不把汇总当成单笔资金明细"
+      ],
+      "saveBoundary": "查询与详情只读，不新增未确认的退款或补单入口",
+      "status": "保留并复核",
+      "implementedChanges": [
+        "保留订单交易/实收/权益/时间线和原币种汇总",
+        "关联用户与流程就近查看，返回保留原对象，不新增退款或补单动作"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "交易订单 / 主页面",
+          "route": "#/orders",
+          "condition": "默认状态"
+        },
+        {
+          "name": "收款与对账 / 主页面",
+          "route": "#/workspace?module=revenue",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 配置与列表",
+          "route": "#/workspace?module=revenue&tab=report",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 记录详情",
+          "route": "#/workspace?module=revenue&tab=report&detail=report-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "订单 / completed / 交易权益",
+          "route": "#/orders?order=DEMO-1024",
+          "condition": "默认状态"
+        },
+        {
+          "name": "订单 / completed / 事件时间线",
+          "route": "#/orders?order=DEMO-1024",
+          "condition": "默认状态"
+        },
+        {
+          "name": "订单 / pending / 交易权益",
+          "route": "#/orders?order=DEMO-1023",
+          "condition": "默认状态"
+        },
+        {
+          "name": "订单 / pending / 事件时间线",
+          "route": "#/orders?order=DEMO-1023",
+          "condition": "默认状态"
+        },
+        {
+          "name": "订单 / processing / 交易权益",
+          "route": "#/orders?order=DEMO-1022",
+          "condition": "默认状态"
+        },
+        {
+          "name": "订单 / processing / 事件时间线",
+          "route": "#/orders?order=DEMO-1022",
+          "condition": "默认状态"
+        },
+        {
+          "name": "订单 / closed / 交易权益",
+          "route": "#/orders?order=DEMO-1021",
+          "condition": "默认状态"
+        },
+        {
+          "name": "订单 / closed / 事件时间线",
+          "route": "#/orders?order=DEMO-1021",
+          "condition": "默认状态"
+        },
+        {
+          "name": "订单 / completed / 交易权益",
+          "route": "#/orders?order=DEMO-1020",
+          "condition": "默认状态"
+        },
+        {
+          "name": "订单 / completed / 事件时间线",
+          "route": "#/orders?order=DEMO-1020",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "支付配置",
+      "priority": "P2",
+      "originalFeatures": [
+        "payments"
+      ],
+      "detailScope": [
+        "通道商户设置、UPI设备/应用矩阵、USDT主网与换算、回调"
+      ],
+      "actions": [
+        "已有矩阵与USDT分支，需逐分支复核",
+        "常用区显示通道状态、接单与必要配置；凭据/回调放独立高级区",
+        "UPI设备与应用共用矩阵，依赖总开关约束选择",
+        "USDT按支付方式显示主网、换算和账单有效期，其他通道不展示这些项",
+        "测试/预览与实际启用按钮明确区分"
+      ],
+      "saveBoundary": "通道与收银台各自保存，保留原依赖校验",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "收银台保存范围明确，通道分区定位",
+        "UPI总开关/设备/应用矩阵及USDT主网、换算、有效期回归"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "支付方式 / 主页面",
+          "route": "#/workspace?module=payments",
+          "condition": "默认状态"
+        },
+        {
+          "name": "支付通道 / 配置与列表",
+          "route": "#/workspace?module=payments&tab=channels",
+          "condition": "默认状态"
+        },
+        {
+          "name": "支付通道 / 记录详情",
+          "route": "#/workspace?module=payments&tab=channels&detail=channels-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "H5 收银台 / 配置与列表",
+          "route": "#/workspace?module=payments&tab=checkout",
+          "condition": "默认状态"
+        },
+        {
+          "name": "channels / 记录分支 1",
+          "route": "#/workspace?module=payments&tab=channels&detail=channels-2",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "users",
+      "title": "用户中心",
+      "priority": "P1",
+      "originalFeatures": [
+        "users",
+        "behaviors"
+      ],
+      "detailScope": [
+        "用户概览、资产权益、金币/额度/权益/会员操作、四类活动、全站活动目录"
+      ],
+      "actions": [
+        "工作区与上下文已整合，继续精简内部详情",
+        "概览只显示资料和关键状态；资产权益集中余额、会员、额度与账本",
+        "四类活动保留独立筛选及统一记录详情；单用户固定UID，全站范围明确",
+        "人工调整集中到就近操作，原因和确认必需；返回后刷新当前资产",
+        "只读记录不伪装成编辑表单，低频账本细项按需展开"
+      ],
+      "saveBoundary": "资料、调账、权益、会员各自确认并记录审计",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "资产详情可定位额度、权益、账本等分区",
+        "保留概览/资产/活动三组，四类活动固定UID筛选与空态",
+        "关联调整返回刷新资产，仍保留原筛选和草稿"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "用户管理 / 主页面",
+          "route": "#/workspace?module=users",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户作品与行为 / 主页面",
+          "route": "#/workspace?module=behaviors",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户列表 / 配置与列表",
+          "route": "#/workspace?module=users&tab=directory",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户列表 / 记录详情",
+          "route": "#/workspace?module=users&tab=directory&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户列表 / 详情标签 1",
+          "route": "#/workspace?module=users&tab=directory&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户列表 / 详情标签 2",
+          "route": "#/workspace?module=users&tab=directory&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户作品 / 配置与列表",
+          "route": "#/workspace?module=behaviors&tab=works",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户作品 / 记录详情",
+          "route": "#/workspace?module=behaviors&tab=works&detail=works-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "聊天记录 / 配置与列表",
+          "route": "#/workspace?module=behaviors&tab=chat",
+          "condition": "默认状态"
+        },
+        {
+          "name": "聊天记录 / 记录详情",
+          "route": "#/workspace?module=behaviors&tab=chat&detail=chat-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "解锁剧集与内容 / 配置与列表",
+          "route": "#/workspace?module=behaviors&tab=unlocks",
+          "condition": "默认状态"
+        },
+        {
+          "name": "解锁剧集与内容 / 记录详情",
+          "route": "#/workspace?module=behaviors&tab=unlocks&detail=unlocks-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "直播送礼与私密房 / 配置与列表",
+          "route": "#/workspace?module=behaviors&tab=gifts",
+          "condition": "默认状态"
+        },
+        {
+          "name": "直播送礼与私密房 / 记录详情",
+          "route": "#/workspace?module=behaviors&tab=gifts&detail=gifts-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "资产操作 / 调整金币",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "资产操作 / 调整使用额度",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "资产操作 / 发放内容权益",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "资产操作 / 撤销内容权益",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "资产操作 / 赠送会员",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "资产操作 / 延长会员",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "资产操作 / 撤销赠送会员",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户 / 活动记录类型 2",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户 / 活动记录类型 3",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户 / 活动记录类型 4",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "用户 / 活动记录类型 5",
+          "route": "#/workspace?module=users&detail=directory-1",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "在线客服",
+      "priority": "P1",
+      "originalFeatures": [
+        "support"
+      ],
+      "detailScope": [
+        "会话目录、消息、回复附件、用户上下文、关联订单与记录"
+      ],
+      "actions": [
+        "关联返回和附件保留已完成，继续复核工作台",
+        "会话及回复为主区域，用户资产和关联入口为辅助上下文",
+        "同一个用户资料只读共享，不再维护会话内第二套余额",
+        "关联详情返回保持回复、附件和滚动；未关联用户显示明确空态"
+      ],
+      "saveBoundary": "回复与会话状态单独保存，资产调整在用户详情完成",
+      "status": "保留并复核",
+      "implementedChanges": [
+        "会话、回复、附件与用户上下文结构保留",
+        "验证用户→订单→流程逐层返回，回复文本和文件对象不丢"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "在线客服 / 主页面",
+          "route": "#/workspace?module=support",
+          "condition": "默认状态"
+        },
+        {
+          "name": "客服会话 / 配置与列表",
+          "route": "#/workspace?module=support&tab=conversations",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "分析中心",
+      "priority": "P2",
+      "originalFeatures": [
+        "activity",
+        "transactions",
+        "generation-cost",
+        "publication",
+        "acquisition"
+      ],
+      "detailScope": [
+        "用户与活跃、支付、AI成本、内容发布、投放归因、花费台账"
+      ],
+      "actions": [
+        "五份报表已归工作区，继续复核每份明细",
+        "统一查询布局和导出位置，分别保留指标、明细列与已执行筛选",
+        "定义、未知成本和未接入状态放对应指标附近，避免零值误读",
+        "复用唯一花费录入；不同币种、日期含义和账号范围不默认混算"
+      ],
+      "saveBoundary": "查询只读；花费台账独立保存",
+      "status": "保留并复核",
+      "implementedChanges": [
+        "五份报表各自保留筛选与明细，口径和币种不混算",
+        "验证已执行查询切换恢复，花费录入仍共用唯一台账"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "用户与活跃 / 主页面",
+          "route": "#/workspace?module=activity",
+          "condition": "默认状态"
+        },
+        {
+          "name": "支付分析 / 主页面",
+          "route": "#/workspace?module=transactions",
+          "condition": "默认状态"
+        },
+        {
+          "name": "创作与 AI 成本 / 主页面",
+          "route": "#/workspace?module=generation-cost",
+          "condition": "默认状态"
+        },
+        {
+          "name": "内容发布统计 / 主页面",
+          "route": "#/workspace?module=publication",
+          "condition": "默认状态"
+        },
+        {
+          "name": "投放与归因 / 主页面",
+          "route": "#/workspace?module=acquisition",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 配置与列表",
+          "route": "#/workspace?module=activity&tab=report",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 记录详情",
+          "route": "#/workspace?module=activity&tab=report&detail=report-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 配置与列表",
+          "route": "#/workspace?module=transactions&tab=report",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 记录详情",
+          "route": "#/workspace?module=transactions&tab=report&detail=report-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 配置与列表",
+          "route": "#/workspace?module=generation-cost&tab=report",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 配置与列表",
+          "route": "#/workspace?module=publication&tab=report",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 记录详情",
+          "route": "#/workspace?module=publication&tab=report&detail=report-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 配置与列表",
+          "route": "#/workspace?module=acquisition&tab=report",
+          "condition": "默认状态"
+        },
+        {
+          "name": "统计明细 / 记录详情",
+          "route": "#/workspace?module=acquisition&tab=report&detail=report-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "投放 / 花费录入",
+          "route": "#/workspace?module=acquisition",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "flows",
+      "title": "流程日志",
+      "priority": "P2",
+      "originalFeatures": [
+        "order-logs",
+        "upload-logs",
+        "ai-logs",
+        "work-logs",
+        "chat-logs"
+      ],
+      "detailScope": [
+        "订单、上传、AI、作品、聊天五类列表与节点、请求响应"
+      ],
+      "actions": [
+        "统一查看器已完成，继续核对节点字段",
+        "相同位置提供筛选、状态、失败原因与节点时间线",
+        "不同业务保留各自节点和列；业务关闭与技术执行成功分别展示",
+        "请求/响应默认折叠，关联对象就近打开，返回保留日志查询"
+      ],
+      "saveBoundary": "日志只读，不将合并查看器变成可重试的执行入口",
+      "status": "保留并复核",
+      "implementedChanges": [
+        "保留五业务查看器、专属列和失败节点",
+        "请求/响应按需展开，业务状态与执行节点分别显示，原链接可达"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "订单日志 / 主页面",
+          "route": "#/workspace?module=order-logs",
+          "condition": "默认状态"
+        },
+        {
+          "name": "上传日志 / 主页面",
+          "route": "#/workspace?module=upload-logs",
+          "condition": "默认状态"
+        },
+        {
+          "name": "AI 生成日志 / 主页面",
+          "route": "#/workspace?module=ai-logs",
+          "condition": "默认状态"
+        },
+        {
+          "name": "作品展示日志 / 主页面",
+          "route": "#/workspace?module=work-logs",
+          "condition": "默认状态"
+        },
+        {
+          "name": "聊天与直播日志 / 主页面",
+          "route": "#/workspace?module=chat-logs",
+          "condition": "默认状态"
+        },
+        {
+          "name": "流程列表 / 配置与列表",
+          "route": "#/workspace?module=order-logs&tab=flows",
+          "condition": "默认状态"
+        },
+        {
+          "name": "流程列表 / 记录详情",
+          "route": "#/workspace?module=order-logs&tab=flows&detail=flows-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "流程列表 / 配置与列表",
+          "route": "#/workspace?module=upload-logs&tab=flows",
+          "condition": "默认状态"
+        },
+        {
+          "name": "流程列表 / 记录详情",
+          "route": "#/workspace?module=upload-logs&tab=flows&detail=flows-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "流程列表 / 配置与列表",
+          "route": "#/workspace?module=ai-logs&tab=flows",
+          "condition": "默认状态"
+        },
+        {
+          "name": "流程列表 / 记录详情",
+          "route": "#/workspace?module=ai-logs&tab=flows&detail=flows-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "流程列表 / 配置与列表",
+          "route": "#/workspace?module=work-logs&tab=flows",
+          "condition": "默认状态"
+        },
+        {
+          "name": "流程列表 / 记录详情",
+          "route": "#/workspace?module=work-logs&tab=flows&detail=flows-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "流程列表 / 配置与列表",
+          "route": "#/workspace?module=chat-logs&tab=flows",
+          "condition": "默认状态"
+        },
+        {
+          "name": "流程列表 / 记录详情",
+          "route": "#/workspace?module=chat-logs&tab=flows&detail=flows-1",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "全站规则",
+      "priority": "P2",
+      "originalFeatures": [
+        "rules"
+      ],
+      "detailScope": [
+        "互动、绑定奖励、安装引导、维护模式"
+      ],
+      "actions": [
+        "已有按开关展开，继续核对分组和例外来源",
+        "按任务显示四类规则，开启后显示从属字段，关闭保留值",
+        "全站默认与角色/工具例外显示来源，不合并为一项覆盖值",
+        "0/空值和多层免费额度的优先级先确认规则表，再处理界面摘要"
+      ],
+      "saveBoundary": "保存当前规则组，不连带修改单个角色或工具",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "保存按钮明确为当前规则组",
+        "奖励/安装/维护开关按条件显示，关闭保留旧值；不改0/空与多层优先级"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "全站规则 / 主页面",
+          "route": "#/workspace?module=rules",
+          "condition": "默认状态"
+        },
+        {
+          "name": "互动规则 / 配置与列表",
+          "route": "#/workspace?module=rules&tab=interaction",
+          "condition": "默认状态"
+        },
+        {
+          "name": "账号绑定奖励 / 配置与列表",
+          "route": "#/workspace?module=rules&tab=binding",
+          "condition": "默认状态"
+        },
+        {
+          "name": "安装引导 / 配置与列表",
+          "route": "#/workspace?module=rules&tab=install",
+          "condition": "默认状态"
+        },
+        {
+          "name": "维护模式 / 配置与列表",
+          "route": "#/workspace?module=rules&tab=maintenance",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "title": "账号与权限",
+      "priority": "P2",
+      "originalFeatures": [
+        "admins",
+        "roles"
+      ],
+      "detailScope": [
+        "管理员资料、安全、部门/批量操作、角色资料、数据范围、权限矩阵、预览"
+      ],
+      "actions": [
+        "工作区与权限预览已完成，继续复核内部表单",
+        "管理员按身份、授权、安全组织；技术与低频安全项收进高级区",
+        "权限角色集中页面/动作矩阵，数据范围单独维护",
+        "预览按原33功能编号判断，不因21工作区而扩大权限",
+        "成本字段单独授权是未实现的新粒度；是否新增需明确设计，不列为缺页"
+      ],
+      "saveBoundary": "管理员、权限角色、批量操作分别核对与保存",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "管理员与权限详情支持分区定位，安全字段仍在高级区",
+        "保留页面/动作矩阵和独立数据范围，权限预览沿用原33功能",
+        "验证查看角色、仅计费和仅模型三类预览边界"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "管理员 / 主页面",
+          "route": "#/workspace?module=admins",
+          "condition": "默认状态"
+        },
+        {
+          "name": "角色权限 / 主页面",
+          "route": "#/workspace?module=roles",
+          "condition": "默认状态"
+        },
+        {
+          "name": "管理员列表 / 配置与列表",
+          "route": "#/workspace?module=admins&tab=directory",
+          "condition": "默认状态"
+        },
+        {
+          "name": "管理员列表 / 记录详情",
+          "route": "#/workspace?module=admins&tab=directory&detail=directory-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "权限角色 / 配置与列表",
+          "route": "#/workspace?module=roles&tab=roles",
+          "condition": "默认状态"
+        },
+        {
+          "name": "权限角色 / 记录详情",
+          "route": "#/workspace?module=roles&tab=roles&detail=roles-1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "管理员 / 批量转移部门",
+          "route": "#/workspace?module=admins",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "mail",
+      "title": "邮件设置",
+      "priority": "P2",
+      "originalFeatures": [
+        "mail"
+      ],
+      "detailScope": [
+        "SMTP与发件身份、六语言模板、即时预览、本地测试"
+      ],
+      "actions": [
+        "已有语言预览，继续核对长表单",
+        "语言模板编辑与预览并排，窄屏顺序展示",
+        "连接与凭据放独立技术区；变量用选择/提示避免漏写",
+        "切换语言保留草稿，保存当前语言与保存SMTP分别命名"
+      ],
+      "saveBoundary": "SMTP独立保存；模板按语言保存；测试不真实发信",
+      "status": "调整并复核",
+      "implementedChanges": [
+        "模板与当前语言预览同屏，窄屏顺序显示",
+        "区分保存当前语言模板、发信连接和测试设置",
+        "六语言切换保护与模板变量预览回归"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "账号发信设置 / 主页面",
+          "route": "#/workspace?module=mail",
+          "condition": "默认状态"
+        },
+        {
+          "name": "SMTP 与发信身份 / 配置与列表",
+          "route": "#/workspace?module=mail&tab=smtp",
+          "condition": "默认状态"
+        },
+        {
+          "name": "品牌邮件模板 / 配置与列表",
+          "route": "#/workspace?module=mail&tab=templates",
+          "condition": "默认状态"
+        },
+        {
+          "name": "品牌邮件模板 / हिन्दी",
+          "route": "#/workspace?module=mail&tab=templates&sub=1",
+          "condition": "默认状态"
+        },
+        {
+          "name": "品牌邮件模板 / Español",
+          "route": "#/workspace?module=mail&tab=templates&sub=2",
+          "condition": "默认状态"
+        },
+        {
+          "name": "品牌邮件模板 / Português",
+          "route": "#/workspace?module=mail&tab=templates&sub=3",
+          "condition": "默认状态"
+        },
+        {
+          "name": "品牌邮件模板 / 日本語",
+          "route": "#/workspace?module=mail&tab=templates&sub=4",
+          "condition": "默认状态"
+        },
+        {
+          "name": "品牌邮件模板 / 한국어",
+          "route": "#/workspace?module=mail&tab=templates&sub=5",
+          "condition": "默认状态"
+        },
+        {
+          "name": "测试与预览 / 配置与列表",
+          "route": "#/workspace?module=mail&tab=test",
+          "condition": "默认状态"
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "操作审计",
+      "priority": "P2",
+      "originalFeatures": [
+        "audit"
+      ],
+      "detailScope": [
+        "记录筛选、字段差异、原因、完整前后JSON"
+      ],
+      "actions": [
+        "沿用现有详情，继续复核易读性",
+        "首屏看谁在何时改了哪个对象、改动字段及原因",
+        "完整JSON折叠，关联对象按权限就近打开",
+        "保留完整历史字段，不为缩短页面删除原审计数据"
+      ],
+      "saveBoundary": "只读展示，由对应配置或资产操作生成记录",
+      "status": "保留并复核",
+      "implementedChanges": [
+        "保留字段差异优先、完整JSON按需展开",
+        "操作审计与业务流程日志独立，配置/权限/资产操作仍记录审计"
+      ],
+      "reviewedUiStates": [
+        {
+          "name": "操作审计日志 / 主页面",
+          "route": "#/workspace?module=audit",
+          "condition": "默认状态"
+        },
+        {
+          "name": "管理操作记录 / 配置与列表",
+          "route": "#/workspace?module=audit&tab=events",
+          "condition": "默认状态"
+        },
+        {
+          "name": "管理操作记录 / 记录详情",
+          "route": "#/workspace?module=audit&tab=events&detail=events-1",
+          "condition": "默认状态"
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "detailFlows": {
+      "base": "http://127.0.0.1:4186/?v=details2",
+      "checks": [
+        "测算口径恢复，独立保存/重开/放弃保护，不修改规格和价格",
+        "全部规格成本测算读取同一页级币值",
+        "其他角色可建立同对象草稿译文，再进入复用同记录，父角色草稿保留",
+        "剧集草稿和已生效译文分别定位与保存，不互相覆盖",
+        "单集换视频、切换解锁、上传字幕后仍保持分组，草稿值和应用范围正确",
+        "角色聊天分区定位、故事折叠、跨标签草稿保留",
+        "商品低频展示与保留策略收起，字段仍存在",
+        "邮件模板编辑与当前语言预览同屏"
+      ],
+      "errors": []
+    },
+    "detailEdges": {
+      "base": "http://127.0.0.1:4186/?v=details2",
+      "checks": [
+        "无效测算币值阻止保存，存储失败保留草稿且可重试",
+        "测算修改遇到浏览器路由和Escape均有放弃保护",
+        "未找到源对象的校对入口显示空态，不虚构翻译记录",
+        "不同对象和语言互不覆盖，分享定位同对象记录且不重复创建",
+        "新对象未保存前禁止建孤立译文，返回保留源内容草稿",
+        "停用直播配置可展开预配置，开关切换保留私密房字段",
+        "新增测算入口遵循原计费查看/编辑权限",
+        "关联详情内的测算草稿后退有保护，返回仍保留父回复",
+        "390px测算、角色、商品、邮件、单集无页面或弹层横向溢出",
+        "新增素材保存后切换来源并显示结果，避免已保存却看不到"
+      ],
+      "errors": []
+    },
+    "retainedFlows": {
+      "base": "http://127.0.0.1:4186/?v=details2",
+      "checks": [
+        "概览默认同步筛选，显式解锁后保留三组独立查询",
+        "角色公开资料/展示分组，解锁移入相册，跨页草稿值保留",
+        "直播5组，旧心动值链接，条件开关保留值，私密礼物单一维护入口",
+        "共享素材选择器：搜索、筛选候选、选择回写角色草稿",
+        "剧集3项任务，重拍条件展开，单集同工作区应用，保存草稿不发布",
+        "单集返回/Escape未应用修改确认，父草稿仍保持打开",
+        "模板档位→唯一原视频编辑器，价格及媒体引用跨标签保存",
+        "照片/视频共用工作区入口，切换保留各模式草稿",
+        "向导9类选项目录筛选，避免9段大表单",
+        "创作首页展示、排序、默认入口一表维护，默认入口不能关闭，保存重开",
+        "商品共用结构，金额/有效期字段保持独立且高风险保存核对",
+        "规格参数表可编辑与保存，有效参数预览与兼容JSON保留",
+        "H5设备与应用矩阵，UPI总开关联动且保留子值",
+        "用户3组，4类活动记录仍可切换且锁定当前用户",
+        "页面访问与操作权限合成同一矩阵，权限变更保留确认和数据范围",
+        "邮件编辑即时预览，六语言草稿独立并有切换防丢",
+        "规则按开关展示分支，切换保留原配置值",
+        "5类日志共享工作区，业务步骤仍独立，原始报文默认折叠",
+        "低风险备注保存直接反馈，高风险价格/权限保留核对"
+      ],
+      "errors": []
+    },
+    "conditionalFields": {
+      "passed": true,
+      "base": "http://127.0.0.1:4186/?v=details2",
+      "checks": [
+        "图片模板：会员开关、关联角色后聊天换脸目标、较大/较小脸选择、保存重开",
+        "模板用途：仅预览分支隐藏生成/收费项，素材页保留输出画幅和预览布局",
+        "双人视频：5/10/15秒档位、生成方式、专用规格、对应原视频，移除再添加保留值",
+        "仅预览视频：展示生成时长字段可保存",
+        "照片、视频、擦除：逐画幅添加/移除及专用规格，均能独立保存",
+        "自定义视频：前台时长添加/移除，保存与重开保留隐藏档位值",
+        "创建角色：姓名最短与最长限制分别配置",
+        "选项：静态原图与循环预览视频，互斥时禁用并保留旧值",
+        "会员/首购：加赠金币、周期、热门，赠品相册/图片/视频三入口",
+        "角色：个性、多选分类标签、动态页/直播入口及移动端视频素材",
+        "私密房开启分支：单价、最低时长、评分、主视频及私密礼物动作/过渡，统一保存重开",
+        "剧集：浏览/点赞基数、分类多选；分集搜索与分页",
+        "模型输入约束：类型、数值/列表限制、可选值、厂商必填及前台参数映射",
+        "规格：17类已确认参数目录、流式/一次返回、分数MiB限制和成果交付字段",
+        "For You 榜单：标题与副标题独立保存",
+        "用户详情：作品/聊天/解锁/直播四分支均有查询、筛选、分页及空态",
+        "管理员：邮箱和密码占位字段补齐",
+        "390px：档位、模型约束、私密房表单没有外层横向溢出"
+      ],
+      "errors": []
+    },
+    "legacyLinks": {
+      "base": "http://127.0.0.1:4186/?v=details2",
+      "checks": [
+        "全部 14 个旧定价记录链接按specId进入正确规格，包含两组编号碰撞",
+        "失效的旧关联只读保留，不因编号相同打开另一规格",
+        "仅模型查看权限不显示计费列、详情和旧定价入口"
+      ],
+      "aliasCount": 14,
+      "aliases": [
+        {
+          "legacyPriceId": "specs-1",
+          "specId": "persona",
+          "definitionId": "definition-persona",
+          "name": "人设默认"
+        },
+        {
+          "legacyPriceId": "specs-2",
+          "specId": "photo",
+          "definitionId": "definition-photo",
+          "name": "照片默认"
+        },
+        {
+          "legacyPriceId": "specs-3",
+          "specId": "video-5",
+          "definitionId": "specs-1",
+          "name": "视频 5 秒"
+        },
+        {
+          "legacyPriceId": "specs-4",
+          "specId": "video-10",
+          "definitionId": "definition-video-10",
+          "name": "视频 10 秒"
+        },
+        {
+          "legacyPriceId": "price-reply",
+          "specId": "reply",
+          "definitionId": "definition-reply",
+          "name": "角色回复默认"
+        },
+        {
+          "legacyPriceId": "price-live",
+          "specId": "live",
+          "definitionId": "definition-live",
+          "name": "主播接话默认"
+        },
+        {
+          "legacyPriceId": "price-translation",
+          "specId": "translation",
+          "definitionId": "definition-translation",
+          "name": "翻译默认"
+        },
+        {
+          "legacyPriceId": "price-translation-lite",
+          "specId": "translation-lite",
+          "definitionId": "definition-translation-lite",
+          "name": "翻译默认"
+        },
+        {
+          "legacyPriceId": "price-portrait",
+          "specId": "portrait",
+          "definitionId": "definition-portrait",
+          "name": "肖像默认"
+        },
+        {
+          "legacyPriceId": "price-camera",
+          "specId": "camera",
+          "definitionId": "definition-camera",
+          "name": "相机照片默认"
+        },
+        {
+          "legacyPriceId": "price-face-photo",
+          "specId": "face-photo",
+          "definitionId": "definition-face-photo",
+          "name": "照片换脸默认"
+        },
+        {
+          "legacyPriceId": "price-eraser",
+          "specId": "eraser",
+          "definitionId": "definition-eraser",
+          "name": "擦除竖屏"
+        },
+        {
+          "legacyPriceId": "price-face-video",
+          "specId": "face-video",
+          "definitionId": "definition-face-video",
+          "name": "视频换脸默认"
+        },
+        {
+          "legacyPriceId": "price-video-15",
+          "specId": "video-15",
+          "definitionId": "definition-video-15",
+          "name": "视频 15 秒"
+        }
+      ],
+      "errors": []
+    },
+    "translationConsistency": {
+      "base": "http://127.0.0.1:4186/?v=details2",
+      "checks": [
+        "不刷新浏览器，通过翻译中心更新译文后，原内容校对入口读取最新记录"
+      ],
+      "errors": []
+    }
+  },
+  "unchangedRules": [
+    "商品首购与订阅/加赠叠加及生效顺序",
+    "全站、角色、工具和规格免费额度/价格优先级及0/空语义",
+    "暂不可播单集与整季计价、旧购买者关系",
+    "服务商协议和模型/规格限制实际优先级"
+  ],
+  "limits": [
+    "原采集未确认的规则保留原行为，本轮没有自行制定权益叠加、计价或额度优先级",
+    "保存、发布、支付、发信、媒体均为本地原型行为，未连接生产服务",
+    "权限为原型UI预览，不替代服务端鉴权；未新增成本字段单独授权",
+    "仅对已有原后台采集与原型清单作保留、布局及上述交互验收，未重新登录生产后台全量核验"
+  ],
+  "fieldMapping": "DETAIL-FIELD-MAPPING.json",
+  "history": "docs/versions/centers1/index.html"
+}

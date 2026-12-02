@@ -1,8 +1,10 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 centers1：原 33 项后台功能整理为 21 个工作区，保留原功能编号、链接、字段和独立保存范围。内容包括经营指标、内容与素材、商品交易、用户客服、AI 配置、多语言、经营报表、流程日志和系统设置。
+当前版本 details2：按 21 个工作区逐页优化与复核，保留原 33 项功能编号、链接、字段和独立保存范围。内容包括经营指标、内容与素材、商品交易、用户客服、AI 配置、多语言、经营报表、流程日志和系统设置。
 
-本轮实际调整、保存边界与验证结果见 [CENTERS-HANDOFF.md](CENTERS-HANDOFF.md)，逐入口对应见 [CENTER-MAPPING.json](CENTER-MAPPING.json)。整合前的 ops1 已保存为独立可访问版本，使用隔离的浏览器存储。
+本轮实际处理结果见 [DETAILS-HANDOFF.md](DETAILS-HANDOFF.md)、[逐页结果](DETAIL-PAGE-OPTIMIZATION.json) 与 [字段位置映射](DETAIL-FIELD-MAPPING.json)。已有合理结构保留并验收；确认遗漏的测算入口、旧定价错链和其他对象的校对入口已修正。
+
+上一轮工作区归并、保存边界与验证结果见 [CENTERS-HANDOFF.md](CENTERS-HANDOFF.md)，逐入口对应见 [CENTER-MAPPING.json](CENTER-MAPPING.json)。ops1、centers1 均已保存为独立可访问版本，使用隔离的浏览器存储。
 
 原型使用虚构演示数据，支持浏览器本地保存。页面不连接生产后台；分享链接不包含本地修改或上传图片。
 
@@ -16,17 +18,21 @@
 
 ## 在线查看
 
+- [本轮逐页处理清单](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/detail-review.html)
+
+- [本轮前 centers1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/centers1/index.html)
+
 - [整合前 ops1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/ops1/index.html#/workspace?module=overview)
 
 
-- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/workspace?module=overview)
-- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/workspace?module=discovery)
-- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/tools?tool=templates)
-- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/workspace?module=support)
+- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/workspace?module=overview)
+- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/workspace?module=discovery)
+- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/tools?tool=templates)
+- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/workspace?module=support)
 
-- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/series)
+- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/series)
 
-- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=centers1#/workspace?module=map)
+- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/workspace?module=map)
 - [角色编辑](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/characters?edit=celia&tab=base)
 - [交易详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/orders?order=DEMO-1024)
 - [创作工具配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/tools?tool=video&tab=generation)

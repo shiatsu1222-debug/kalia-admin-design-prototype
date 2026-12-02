@@ -20,14 +20,14 @@ window.KaliaCenters=(()=>{
   function visibleWorkspaces(){return N.workspaces.filter(w=>w.features.some(id=>canFeature(id)));}
   function visibleGroups(){return N.workspaceGroups.map(g=>({...g,items:g.items.filter(w=>w.features.some(id=>canFeature(id)))}));}
   function currentFeature(){const source=currentSource(),u=new URL(location.hash.slice(1),'https://prototype.invalid/');return source==='providers'&&u.searchParams.get('pane')==='pricing'?'pricing':source;}
-  function allowedCurrent(){const source=currentSource();if(source==='map')return true;if(source==='providers'&&new URL(location.hash.slice(1),'https://prototype.invalid/').searchParams.get('tab')==='specs')return canFeature('providers')||canFeature('pricing');return canFeature(['templates','tool-settings'].includes(source)?'tools':source==='content-tags'?'characters':source);}
+  function allowedCurrent(){const source=currentSource(),params=new URL(location.hash.slice(1),'https://prototype.invalid/').searchParams;if(source==='map')return true;if(source==='providers'&&params.get('tab')==='specs')return params.get('pane')==='pricing'?canFeature('pricing'):canFeature('providers')||canFeature('pricing');return canFeature(['templates','tool-settings'].includes(source)?'tools':source==='content-tags'?'characters':source);}
   const init=R.init;R.init=ctx=>{api=ctx;try{if(!localStorage.getItem('kalia-centers-backup-20261201'))localStorage.setItem('kalia-centers-backup-20261201',JSON.stringify(Object.fromEntries(['kalia-workspaces-v1','kalia-design-prototype-v1','kalia-series-prototype-v1'].map(k=>[k,localStorage.getItem(k)]))));}catch{}init(ctx);};
   function currentSource(){return app?app.source():sourceId(location.hash);}
   function navItem(id){return workspaceFor(id);}
-  function normalize(url){if(url.pathname==='/workspace'&&url.searchParams.get('module')==='pricing'){url.searchParams.set('module','providers');url.searchParams.set('tab','specs');url.searchParams.set('pane','pricing');}return url;}
-  function scopeKey(s){return [s.id,s.tab,s.sub].join('|');}
+  function normalize(url){if(url.pathname==='/workspace'&&url.searchParams.get('module')==='pricing'){const id=url.searchParams.get('detail'),price=id&&api?WF.rows(api.db(),'pricing','specs').find(row=>row.id===id):null;if(price){const definition=C.allSpecs(api.db()).find(row=>row.specId===price.specId);if(definition)url.searchParams.set('detail',definition.id);else{url.searchParams.set('legacyPriceId',price.id);url.searchParams.delete('detail');}}url.searchParams.set('module','providers');url.searchParams.set('tab','specs');url.searchParams.set('pane','pricing');}return url;}
+  function scopeKey(s){return [s.id,s.tab,s.sub,...(s.id==='translation'?[s.translationEntity||'',s.translationVersion||'']:[])].join('|');}
   function capture(){if(!api||!api.state().id)return;const source=currentSource(),s=api.state();if(s.id!==source&&!(source==='tools'&&['templates','tool-settings'].includes(s.id)))return;const snap=api.snapshot();snap.center=workspaceFor(api.state().id).id;snap.pending=api.dirty();snapshots.set(scopeKey(api.state()),snap);}
-  function resume(params){const s=api.state(),snap=snapshots.get(scopeKey(s));if(!snap)return false;api.restoreSnapshot(snap,params);return true;}
+  function resume(params){const s=api.state(),snap=snapshots.get(scopeKey(s));if(!snap)return false;api.restoreSnapshot(snap,params);window.KaliaDetailExperience?.refreshCachedTranslation(params,snap);return true;}
   function prepareNavigation(route){if(!api)return false;const same=workspaceFor(currentSource()).id===workspaceFor(sourceId(route)).id;
     if(same&&api.canSuspend()&&!app.localDirty()&&!frames.length){capture();return true;}return false;}
   function parkedDirty(){const center=workspaceFor(currentSource()).id,now=api?.state();return [...snapshots.entries()].some(([key,s])=>s.center===center&&s.pending&&(!now||key!==scopeKey(now)));}
@@ -40,7 +40,9 @@ window.KaliaCenters=(()=>{
   };
   const specView=D.pages.providers.tabs.find(t=>t.id==='specs'),priceView=D.pages.pricing.tabs[0];
   specView.columns=[{key:'name',label:'规格名称'},{key:'model',label:'所属模型'},{key:'duration',label:'时长 / 秒'},{key:'resolution',label:'分辨率'},{key:'price',label:'金币售价'},{key:'salesStatus',label:'销售状态'},{key:'status',label:'生成状态'}];
+  const fullSpecColumns=specView.columns;Object.defineProperty(specView,'columns',{configurable:true,enumerable:true,get:()=>canFeature('pricing')?fullSpecColumns:fullSpecColumns.filter(column=>!['price','salesStatus'].includes(column.key))});
   specView.filters=[D.sel('capability','模型能力',['全部能力','文本','图片生成','图片编辑','换脸','视频生成']),D.sel('salesStatus','销售状态',['全部状态','在售','暂停','未发布'])];
+  const fullSpecFilters=specView.filters;Object.defineProperty(specView,'filters',{configurable:true,enumerable:true,get:()=>canFeature('pricing')?fullSpecFilters:fullSpecFilters.filter(field=>field.key!=='salesStatus')});
   const templateViews=D.pages.templates.tabs.slice(),directoryNames={face:'换脸模板',couple:'情侣模板',mix:'混剪素材'};
   D.pages.templates.tabs.unshift({...cp(templateViews[0]),id:'all',label:'全部模板',rows:[],filters:[D.sel('directory','所属目录',['全部目录',...Object.values(directoryNames)]),...cp(templateViews[0].filters)]});
   const productViews=D.pages.store.tabs.filter(view=>view.id!=='settings'),productTypes=Object.fromEntries(productViews.map(view=>[view.id,view.label]));
@@ -74,11 +76,11 @@ window.KaliaCenters=(()=>{
       else if(action==='remove')removeTemplate(aggregate.dataset.id);else if(action==='move')moveTemplate(aggregate.dataset.id,Number(aggregate.dataset.direction));else{const row=templateRows().find(r=>r.id===aggregate.dataset.id);if(row)openContext('#/workspace?module=templates&tab='+row._directory+'&detail='+encodeURIComponent(row._recordId)+(action==='template-media'?'&editorTab=media':''));}return;
     }
     const logButton=event.target.closest('[data-action=order-log]');if(logButton){event.preventDefault();event.stopImmediatePropagation();const id=app.snapshot().orderId;if(id)openContext('#/workspace?module=order-logs&detail='+encodeURIComponent('linked-order-'+id));return;}
-    const link=event.target.closest('[data-route]');if(link&&link.closest('dialog,.ws-support-context,.wf-context-links,.ws-reference-list')&&!link.closest('#confirm-dialog')){event.preventDefault();event.stopImmediatePropagation();openContext(contextRoute(link));return;}
+    const link=event.target.closest('[data-route]');if(link?.matches('.series-back')){event.preventDefault();event.stopImmediatePropagation();if(frames.length)closeContext();else app.navigate(link.dataset.route);return;}if(link&&link.closest('dialog,.ws-support-context,.wf-context-links,.ws-reference-list')&&!link.closest('#confirm-dialog')){event.preventDefault();event.stopImmediatePropagation();openContext(contextRoute(link));return;}
     const orderUser=event.target.closest('[data-action=order-user]');if(orderUser){event.preventDefault();event.stopImmediatePropagation();const order=KaliaData.orders.find(x=>x.id===app.snapshot().orderId);if(order)openContext(WF.userRoute(api.db(),order));return;}
     const target=event.target.closest('[data-center-action]');if(!target)return;const action=target.dataset.centerAction;event.preventDefault();event.stopImmediatePropagation();
     if(action==='context-close')closeContext();
-    if(action==='spec-tab'){api.state().specTab=target.dataset.tab;renderSpec();}
+    if(action==='spec-tab'){if(!canFeature(target.dataset.tab==='pricing'?'pricing':'providers')){app.toast('当前预览角色没有此分区的查看权限。');return;}api.state().specTab=target.dataset.tab;renderSpec();}
     if(action==='template-create'){const directory=$('#center-new-template-directory').value;$('#aux-dialog').close();openContext('#/workspace?module=templates&tab='+directory+'&create=1');}
     if(action==='product-create'){const type=$('#center-new-product-type').value;$('#aux-dialog').close();openContext('#/workspace?module=store&tab='+type+'&create=1');}
     if(action==='template-media')openMedia(target.dataset.key);
@@ -88,6 +90,7 @@ window.KaliaCenters=(()=>{
     if(action==='preview-exit'){previewRole=null;app.direct('#/workspace?module=roles');}
   }
   function contextRoute(link){const route=link.dataset.route,u=new URL(route.slice(1),'https://prototype.invalid/');if(u.searchParams.get('module')!=='translation')return route;
+    const resolved=window.KaliaDetailExperience?.translationRoute(link);if(resolved)return resolved;
     let key;if(link.closest('#editor-dialog'))key='role:'+app.snapshot().roleDraft?.id;else if(link.closest('#reference-series-editor'))key='series:'+app.series.snapshot().id;else if(link.closest('#ws-dialog')&&api.state().id==='store')key='product:'+api.state().tab+':'+api.state().modal?.id;
     const explicit={'role:celia':'content-2','series:city':'content-1','product:members:members-1':'content-3'},record=WF.rows(api.db(),'translation','content').find(r=>r.id===explicit[key]);
     if(record){u.searchParams.set('detail',record.id);u.searchParams.delete('query');u.searchParams.set('entity',key);}return '#'+u.pathname+u.search;
@@ -113,9 +116,9 @@ window.KaliaCenters=(()=>{
     const overlay=document.createElement('div');overlay.className='center-context';overlay.style.zIndex=String(900+frames.length);overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','关联业务详情');overlay.innerHTML='<section class="center-context-panel"><header class="center-context-head"><h2>关联详情</h2><button type="button" class="button small" data-center-action="context-close">返回'+e(frame.parentTitle)+'</button></header></section>';
     frame.overlay=overlay;frame.panel=$('.center-context-panel',overlay);frames.push(frame);document.body.append(overlay);setupChild(frame,route);contextBuild=false;
   }
-  function closeContext(force=false){if(contextBuild||restoring||!frames.length)return;const frame=frames.at(-1);if(!force&&(api.dirty()||app.localDirty())){api.host.showConfirm('放弃当前详情未保存的修改？','返回后保留上一层的草稿和查询位置。',()=>closeContext(true),'放弃并返回');return;}
+  function closeContext(force=false){if(contextBuild||restoring||!frames.length)return;const frame=frames.at(-1);if(!force&&(api.dirty()||app.localDirty()||window.KaliaDetailExperience?.dirty())){api.host.showConfirm('放弃当前详情未保存的修改？','返回后保留上一层的草稿和查询位置。',()=>closeContext(true),'放弃并返回');return;}
     restoring=true;contextBuild=true;
-    try{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();api.discardTransient();frame.overlay.remove();frames.pop();for(const x of frame.ids)x.el.id=x.id;frame.parent.id='main';frame.parent.inert=false;
+    try{window.KaliaDetailExperience?.discardTransient();for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();api.discardTransient();frame.overlay.remove();frames.pop();for(const x of frame.ids)x.el.id=x.id;frame.parent.id='main';frame.parent.inert=false;
       api.restoreSnapshot(frame.workspace,null,true);app.series.restore(frame.series);app.role.restore(frame.role);app.restore(frame.app);document.body.className=frame.bodyClass;document.title=frame.title;
       for(const saved of frame.dialogs){saved.dialog.replaceChildren(saved.fragment);saved.dialog.className=saved.className;if(!saved.dialog.open)saved.dialog.showModal();}
       const parentOverlay=frame.parent.closest('.center-context');if(parentOverlay)parentOverlay.inert=false;$('#app').inert=!!frames.length;
@@ -143,21 +146,21 @@ window.KaliaCenters=(()=>{
     if(api.dirty()||app.localDirty())api.host.showConfirm('放弃当前详情未保存的修改？','上一层页面和草稿继续保留。',proceed,'放弃修改');else proceed();return true;
   }
   function handleHistory(){if(!frames.length||contextBuild)return false;history.replaceState(null,'',app.hash());closeContext();return true;}
-  function specRows(){if(!api)return null;return C.allSpecs(api.db()).map(spec=>{const price=C.priceFor(spec.name,spec.model,api.db());return {...spec,price:price?.price??null,cost:price?.cost??null,salesStatus:price?.status==='已启用'?'未发布':price?.status||'未发布',capability:C.model(spec.model,api.db())?.capability};});}
+  function specRows(){if(!api)return null;if(!canFeature('pricing'))delete api.state().filters.salesStatus;return C.allSpecs(api.db()).map(spec=>{const price=C.priceFor(spec.name,spec.model,api.db());return {...spec,...(canFeature('pricing')?{price:price?.price??null,cost:price?.cost??null,salesStatus:price?.status==='已启用'?'未发布':price?.status||'未发布'}:{}),capability:C.model(spec.model,api.db())?.capability};});}
   function openSpec(id,isNew=false){if(!api)return false;const s=api.state();if(s.id!=='providers'||s.tab!=='specs')return false;let definition=isNew?null:C.allSpecs(api.db()).find(x=>x.id===id||x.specId===id);const prices=WF.rows(api.db(),'pricing','specs');
     if(!definition&&!isNew){const price=prices.find(x=>x.id===id);definition=C.allSpecs(api.db()).find(x=>x.specId===price?.specId);}if(!definition&&!isNew)return false;
     const defaults=Object.fromEntries(specView.fields.map(f=>[f.key,cp(f.value)]));
     definition=isNew?{...defaults,id:'definition-'+Date.now(),new:true}:{...defaults,...definition};
     const price=prices.find(x=>x.specId===definition.specId)||{id:'price-definition-'+definition.id,specId:definition.specId||definition.id,name:definition.name,model:definition.model,price:null,cost:null,daily:0,memberOnly:false,freeOnly:false,status:'未发布',reason:''};
-    s.modal=cp(definition);s.modalOriginal=cp(definition);s.modalView='center-spec';s.specPriceDraft=cp(price);s.specPriceOriginal=cp(price);s.specTab=!canFeature('providers')||new URL(location.hash.slice(1),'https://prototype.invalid').searchParams.get('pane')==='pricing'?'pricing':'generation';s.specError='';api.host.setQuery({detail:isNew?null:definition.id});renderSpec();return true;
+    s.modal=cp(definition);s.modalOriginal=cp(definition);s.modalView='center-spec';s.specPriceDraft=cp(price);s.specPriceOriginal=cp(price);s.specTab=!canFeature('providers')||canFeature('pricing')&&new URL(location.hash.slice(1),'https://prototype.invalid').searchParams.get('pane')==='pricing'?'pricing':'generation';s.specError='';api.host.setQuery({detail:isNew?null:definition.id,legacyPriceId:null});renderSpec();return true;
   }
   const specCore=new Set(['name','model','duration','resolution','ratio','status','generationParameters','parameters']);
   function specFields(){return C.fieldsFor(specView,api.state().modal,'providers',api.db());}
   function renderSpec(){if(!api||api.state().modalView!=='center-spec')return false;const s=api.state(),row=s.modal,price=s.specPriceDraft,fields=specFields(),tab=s.specTab||'generation';
     const draw=f=>api.field(f,row[f.key]??f.value,'modal'),section=(title,html)=>'<section class="center-section"><h3>'+title+'</h3><div class="form-grid">'+html+'</div></section>';
-    let body='<div class="center-status-grid"><b>'+e(row.model||'未选择模型')+'</b><span>生成：'+e(row.status||'未配置')+'</span><span>销售：'+e(price.status)+'</span></div>';
+    let body='<div class="center-status-grid"><b>'+e(row.model||'未选择模型')+'</b><span>生成：'+e(row.status||'未配置')+'</span>'+(canFeature('pricing')?'<span>销售：'+e(price.status)+'</span>':'')+'</div>';
     if(tab==='generation'){body+=section('规格与输出',fields.filter(f=>['name','model','duration','resolution','ratio','status'].includes(f.key)).map(draw).join(''));body+=fields.filter(f=>f.key==='generationParameters').map(draw).join('');const raw=fields.find(f=>f.key==='parameters');if(raw)body+='<details class="ops-group"><summary>兼容参数 JSON</summary><div class="form-grid">'+draw(raw)+'</div></details>';body+=KaliaOperations.parameterPanel(row);}
-    if(tab==='runtime')body+=section('运行与交付限制',fields.filter(f=>!specCore.has(f.key)).map(draw).join(''));
+    if(tab==='runtime'){const runtime=fields.filter(f=>!specCore.has(f.key));body+=section('输入与响应限制',runtime.filter(f=>!f.key.startsWith('delivery')).map(draw).join(''))+section('成果交付限制',runtime.filter(f=>f.key.startsWith('delivery')).map(draw).join(''));}
     if(tab==='pricing'){
       body+='<div class="ops-reference">计费对象：'+e(s.modalOriginal.name||'请先保存新规格')+' · '+e(s.modalOriginal.model||'未选择模型')+'</div>';
       const pf=C.fieldsFor(priceView,price,'pricing',api.db()),pd=f=>api.field(f,price[f.key]??f.value,'csprice');
