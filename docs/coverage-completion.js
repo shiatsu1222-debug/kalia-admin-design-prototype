@@ -106,7 +106,7 @@ window.KaliaCoverageCompletion=(()=>{
     if(id==='payments'&&row.name==='Mock'){
       const ids=String(row.mockWhitelist||'').split(/\s+/).filter(Boolean);
       if((row.mockAudience||'whitelist')==='whitelist'&&(!ids.length||ids.length>128||ids.some(x=>!/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i.test(x))))return '请填写 1 至 128 个有效账号 UUID，每行一个。';
-      if(new Set(ids).size!==ids.length)return '白名单包含重复账号。';
+      if((row.mockAudience||'whitelist')==='whitelist'&&new Set(ids).size!==ids.length)return '白名单包含重复账号。';
     }
     return '';
   };
