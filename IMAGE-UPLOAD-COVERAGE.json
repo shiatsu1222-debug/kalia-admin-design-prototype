@@ -1,5 +1,5 @@
 {
-  "version": "images1",
+  "version": "images2",
   "date": "2026-12-02",
   "scope": "补齐现有图片字段的上传与本地预览，不为继承图片或只读资料新增重复配置。",
   "locations": [

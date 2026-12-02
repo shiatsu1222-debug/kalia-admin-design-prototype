@@ -2,3 +2,5 @@
 @media(max-width:600px){.mu-line{gap:6px}.mu-name{max-width:240px}.mu-preview-dialog{max-width:calc(100vw - 24px)}}
 .mu-mail-logo{display:block;max-width:120px;max-height:56px;object-fit:contain;margin-bottom:16px}.mu-upload{background:#edf2ff;color:#2548b9;border-color:#8d9fc9}
 .mu-original-action{display:none!important}.mu-line>.mu-existing-upload{margin:0}.mu-line>.mu-upload{margin:0}
+
+.mu-data-value{display:none!important}
