@@ -17,7 +17,7 @@ window.KaliaReferenceLayout={controlHeight:32,tableRowHeight:62,mediaWidth:152,m
     root.querySelectorAll('.ws-settings-section>p,.series-section-body>p.help,.series-section-body>p.muted,.modal-foot>span:not(.wf-save-scope),.ws-modal-body>p.help,.aux-body>p.help,.confirm-dialog .muted,.ws-health-strip>span:not(.badge)').forEach(el=>el.remove());
     root.querySelectorAll('.ws-settings>.surface-head>.badge').forEach(el=>el.remove());
     root.querySelectorAll('.ws-error,.series-error-text').forEach(el=>{if(!el.textContent.trim())el.hidden=true;else el.hidden=false});
-    root.querySelectorAll('.ws-media-grid img,.avatar,.series-cover-small,.preview-art img,.series-cover-choices img,.ws-media-comparison img,.asset-grid img,.ws-asset-preview,.preview-art img').forEach(img=>{if(img.getAttribute('src')!==placeholder){img.dataset.originalMedia=img.getAttribute('src');img.src=placeholder;img.alt='媒体占位'}});
+    root.querySelectorAll('.ws-media-grid img,.avatar,.series-cover-small,.preview-art img,.series-cover-choices img,.ws-media-comparison img,.asset-grid img,.ws-asset-preview,.preview-art img').forEach(img=>{const source=img.getAttribute('src');if(window.KaliaMediaUploads?.isImage(source))return;if(source!==placeholder){img.dataset.originalMedia=source;img.src=placeholder;img.alt='媒体占位'}});
   }
   function lists(main,id){
     main.querySelectorAll('.ws-list').forEach(list=>{

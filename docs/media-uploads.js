@@ -75,7 +75,7 @@ window.KaliaMediaUploads=(()=>{
   function assign(d,value,meta){const control=d.control,record=d.record;
     if(control.tagName==='SELECT'){if(![...control.options].some(o=>o.value===value))control.add(new Option(meta?.name||'未选择图片',value));control.value=value;control.dispatchEvent(new Event('change',{bubbles:true}));}
     else if(control.dataset.wsField){control.value=value;control.dispatchEvent(new Event('input',{bubbles:true}));}
-    record[d.key]=value;record._imageUploads={...record._imageUploads};if(meta)record._imageUploads[d.key]=meta;else delete record._imageUploads[d.key];
+    record[d.key]=value;record._imageUploads={...record._imageUploads};if(meta)record._imageUploads[d.key]=meta;else delete record._imageUploads[d.key];if(!Object.keys(record._imageUploads).length)delete record._imageUploads;
     if(d.template){record.mediaFiles={...record.mediaFiles};if(meta)record.mediaFiles[d.key]=meta;else delete record.mediaFiles[d.key];record.mediaKinds={...record.mediaKinds,[d.key]:'图片'};if(d.key==='cover')delete record.coverFrame;}
     if(d.key==='sourceImage'){record.sourceImageName=meta?.name||'';record.sourceImageFile=meta||undefined;}
     if(d.key==='openerUpload')record.openerFile=meta||undefined;
