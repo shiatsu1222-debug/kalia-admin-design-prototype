@@ -1,0 +1,37 @@
+/* The selectors also cover new dialogs before the shared layout refresh runs. */
+:is(#ws-dialog,#aux-dialog,#order-dialog,#wd-dialog,#rest-dialog,#sp-dialog,#series-dialog,#center-media-dialog,#dx-measure-dialog,#ops-media-picker):not(.dp-page-dialog):not(:has(.preview-large)){
+  position:fixed!important;inset:0 0 0 auto!important;margin:0!important;padding:0!important;
+  width:min(720px,100vw)!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  border:0!important;border-left:1px solid #a7b6c9!important;border-radius:0!important;
+  background:#fff;box-shadow:-12px 0 40px #16243a20!important;overflow:hidden!important;box-sizing:border-box;
+}
+:is(#ws-dialog,#aux-dialog,#order-dialog,#wd-dialog,#rest-dialog,#sp-dialog,#series-dialog,#center-media-dialog,#dx-measure-dialog,#ops-media-picker)[open]:not(.dp-page-dialog):not(:has(.preview-large)){display:flex!important;flex-direction:column}
+dialog[data-right-drawer]::backdrop{background:#19283d45;backdrop-filter:none}
+body:has(dialog[data-right-drawer][open]){overflow:hidden}
+dialog[data-right-drawer]>form{display:flex;flex-direction:column;flex:1;min-height:0;height:100%;margin:0;overflow:hidden}
+dialog[data-right-drawer]>:is(.modal-head,.modal-foot),dialog[data-right-drawer]>form>:is(.modal-head,.modal-foot){position:static!important;flex:0 0 auto;background:#fff!important;padding:18px 24px!important;margin:0;z-index:2}
+dialog[data-right-drawer]>:is(.modal-head),dialog[data-right-drawer]>form>.modal-head{border-bottom:1px solid #bdc8d6!important;min-height:70px;box-sizing:border-box;gap:16px}
+dialog[data-right-drawer] .modal-head h2{font-size:18px;line-height:26px;margin:0;overflow-wrap:anywhere}
+dialog[data-right-drawer]>:is(.aux-body,.ws-modal-body,.drawer-content),dialog[data-right-drawer]>form>:is(.aux-body,.ws-modal-body){flex:1;min-height:0;overflow:auto!important;overscroll-behavior:contain;padding:20px 24px!important;height:auto!important;max-height:none!important}
+dialog[data-right-drawer]>:is(.modal-foot),dialog[data-right-drawer]>form>.modal-foot{border-top:1px solid #bdc8d6!important;padding:14px 24px!important;display:flex;align-items:center;gap:12px;min-height:65px;box-sizing:border-box}
+dialog[data-right-drawer] .modal-foot .actions{margin-left:auto;flex-wrap:wrap}
+dialog[data-right-drawer] .modal-foot .wf-save-scope{color:#65758c;font-size:12px}
+dialog[data-right-drawer] :is(.ops-section,.detail-section,.center-section,.ops-group){margin:0 0 16px!important;padding:16px!important;border:1px solid #adbdcf;border-radius:6px;background:#fff;min-width:0}
+dialog[data-right-drawer] .ops-group>summary{padding:0!important;line-height:24px;cursor:pointer}
+dialog[data-right-drawer] .ops-group[open]>summary{margin-bottom:14px}
+dialog[data-right-drawer] .ops-group>.form-grid{padding:0!important;margin:0!important}
+dialog[data-right-drawer] .ops-section>h3,dialog[data-right-drawer] .detail-section-head h3{margin:0 0 14px;font-size:15px}
+dialog[data-right-drawer] .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+dialog[data-right-drawer] .field{min-width:0}dialog[data-right-drawer] .field.full{grid-column:1/-1}
+dialog[data-right-drawer] :is(input,select,textarea){max-width:100%;box-sizing:border-box}dialog[data-right-drawer] textarea{resize:vertical}
+dialog[data-right-drawer] .table-scroll{max-width:100%;overflow:auto}dialog[data-right-drawer] pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#ws-dialog:not(.dp-page-dialog):has(.ops-permissions,.sp-translation-layout,.fc-input-schema){width:min(960px,100vw)!important}
+#aux-dialog:not(:has(.preview-large)):has(.ops-permissions,.center-permission-summary){width:min(960px,100vw)!important}
+dialog[data-right-drawer] .dx-translation-context{margin-top:0}
+@media(max-width:800px){
+  :is(#ws-dialog,#aux-dialog,#order-dialog,#wd-dialog,#rest-dialog,#sp-dialog,#series-dialog,#center-media-dialog,#dx-measure-dialog,#ops-media-picker):not(.dp-page-dialog):not(:has(.preview-large)){width:100vw!important;max-width:100vw!important;border-left:0!important}
+  dialog[data-right-drawer]>:is(.modal-head,.modal-foot),dialog[data-right-drawer]>form>:is(.modal-head,.modal-foot){padding:14px 16px!important}
+  dialog[data-right-drawer]>:is(.aux-body,.ws-modal-body,.drawer-content),dialog[data-right-drawer]>form>:is(.aux-body,.ws-modal-body){padding:16px!important}
+  dialog[data-right-drawer] .form-grid{grid-template-columns:1fr!important}
+  dialog[data-right-drawer] .modal-foot{flex-wrap:wrap}dialog[data-right-drawer] .modal-foot .wf-save-scope{max-width:100%}
+}

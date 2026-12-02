@@ -79,7 +79,7 @@ window.KaliaReferenceLayout={controlHeight:32,tableRowHeight:62,mediaWidth:152,m
     try{
       const main=$('#main'),id=pageId();document.body.dataset.referencePage=id;
       if(main){main.dataset.referencePage=id;clean(main);lists(main,id);if(id==='discovery')discovery(main);if(id==='overview')overview(main);reports(main,id);}
-      document.querySelectorAll('dialog').forEach(clean);dialogs();window.KaliaCenters?.decorate();window.KaliaDetailExperience?.decorate();window.KaliaDetailPages?.refresh();
+      document.querySelectorAll('dialog').forEach(clean);dialogs();window.KaliaCenters?.decorate();window.KaliaDetailExperience?.decorate();window.KaliaDetailPages?.refresh();window.KaliaRightDrawers?.refresh();
     }finally{observer.observe(document.body,{subtree:true,childList:true})}
   }
   observer=new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(apply)}});window.KaliaReferenceLayout.refresh=apply;apply();

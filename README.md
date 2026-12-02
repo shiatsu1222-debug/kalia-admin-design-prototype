@@ -1,6 +1,8 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 detailpages1：角色、模板、商品、模型规格改为页内独立详情，剧集解除旧版弹窗覆盖；左侧保持 8 个主图标、最多两级。模板生成配置直接展开，售价来源显式选择，素材直接上传与预览。保留原字段、条件分支、草稿和独立保存范围。详情标签支持分享链接。变更及验证边界见 [DETAIL-PAGES-HANDOFF.md](DETAIL-PAGES-HANDOFF.md)。
+当前版本 drawers1：各类业务表单和记录浮层统一为右侧全高抽屉，覆盖服务商、模型、支付通道、标签、角色子配置、素材选择、批量操作、频道管理、任务复核及测算设置。固定标题/底部操作，正文独立滚动；窄屏全宽。独立详情页继续保留，确认和图片预览维持原用途。范围见 [RIGHT-DRAWERS-HANDOFF.md](RIGHT-DRAWERS-HANDOFF.md)。
+
+上一轮 detailpages1：角色、模板、商品、模型规格改为页内独立详情，剧集解除旧版弹窗覆盖；左侧保持 8 个主图标、最多两级。模板生成配置直接展开，售价来源显式选择，素材直接上传与预览。保留原字段、条件分支、草稿和独立保存范围。详情标签支持分享链接。变更及验证边界见 [DETAIL-PAGES-HANDOFF.md](DETAIL-PAGES-HANDOFF.md)。
 
 上一轮 images3：补齐角色、相册、聊天背景、剧集/单集、AI 重拍肖像、轮播、模板、工具/向导素材、礼物图标、素材库和邮件 Logo 的图片上传入口。支持选择、更换、真实预览、移除、保存后重新打开及素材库复用；合并重复按钮，继续使用原有草稿与保存范围。覆盖位置和验证边界见 [IMAGE-UPLOAD-COVERAGE.json](IMAGE-UPLOAD-COVERAGE.json)。
 
@@ -33,7 +35,7 @@
 
 - [本轮前 parity1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/parity1/index.html)
 
-- [当前详情布局版 detailpages1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=detailpages1)
+- [当前统一抽屉版 drawers1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=drawers1)
 - [本轮前 details2](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/details2/index.html)
 
 
@@ -44,14 +46,14 @@
 - [整合前 ops1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/ops1/index.html#/workspace?module=overview)
 
 
-- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=detailpages1#/workspace?module=overview)
-- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=detailpages1#/workspace?module=discovery)
-- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=detailpages1#/tools?tool=templates)
-- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=detailpages1#/workspace?module=support)
+- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=drawers1#/workspace?module=overview)
+- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=drawers1#/workspace?module=discovery)
+- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=drawers1#/tools?tool=templates)
+- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=drawers1#/workspace?module=support)
 
-- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=detailpages1#/series)
+- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=drawers1#/series)
 
-- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=detailpages1#/workspace?module=map)
+- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=drawers1#/workspace?module=map)
 - [角色编辑](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/characters?edit=celia&tab=base)
 - [交易详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/orders?order=DEMO-1024)
 - [创作工具配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/tools?tool=video&tab=generation)
