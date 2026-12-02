@@ -7,7 +7,7 @@ window.KaliaWorkflow = (() => {
   const bindings={photo:'自定义照片',video:'自定义视频',eraser:'AI 擦除',portrait:'肖像',persona:'人设'};
   const rows=(db,id,tab)=>db.rows[id+':'+tab+':0']||D.pages[id]?.tabs.find(t=>t.id===tab)?.rows||[];
   const defaults=view=>Object.fromEntries((view.sections||[]).flatMap(s=>s.fields).map(f=>[f.key,copy(f.value)]));
-  function binding(db,tool){return rows(db,'functions','bindings').find(r=>r.name.includes(bindings[tool]||tool))}
+  function binding(db,tool){const row=rows(db,'functions','bindings').find(r=>r.name.includes(bindings[tool]||tool));if(row&&Object.hasOwn(row,'liveBinding'))return row.liveBinding?{...row,...row.liveBinding}:null;return row}
   function resolvedTool(config,tool,db){
     const result=copy(config);
     for(const prefix of tool==='wizard'?['portrait','persona']:['']){
@@ -139,11 +139,11 @@ window.KaliaWorkflow = (() => {
     if(['characters','series','discovery','tools','assets','store','payments','functions','pricing','providers','translation','rules','admins','roles','mail'].includes(id))result.push('edit');
     if(['characters','series','discovery','tools','store','pricing'].includes(id))result.push('publish');
     if(['characters','series','tools','assets','store','admins','roles'].includes(id))result.push('delete');
-    if(['users','support'].includes(id))result.push('adjust');
+    if(['users','support'].includes(id))result.push('adjust');if(id==='jobs')result.push('edit','review');if(id==='translation')result.push('retry');if(id==='functions')result.push('publish');
     if(!['support','rules','mail'].includes(id))result.push('export');
     return result;
   }
-  const actionNames={view:'查看',edit:'编辑',publish:'发布 / 生效',delete:'删除',adjust:'调账 / 权益调整',export:'导出'};
+  const actionNames={view:'查看',edit:'编辑',publish:'发布 / 生效',delete:'删除',adjust:'调账 / 权益调整',export:'导出',review:'任务复核',retry:'翻译重试'};
   function permissions(row){
     return '<section class="wf-action-permissions full"><div class="detail-section-head"><h3>操作权限</h3><button type="button" class="button small" data-wf-action="permission-preview">权限效果预览</button></div><div class="table-scroll"><table class="data-table"><thead><tr><th>页面</th>'+Object.values(actionNames).map(label=>'<th>'+label+'</th>').join('')+'</tr></thead><tbody>'+KaliaNavigation.items.filter(item=>(row.permissions||[]).includes(item.id)).map(item=>'<tr><td>'+e(item.label)+'</td>'+Object.keys(actionNames).map(action=>'<td>'+(actionsFor(item.id).includes(action)?'<input type="checkbox" data-wf-permission="'+item.id+'" data-operation="'+action+'" aria-label="'+e(item.label+' '+actionNames[action])+'" '+((row.actionPermissions?.[item.id]||['view']).includes(action)?'checked':'')+'>':'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><span class="wf-pending">旧角色仅确认页面访问，其他操作权限需显式配置</span></section>';
   }

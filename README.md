@@ -1,8 +1,17 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 details2：按 21 个工作区逐页优化与复核，保留原 33 项功能编号、链接、字段和独立保存范围。内容包括经营指标、内容与素材、商品交易、用户客服、AI 配置、多语言、经营报表、流程日志和系统设置。
+当前版本 parity1：对照原后台补齐本次确认的 9 类重要差异，继续保留 21 个工作区、33 个主功能入口与独立保存范围。本次补齐不代表已验证生产后台的全部业务规则。
 
-本轮实际处理结果见 [DETAILS-HANDOFF.md](DETAILS-HANDOFF.md)、[逐页结果](DETAIL-PAGE-OPTIMIZATION.json) 与 [字段位置映射](DETAIL-FIELD-MAPPING.json)。已有合理结构保留并验收；确认遗漏的测算入口、旧定价错链和其他对象的校对入口已修正。
+- AI 任务记录新增联调账号管理、有效期和异常任务复核。
+- AI 业务设置区分配置草稿与已上线路线；模型改名维护两份引用。
+- 多语言覆盖 16 类业务，按版本、字段、语言校对与锁定，补失败原因、单项和本页批量重试；恢复原六语种并保留历史额外语种。
+- 模板补批量改分类、用途与删除，以及分类、前台口径和排序筛选。
+- 对账补渠道、计入经营统计开关、最近 30 天；查询和导出同口径。
+- 角色聊天补回复服务、模型规格就绪诊断。
+
+字段结构、条件分支、保存范围与验证边界见 [本轮补齐清单](SOURCE-PARITY-COVERAGE.json)。
+
+上一轮 details2 的处理结果见 [DETAILS-HANDOFF.md](DETAILS-HANDOFF.md)、[逐页结果](DETAIL-PAGE-OPTIMIZATION.json) 与 [字段位置映射](DETAIL-FIELD-MAPPING.json)。已有合理结构保留并验收；确认遗漏的测算入口、旧定价错链和其他对象的校对入口已修正。
 
 上一轮工作区归并、保存边界与验证结果见 [CENTERS-HANDOFF.md](CENTERS-HANDOFF.md)，逐入口对应见 [CENTER-MAPPING.json](CENTER-MAPPING.json)。ops1、centers1 均已保存为独立可访问版本，使用隔离的浏览器存储。
 
@@ -18,21 +27,25 @@
 
 ## 在线查看
 
-- [本轮逐页处理清单](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/detail-review.html)
+- [当前补齐版 parity1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=parity1)
+- [本轮前 details2](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/details2/index.html)
+
+
+- [上一轮 details2 逐页处理清单](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/details2/detail-review.html)
 
 - [本轮前 centers1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/centers1/index.html)
 
 - [整合前 ops1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/ops1/index.html#/workspace?module=overview)
 
 
-- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/workspace?module=overview)
-- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/workspace?module=discovery)
-- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/tools?tool=templates)
-- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/workspace?module=support)
+- [经营概览](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=parity1#/workspace?module=overview)
+- [发现页详细配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=parity1#/workspace?module=discovery)
+- [模板目录](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=parity1#/tools?tool=templates)
+- [用户与客服](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=parity1#/workspace?module=support)
 
-- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/series)
+- [剧集列表与分集管理](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=parity1#/series)
 
-- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=details2#/workspace?module=map)
+- [完整功能分组与导航](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=parity1#/workspace?module=map)
 - [角色编辑](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/characters?edit=celia&tab=base)
 - [交易详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/orders?order=DEMO-1024)
 - [创作工具配置](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/#/tools?tool=video&tab=generation)

@@ -54,6 +54,7 @@ window.KaliaDetailExperience=(()=>{
     if(link.closest('#ws-dialog')&&api.state().id==='store'){const state=api.state(),row=state.modal;return row?{key:'product:'+state.tab+':'+row.id,version:row.status==='已上线'?'live':'draft',name:row.name,description:row.rights||'',business:'商品',source:'简体中文',persisted:!row.new}:null;}return null;
   }
   function resolveSource(key,version){
+    const expanded=window.KaliaSourceParity?.resolveSource(key,version);if(expanded)return expanded;
     const cached=contexts.get(key+'|'+version);if(cached)return cp(cached);const [type,id,record]=key.split(':');let row;
     if(type==='role'&&version==='draft'){row=app.characters().find(row=>row.id===id);if(row)return {key,version,name:row.name,description:row.bio||'',business:'角色',source:'简体中文'};}
     if(type==='series'){row=app.series.contentSource(id,version);if(row)return {key,version,name:row.title,description:row.description||'',business:'剧集',source:'简体中文'};}
@@ -134,7 +135,7 @@ window.KaliaDetailExperience=(()=>{
   function decorate(){
     if(decorating||!api||!app)return;decorating=true;
     try{
-      measurementEntry();roleLayout();episodeLayout();translationChrome();saveLabels();
+      measurementEntry();roleLayout();episodeLayout();if(!api.state().modal?.fields)translationChrome();saveLabels();KaliaSourceParity?.decorate();
       const dialog=$('#ws-dialog');if(dialog?.open){productLayout(dialog);compactFields(dialog);if(api.state().modalView!=='center-spec')sectionNavigation($('.ws-modal-body',dialog));}
       sectionNavigation($('#role-section'));sectionNavigation($('#series-episode-inline .aux-body'));compactFields($('#role-section'));compactFields($('#reference-series-editor'));compactFields($('#main'));
       const main=$('#main');if(main&&api.state().id==='mail'&&api.state().tab==='templates')main.querySelector('.ws-settings')?.classList.add('dx-mail-split');
@@ -146,7 +147,7 @@ window.KaliaDetailExperience=(()=>{
     if(save){let label='保存当前设置';if(state.id==='tool-settings')label=state.tab==='home'?'保存创作首页':'保存本工具配置';if(state.id==='rules')label='保存当前规则组';if(state.id==='mail')label=state.tab==='templates'?'保存当前语言模板':state.tab==='smtp'?'保存发信连接':'保存测试设置';if(state.id==='payments')label='保存收银台配置';if(state.id==='discovery')label='保存当前展示区块';if(state.id==='translation')label='保存翻译服务配置';if(save.textContent!==label)save.textContent=label;}
     const dialog=$('#ws-dialog');if(!dialog?.open)return;const scope=$('.modal-foot>.wf-save-scope',dialog),saveRow=$('[data-ws-action=save-row]',dialog);
     const text=(node,value)=>{if(node&&node.textContent!==value)node.textContent=value;};
-    if(state.modalView==='translation')text(saveRow,'保存当前语言译文');
+    if(state.modalView==='translation')text(saveRow,'保存当前语言译文');if(state.id==='jobs'&&state.tab==='controls')text(saveRow,'保存联调账号');
     if(state.modalView==='tool-option')text(scope,'应用后仍需保存本工具');
     if(state.id==='store')text(scope,'仅保存当前商品');
     if(state.id==='templates')text(scope,'仅保存当前模板');

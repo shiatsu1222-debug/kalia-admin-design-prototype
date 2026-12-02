@@ -1,0 +1,192 @@
+{
+  "version": "parity1",
+  "date": "2026-12-02",
+  "scope": "仅本次原后台复核确认的 G01–G09；保留 33 主入口与 21 工作区，不宣称原后台所有条件和后端规则均已验证。",
+  "originalEvidence": {
+    "host": "https://admin.kilk.app/",
+    "bundle": "index-qB4hBJ-L.js"
+  },
+  "items": [
+    {
+      "id": "G01",
+      "title": "联调账号管理二级页面缺失",
+      "route": "#/workspace?module=jobs",
+      "status": "原型已补齐",
+      "sourceEvidence": [
+        "original-tasks-current.json",
+        "original-test-accounts-current.json",
+        "original-test-account-new-current.json",
+        "AiControlsView-D4AwM7I8.js"
+      ],
+      "acceptance": [
+        "可从任务页进入名单并返回原任务筛选。",
+        "用户、有效期、启用状态及到期展示齐全；保存只作用于名单。"
+      ]
+    },
+    {
+      "id": "G02",
+      "title": "AI 卡单任务人工复核分支缺失",
+      "route": "#/workspace?module=jobs",
+      "status": "原型已补齐",
+      "sourceEvidence": [
+        "AiJobsView-D-ljh1Yz.js",
+        "original-tasks-current.json",
+        "prototype-live-check.json"
+      ],
+      "acceptance": [
+        "普通任务不出现无条件复核按钮；有权限且符合原条件时才显示。",
+        "四种结论及原上游编号条件分支可查看；原型保存不调用生产接口。"
+      ]
+    },
+    {
+      "id": "G03",
+      "title": "AI 模型配置缺少保存与上线的区分",
+      "route": "#/workspace?module=functions",
+      "status": "原型已补齐",
+      "sourceEvidence": [
+        "original-ai-functions-current.json",
+        "AiFunctionsView-2eDebGsy.js",
+        "prototype-live-check.json"
+      ],
+      "acceptance": [
+        "关闭立即上线后保存只改变配置草稿。",
+        "上线操作独立校验权限并明确目标业务与规格。"
+      ]
+    },
+    {
+      "id": "G04",
+      "title": "多语言校对对象及字段范围明显缩小",
+      "route": "#/workspace?module=translation",
+      "status": "原型已补齐",
+      "sourceEvidence": [
+        "original-translation-domains-current.json",
+        "original-translation-edit-current.json",
+        "TranslationSettings-D7rW-xA3.js",
+        "TranslationQueueView-npCWFFJ9.js",
+        "prototype-live-check.json"
+      ],
+      "acceptance": [
+        "16 类原业务均有映射或有明确同等能力的归并映射。",
+        "可演示角色开场白、单集标题、模板说明、向导选项、直播话术等字段；锁定粒度为字段和语言。",
+        "已上线译文校对不发布其他草稿修改。"
+      ]
+    },
+    {
+      "id": "G05",
+      "title": "翻译队列失败处理分支缺失",
+      "route": "#/workspace?module=translation",
+      "status": "原型已补齐",
+      "sourceEvidence": [
+        "TranslationQueueView-npCWFFJ9.js",
+        "TranslationSettings-D7rW-xA3.js",
+        "prototype-live-check.json"
+      ],
+      "acceptance": [
+        "使用合成失败记录演示失败原因及次数。",
+        "成功项、锁定项及不满足重试条件的项不会被批量重试选中。",
+        "从详情返回原业务对象，保留队列筛选。"
+      ]
+    },
+    {
+      "id": "G06",
+      "title": "模板批量操作少了改分类、改用途及批量删除",
+      "route": "#/workspace?module=templates&tab=all",
+      "status": "原型已补齐",
+      "sourceEvidence": [
+        "original-template-filters-current.json",
+        "StudioWorkbench-mDRS0WIE.js",
+        "prototype-live-check.json"
+      ],
+      "acceptance": [
+        "改分类与改用途不会误改对方字段。",
+        "合并列表操作写回各记录原目录；仅对符合用途条件的记录生效。",
+        "批量删除有独立确认，不与隐藏目录混淆。"
+      ]
+    },
+    {
+      "id": "G07",
+      "title": "模板列表筛选及排序维度不完整",
+      "route": "#/workspace?module=templates&tab=all",
+      "status": "原型已补齐",
+      "sourceEvidence": [
+        "original-template-filters-current.json",
+        "StudioWorkbench-mDRS0WIE.js",
+        "prototype-live-check.json"
+      ],
+      "acceptance": [
+        "可筛选目录隐藏但启用、混剪专用、仅预览、处理中模板。",
+        "排序切换不修改模板本身展示顺序；筛选后批量选择范围正确。"
+      ]
+    },
+    {
+      "id": "G08",
+      "title": "收款对账缺少原有渠道与统计订单筛选",
+      "route": "#/workspace?module=revenue",
+      "status": "原型已补齐",
+      "sourceEvidence": [
+        "original-revenue-current.json",
+        "09-reconciliation.json（既有采集）",
+        "prototype-live-check.json"
+      ],
+      "acceptance": [
+        "渠道筛选与计入统计开关可独立组合。",
+        "导出与表格使用同一组筛选，Mock 不计为外部真实收款。"
+      ]
+    },
+    {
+      "id": "G09",
+      "title": "角色聊天缺少站点依赖就绪诊断",
+      "route": "#/characters?edit=celia&tab=chat",
+      "status": "原型已补齐",
+      "sourceEvidence": [
+        "original-role-chat-current.json",
+        "RoleChatReadiness-DF-XMX8E.js",
+        "prototype-live-check.json"
+      ],
+      "acceptance": [
+        "演示就绪、站点关闭、规格不可用三类状态。",
+        "状态只是诊断，不会代替角色开关或擅自更改模型配置。"
+      ]
+    }
+  ],
+  "storage": {
+    "testAccounts": "rows[jobs:controls:0]：userId/ttlMinutes(1–10080)/enabled/expires；到期状态由到期时刻推导",
+    "reviews": "rows[jobs:recent:0].review：decision/upstreamId/note/evidence/time；不改写金额和钱包",
+    "bindings": "rows[functions:bindings:0]：字段为配置草稿；liveBinding 为独立线上快照；继承配置读取 liveBinding",
+    "translations": "rows[translation:content:0].fields[field].targets[language]：text/locked/state/error/attempts/sourceHash；不同版本使用独立对象记录",
+    "revenue": "state.reportFilters[revenue:report]：channel/businessOnly/start/end；结束日不含，导出复用同一 filtered()"
+  },
+  "locales": {
+    "current": [
+      "English",
+      "Español",
+      "Français",
+      "Português",
+      "हिन्दी",
+      "简体中文"
+    ],
+    "retainedLegacy": [
+      "日本語",
+      "한국어"
+    ]
+  },
+  "qa": {
+    "mainFlows": 11,
+    "edgeFlows": 9,
+    "entries": 33,
+    "viewports": [
+      "1440×1000",
+      "390×844"
+    ],
+    "browser": "Playwright Chrome；Browser plugin not available",
+    "artifacts": "D:/ChatGPT/后台/output/playwright/kalia-parity-implementation-20261202/"
+  },
+  "boundaries": [
+    "只有本地演示读写，没有生产 API、真实复核、结算、翻译请求或发信。",
+    "自动重试以已排队状态演示，不伪造真实 AI 翻译结果。",
+    "16 类业务提供对象和字段原型；部分对象为合成占位，生产内容适配和版本历史由开发接入。",
+    "仅有已保存源内容的版本可供切换；站点部署开关通过诊断提示管理员处理。",
+    "权限预览是前端演示，后端权限、并发校验与幂等控制需开发实现。",
+    "历史 details2/centers1/ops1 使用独立存储，回看不覆盖当前编辑。"
+  ]
+}

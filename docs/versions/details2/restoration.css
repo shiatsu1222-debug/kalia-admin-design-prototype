@@ -1,0 +1,23 @@
+.rest-block {margin:16px 0;padding:16px;border:1px solid #aebbd0;border-radius:8px;min-width:0;background:#fff}
+.rest-block legend{padding:0 8px;font-weight:600;color:#243b59}
+.rest-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.rest-inline select{min-width:160px;flex:1}
+.rest-order-list>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #d9e0eb}
+.rest-order-list label{display:flex;align-items:center;gap:10px}
+.rest-parameters>div,.rest-gifts>div{display:grid;grid-template-columns:1fr 120px 1fr auto;gap:10px;align-items:end;margin-bottom:12px}
+.rest-gifts>div{grid-template-columns:100px 1fr 1fr auto}
+.rest-parameters label{display:grid;gap:6px;font-size:13px}
+.rest-dialog{width:min(640px,94vw)}
+.rest-subtitles>div{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #d9e0eb;flex-wrap:wrap}
+.rest-subtitles b{width:90px}.rest-subtitles span{flex:1;overflow-wrap:anywhere}
+.rest-subtitles input[type=file]{width:1px;height:1px;opacity:0;position:absolute}
+.rest-subtitles label:focus-within{outline:2px solid #365be8;outline-offset:2px}
+.rest-image-preview{display:block;width:100px;height:130px;object-fit:cover;margin-top:12px;border:1px solid #aebbd0}
+.rest-inline input[type=file]{width:1px;height:1px;opacity:0;position:absolute}.rest-inline label:focus-within{outline:2px solid #365be8;outline-offset:2px}.rest-media-name{display:grid;gap:6px;max-width:360px;margin-top:12px}
+.rest-legacy{margin:16px 0;padding:12px;border:1px solid #aebbd0;background:#fff;border-radius:8px}
+.rest-legacy pre{white-space:pre-wrap}.rest-legacy p{font-size:12px;color:#697a91}
+.rest-photo-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.rest-photo-pool label{border:1px solid #aebbd0;border-radius:6px;padding:10px;display:flex;gap:8px;align-items:center}
+.rest-photo-pool img{width:32px;height:42px;object-fit:cover}
+.rest-pool-order{display:grid;gap:8px}.rest-pool-order>div{display:flex;justify-content:space-between;border-bottom:1px solid #d9e0eb;padding:6px 0;gap:10px}
+@media(max-width:650px){.rest-parameters>div,.rest-gifts>div{grid-template-columns:1fr 1fr}.rest-subtitles span{flex-basis:50%}.rest-block{padding:12px}}

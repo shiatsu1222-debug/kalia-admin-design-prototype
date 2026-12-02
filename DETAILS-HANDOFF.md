@@ -1,3 +1,15 @@
+# 当前补齐版 parity1
+
+本轮针对原后台复核确认的 G01–G09 补齐二级页面、条件操作和字段，不以主菜单存在作为全量功能验收依据。
+
+新增联调账号与任务复核；AI 草稿和线上路线分开保存；多语言扩展为 16 类业务、字段和语言独立锁定及失败重试；模板批量分类/用途/删除与前台口径筛选；对账渠道和统计订单筛选；角色聊天就绪诊断。
+
+详细字段模型、保存位置、原后台证据及验证边界见 [SOURCE-PARITY-COVERAGE.json](SOURCE-PARITY-COVERAGE.json)。20 组交互与边界检查、33 主入口已验证，包含桌面和手机宽度。权限、队列与复核均是本地原型，不连接生产后台。
+
+以下保留 details2 的历史交接记录。
+
+---
+
 # details2 逐页优化交接
 
 本轮基于 centers1（fce1db4412036b81dd049ee4126bd013d8143ebf），按 21 个工作区逐页登记、处理与复核。14 个工作区有本轮界面或操作调整，7 个保留已有合理结构并复核。每页范围、实际变化、保存边界和已检查状态见 [DETAIL-PAGE-OPTIMIZATION.json](DETAIL-PAGE-OPTIMIZATION.json)，原控件到当前维护位置见 [DETAIL-FIELD-MAPPING.json](DETAIL-FIELD-MAPPING.json)。
