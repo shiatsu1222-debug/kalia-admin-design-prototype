@@ -179,7 +179,7 @@ window.KaliaWorkflow = (() => {
   function mailPreview(db,config){
     const tabs=D.pages.mail.tabs,language=config.language||tabs.find(t=>t.id==='templates').subtabs[0],index=tabs.find(t=>t.id==='templates').subtabs.indexOf(language),template={...defaults(tabs.find(t=>t.id==='templates')),...db.configs['mail:templates:'+Math.max(0,index)]},smtp={...defaults(tabs[0]),...db.configs['mail:smtp:0']};
     const replace=text=>String(text||'').replace(/{{code}}/g,'123456').replace(/{{minutes}}/g,'10');
-    return '<div class="wf-summary"><span>预览语言：'+e(language)+'</span><span>发件人：'+e(smtp.displayName)+' &lt;'+e(smtp.from)+'&gt;</span><span>收件人：'+e(config.recipient)+'</span><b>本地预览 · 未发送</b></div><article class="wf-mail"><h3>'+e(replace(template.subject))+'</h3><p>'+e(replace(template.body))+'</p><footer>'+e(replace(template.footer))+'</footer></article>';
+    return '<div class="wf-summary"><span>预览语言：'+e(language)+'</span><span>发件人：'+e(smtp.displayName)+' &lt;'+e(smtp.from)+'&gt;</span><span>收件人：'+e(config.recipient)+'</span><b>本地预览 · 未发送</b></div><article class="wf-mail">'+(smtp.logo?'<img class="mu-mail-logo" src="'+e(KaliaMediaUploads.resolve(smtp.logo))+'" alt="品牌 Logo">':'')+'<h3>'+e(replace(template.subject))+'</h3><p>'+e(replace(template.body))+'</p><footer>'+e(replace(template.footer))+'</footer></article>';
   }
   function paymentPreview(config){
     const devices=['iPhone / iPad','安卓','Windows','Mac','其他设备'],apps=['PhonePe','Paytm','Google Pay','BHIM','Other UPI'];
