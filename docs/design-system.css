@@ -42,11 +42,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand)!important;box-
 .ui-action-menu[hidden]{display:none}.ui-action-menu>button{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:4px;padding:9px 12px;font:inherit;cursor:pointer}.ui-action-menu>button:hover:not(:disabled){background:#f1f5ff}.ui-action-menu>button:disabled{opacity:.45;cursor:not-allowed}
 /* Fixed media geometry with a single reachable action row. Menus use the top layer. */
 .ref-channel-grid>article>div,.ref-portrait-grid>article>div{display:flex;flex-direction:column;height:90px;padding:9px 10px!important;gap:6px;min-width:0}
+.ref-channel-grid>article>:is(img,.ref-empty-media),.ref-portrait-grid>article>:is(img,.ref-empty-media){height:calc(100% - 90px)!important;max-height:none;aspect-ratio:auto;object-fit:cover}
 .ref-channel-grid h3,.ref-portrait-grid h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
 .ref-channel-grid .ref-real-card .actions,.ref-portrait-grid .ref-real-card .actions{position:static!important;flex-wrap:nowrap!important;gap:6px!important;margin:auto 0 0!important;padding:0!important;min-height:32px;flex-shrink:0}
 .ref-channel-grid .actions>.button,.ref-portrait-grid .actions>.button{padding:5px 8px!important;min-height:32px!important;white-space:nowrap}
 .ref-channel-grid .ref-real-card .actions>.ui-menu-only,.ref-portrait-grid .ref-real-card .actions>.ui-menu-only{display:none!important}
 .ws-media-grid article .actions>.ui-more-trigger{border-color:transparent;background:transparent}
+.ws-media-grid article>.ui-card-sort{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;min-height:30px;padding:3px;font-size:20px;line-height:22px;border:1px solid #b8c5d7;border-radius:5px;background:#fffffff2;color:#415673;box-shadow:0 1px 3px #24334914}
+.ws-media-grid article>.ui-card-sort:disabled{background:#f4f6fa;color:#8a96a7;opacity:.7}
+.ref-channel-grid .ref-real-card>.ui-card-sort{display:none!important}.ref-channel-editing .ref-channel-grid .ref-real-card>.ui-card-sort{display:inline-flex!important}
+.mu-widget>.ui-media-frame{display:block;max-width:100%;margin:10px 0 0;white-space:normal;line-height:20px;text-align:left}
 .ws-media-grid article>div>h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ws-batch-toolbar:not(:has(input:checked)){background:#fafbfc}
 .ui-more-summary{display:inline-flex;align-items:center;cursor:pointer;color:#64748b;font-size:13px;line-height:20px;white-space:nowrap;padding:5px 0;list-style:none}.ui-more-summary::after{content:"⌄";margin-left:6px}.ui-more-summary::-webkit-details-marker{display:none}

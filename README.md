@@ -1,6 +1,10 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 **style2**：修复全站抽屉标题栏中附加动作挤开关闭按钮、固定尺寸卡片操作被裁切、角色详情贴边和邮件预览错行。统一标题与工具栏，调整模板档位优先级、轮播与兜底的主次、媒体预览、日志列宽及指标视觉层级。保留两级导航、原卡片尺寸、字段条件、上传及独立保存。具体规则见 [STYLE-LAYOUT-HANDOFF.json](STYLE-LAYOUT-HANDOFF.json)。
+当前版本 **actions1**：常用操作在所属对象旁直接展示。频道上移置于图片右上角，模板卡片直接查看素材，服务商连接检测直接显示，素材改名及视频封面截帧就近可用。移除、凭据维护及账号安全重置仍放更多；原确认、权限与保存范围保持。窄屏频道卡片为操作区预留空间。见 [ACTION-VISIBILITY.json](ACTION-VISIBILITY.json)。
+
+[查看当前 actions1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=actions1#/workspace?module=discovery)。
+
+上一轮 **style2**：修复全站抽屉标题栏中附加动作挤开关闭按钮、固定尺寸卡片操作被裁切、角色详情贴边和邮件预览错行。统一标题与工具栏，调整模板档位优先级、轮播与兜底的主次、媒体预览、日志列宽及指标视觉层级。保留两级导航、原卡片尺寸、字段条件、上传及独立保存。具体规则见 [STYLE-LAYOUT-HANDOFF.json](STYLE-LAYOUT-HANDOFF.json)。
 
 [查看当前 style2 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=style2#/workspace?module=discovery)。
 
