@@ -93,7 +93,7 @@ window.KaliaFieldCompletion=(()=>{
     if(def.type==='aspect-overrides')return aspectEditor();if(def.type==='video-tiers')return tierEditor(api.state().config,'video');if(def.type==='template-tiers')return tierEditor(api.state().modal,'template');
     if(def.type==='input-schema')return modelInputs(value||[]);if(def.type==='parameter-catalog')return parameterCatalog(value||[]);if(def.type==='delivery')return delivery(api.state().modal);
     if(def.type==='loop-preview'){const row=api.state().modal;return block('循环预览视频',select('data-ws-field="loopPreview" data-ws-scope="modal" '+(row.sourceImage?'disabled':''),[['','未选择'],['DEMO-VIDEO-01','示例视频 01']],value));}
-    if(def.type==='gift-content')return oldField(def,value,prefix).replace('</fieldset>',`<div class="form-grid">${[['相册','DEMO-ALBUM-01','示例相册'],['图片','DEMO-IMAGE-01','示例图片'],['视频','DEMO-VIDEO-01','示例视频']].map(([kind,id,name])=>`<label class="fc-control">${kind}${select(`data-fc-gift-kind="${kind}" data-name="${name}"`,[['','按名称选择内容'],[id,name]],'')}</label>`).join('')}</div></fieldset>`);
+    if(def.type==='gift-content')return oldField(def,value,prefix);
     if(def.type==='taxonomy-select')return `<label class="fc-control">${e(def.label)}${select(`id="ws-config-${def.key}" data-ws-field="${def.key}" data-ws-scope="config"`,[['','未指定'],...R.taxonomyCatalog(api.db()).map(x=>[x.id,x.name])],value)}</label>`;
     return oldField(def,value,prefix);
   };

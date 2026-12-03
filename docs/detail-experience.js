@@ -118,7 +118,7 @@ window.KaliaDetailExperience=(()=>{
   function productLayout(dialog){
     if(api.state().id!=='store'||!api.state().modal||api.state().tab==='all')return;
     const policy=$('[data-ws-field=changePolicy]',dialog);if(policy&&!['members'].includes(api.state().tab))optionalFields(dialog,'[data-ws-field=changePolicy]','套餐变更与保留配置','product-policy');
-    const groups=dialog.querySelectorAll('.ops-section');for(const section of groups){const heading=$(':scope>h3',section);if(heading?.textContent==='展示与发布'&&!section.dataset.dxDisplay){section.dataset.dxDisplay='true';const controls=[...section.querySelectorAll('[data-ws-field]')].filter(el=>['rights','popular','sort'].includes(el.dataset.wsField));if(controls.length){const fields=controls.map(el=>el.closest('.field')||el.closest('label'));const panel=fold('展示文案与排序','product-display',[]);section.append(panel);for(const field of fields.filter(Boolean))panel.lastChild.append(field);}}}
+
   }
   function compactFields(root){
     if(!root)return;for(const area of root.querySelectorAll('textarea'))if(!area.dataset.dxSized){area.dataset.dxSized='true';const text=area.value||'';if(!area.classList.contains('code')&&!area.hasAttribute('spellcheck')&&text.length<260&&area.rows>3)area.rows=3;}

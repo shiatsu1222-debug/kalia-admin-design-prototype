@@ -1,6 +1,10 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 **navpages1**：经营分析及运行日志各 5 个独立页面直接列在左侧二级菜单，移除原“分析中心”“流程日志”的重复顶部导航；页面标题、面包屑及菜单高亮对应实际页面。点击业务分区进入首个有权访问的页面；收起状态点击主图标也切页，同时可通过浮出菜单选择同组页面。保留未保存修改的离开确认、浏览器历史和原深链接。
+当前版本 **content1**：落实全站内容审查的 13 项精简与组合。权限合并“可访问/查看”，双人模板档位售价跟随规格只读，时长配置改为档位表；去除报表重复导出、素材双重选择及目录重复标签；统一角色备注记录入口，组合轮播兜底、邮件模板预览测试和三组商品字段。活跃报表可切换指标主题，导出与当前视图一致。业务字段、条件分支和独立保存边界保留，完整实施对应见 [CONTENT-SIMPLIFICATION.json](CONTENT-SIMPLIFICATION.json)。
+
+[查看当前 content1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=content1#/workspace?module=overview)。
+
+上一轮 **navpages1**：经营分析及运行日志各 5 个独立页面直接列在左侧二级菜单，移除原“分析中心”“流程日志”的重复顶部导航；页面标题、面包屑及菜单高亮对应实际页面。点击业务分区进入首个有权访问的页面；收起状态点击主图标也切页，同时可通过浮出菜单选择同组页面。保留未保存修改的离开确认、浏览器历史和原深链接。
 
 [查看当前 navpages1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=navpages1#/workspace?module=activity)。
 

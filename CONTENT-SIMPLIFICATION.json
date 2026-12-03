@@ -1,0 +1,226 @@
+{
+  "version": "content1",
+  "date": "2026-12-03",
+  "baselineCommit": "9427d3efb3d3d307cf5816343b1773a6e5acaad4",
+  "changes": [
+    {
+      "id": "C01",
+      "priority": "P1",
+      "problem": "同一权限行同时提供“可访问”和“查看”。原型允许可访问已勾选、查看未勾选的页面继续进入。",
+      "implementation": "权限编辑矩阵只提供一个查看/进入控制，旧权限ID及动作记录保留。",
+      "guardrail": "保留原权限编号和旧值映射，不扩大授权；此结论针对原型预览。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C02",
+      "priority": "P1",
+      "problem": "双人视频模板5/10/15秒档位售价可编辑，但校验要求等于所选规格线上售价。",
+      "implementation": "双人模板档位只读显示当前规格价，维护定价可打开共享上下文；回到父模板立即刷新派生价格，保存模板时同步兼容字段。",
+      "guardrail": "仅针对当前必须跟随规格价的档位；其他确实允许独立定价的模板和工具不一并改成只读。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C03",
+      "priority": "P2",
+      "problem": "六份报表页头及筛选区各有“导出当前数据”，实际导出同一filtered结果和列定义。",
+      "implementation": "6类报表只保留筛选区导出。",
+      "guardrail": "范围不同的专题导出应明确命名，不能删掉独有的导出内容。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C04",
+      "priority": "P2",
+      "problem": "素材下拉框与“选择素材”按钮都可改变同一素材引用；上传、文件信息和预览散开。",
+      "implementation": "素材库入口替代原下拉，原引用控件和上传输入仍在原表单；当前文件名称可见。商品三类赠送内容共用原选择器。",
+      "guardrail": "不同用途的封面、公开预览、原素材、直播视频分别保留；继续写回原草稿字段。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C05",
+      "priority": "P2",
+      "problem": "全部/换脸/情侣/混剪标签与“所属目录”下拉表达重复的分类维度。",
+      "implementation": "模板聚合列表只保留目录筛选；旧目录页提供同一选择维度并兼容原编辑路径。",
+      "guardrail": "按目录和记录ID写回，保留目录对应的条件字段、批选、导入和保存范围；不按同名模板去重。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C06",
+      "priority": "P2",
+      "problem": "多个角色详情标签重复放置“更多操作与记录”，其中关闭直播间、角色删除、备注属于不同任务。",
+      "implementation": "角色统一备注与记录抽屉；删除归对象更多，关闭直播间归直播页，均保留权限。",
+      "guardrail": "备注和操作历史继续归当前角色；删除和关闭直播间保持各自确认及权限。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C07",
+      "priority": "P3",
+      "problem": "随单内容/随单赠送的永久内容、成果交付限制/成果交付、部分AI重拍和字幕标题重复嵌套。",
+      "implementation": "同义嵌套标题转为辅助语义，常用分组减少容器；字段与条件不删除。",
+      "guardrail": "只整理分组容器，不删字段、不改变显示条件。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C08",
+      "priority": "P2",
+      "problem": "同一模板的默认模型、默认规格、分档规格、售价和原视频分布于多个区域。",
+      "implementation": "默认配置与时长档位表组合，同一行显示实际规格、执行方式、跟随价与原视频；工具独立价格仍可编辑。",
+      "guardrail": "仍区分默认值与专用值；保留所有时长分支和同一个模板草稿，不新增隐式继承规则。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C09",
+      "priority": "P2",
+      "problem": "结构化生成参数与兼容参数JSON并存；已有同名冲突校验及JSON归入参数表动作。",
+      "implementation": "参数表为常用入口，高级JSON与有效参数预览置于同一折叠区；复用原导入和冲突校验，保留未知嵌套值。",
+      "guardrail": "保留嵌套对象、数组及未知旧键；不强制将所有JSON扁平化，也不静默覆盖冲突键。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C10",
+      "priority": "P2",
+      "problem": "顶部轮播中维护兜底开关，另有“兜底主推”标签及跳转入口维护名单。",
+      "implementation": "轮播规则旁直接显示兜底名单摘要，名单维护打开现有共享编辑上下文，保留父规则未保存草稿及独立保存。",
+      "guardrail": "启用开关和角色名单继续各自保存；不和For You、首次选角或分类名单共享数据。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C11",
+      "priority": "P2",
+      "problem": "模板页已有当前语言预览，另外存在预览按钮与独立测试/预览标签。",
+      "implementation": "模板与当前语言预览保持同屏，统一测试预览抽屉区分当前语言草稿/已保存版本；不保存或发送。旧测试深链接保留。",
+      "guardrail": "明确预览当前草稿还是测试已保存版本；测试不连带保存SMTP或覆盖其他语言。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C12",
+      "priority": "P2",
+      "problem": "售价、到账权益、购买限制、随单内容、展示文案和权益摘要分成较多相邻区块。",
+      "implementation": "商品字段整理为商品与实际权益、适用条件与附加权益、展示与发布三组，营销文案与实际发放字段保持独立。",
+      "guardrail": "前台文案与实际发放字段继续区分；商品类型条件、四类商品旧记录及各商品独立保存保留。",
+      "status": "已实施并通过本地交互验证"
+    },
+    {
+      "id": "C13",
+      "priority": "P3",
+      "problem": "主明细表包含19列，增长/留存、互动/创作、金币指标混排。",
+      "implementation": "活跃报表提供常用、增长留存、互动创作、全部视图；全部18数据列及操作列保留，CSV导出当前视图列。",
+      "guardrail": "保持单页和左侧两级导航；不删除原指标，不把不同日期/账号/留存口径相加。",
+      "status": "已实施并通过本地交互验证"
+    }
+  ],
+  "preservation": {
+    "originalEntries": 33,
+    "states": 245,
+    "fieldDefinitionsMatch": true,
+    "parameterDefinitionsMatch": true,
+    "unexpectedRemovedFields": [],
+    "intentionallyRelocated": [
+      {
+        "state": "S185",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S186",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S187",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S188",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S189",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S190",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S191",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S192",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S193",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S194",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S195",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S196",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S197",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S198",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S199",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S200",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      }
+    ],
+    "intentionallyConsolidated": [
+      "权限可访问/查看合为一个入口，原权限编号与记录保留",
+      "商品三类赠送内容共用原选择器，去掉重复快捷下拉",
+      "角色备注与记录移至统一抽屉",
+      "素材下拉由原素材库选择器替代，原引用字段保留"
+    ]
+  },
+  "validation": {
+    "browser": "Chrome / Playwright; Browser plugin not available",
+    "viewports": [
+      "1440x1000",
+      "1183x747",
+      "390x800"
+    ],
+    "scenarios": [
+      "33个原始入口、245状态",
+      "权限和派生价格",
+      "上传/素材库/预览",
+      "模板、商品、翻译、用户权益、支付分支",
+      "上下文切换保留父草稿",
+      "手机滚动与抽屉实际几何"
+    ]
+  },
+  "limits": [
+    "静态可分享原型，写入当前浏览器本地存储，不连接生产后台。",
+    "未知兼容字段与高级JSON继续保留；本轮不改变未核实的交易或模型协议规则。"
+  ]
+}

@@ -36,8 +36,8 @@ window.KaliaMediaUploads=(()=>{
     descriptors.set(widget,d);if(busy.get(d.record)?.has(d.key))widget.setAttribute('aria-busy','true');else widget.removeAttribute('aria-busy');const value=d.record[d.key]||'',meta=d.record._imageUploads?.[d.key],input=$('[data-mu-upload]',widget),disabled=control.disabled||!allowed(d.feature);
     input.disabled=disabled;input.setAttribute('aria-label','上传'+labelFor(control,d));$('.mu-upload span',widget).textContent=value?'更换图片':'上传图片';$('[data-mu-preview]',widget).disabled=!value;$('[data-mu-clear]',widget).disabled=disabled||!value;
     const image=$('.mu-thumb',widget);image.src=resolve(value);image.alt=labelFor(control,d)+'预览';image.hidden=!value;
-    $('.mu-name',widget).hidden=control.tagName==='SELECT'||!value;if(control.tagName==='INPUT'&&d.key==='logo')control.classList.toggle('mu-data-value',imageData(value));
-    $('.mu-name',widget).textContent=value?(meta?.fingerprint===fingerprint(value)?meta.name:/^data:image\//.test(String(value))?'已选择图片':control.tagName==='SELECT'?control.selectedOptions[0]?.textContent||'已选择图片':'已选择图片'):'未选择图片';
+    $('.mu-name',widget).hidden=false;if(control.tagName==='INPUT'&&d.key==='logo')control.classList.toggle('mu-data-value',imageData(value));
+    $('.mu-name',widget).textContent=value?(meta?.fingerprint===fingerprint(value)?meta.name:/^data:image\//.test(String(value))?'已选择图片':control.tagName==='SELECT'?(d.record.mediaFiles?.[d.key]?.name||control.selectedOptions[0]?.textContent||'已选择图片'):'已选择图片'):'未选择图片';
     if(/^data:image\//.test(String(value))&&control.tagName==='SELECT')for(const option of control.options)if(option.value===value)option.textContent=meta?.fingerprint===fingerprint(value)?meta.name:'已选择的本地图片';
     if(control.dataset.wdTemplateFile||control.dataset.restImage||control.hasAttribute('data-rest-episode-cover')||control.id==='rd-opener-file'||control.id==='ws-upload-file')input.hidden=true;
     return widget;
