@@ -1,6 +1,10 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 **content1**：落实全站内容审查的 13 项精简与组合。权限合并“可访问/查看”，双人模板档位售价跟随规格只读，时长配置改为档位表；去除报表重复导出、素材双重选择及目录重复标签；统一角色备注记录入口，组合轮播兜底、邮件模板预览测试和三组商品字段。活跃报表可切换指标主题，导出与当前视图一致。业务字段、条件分支和独立保存边界保留，完整实施对应见 [CONTENT-SIMPLIFICATION.json](CONTENT-SIMPLIFICATION.json)。
+当前版本 **style2**：修复全站抽屉标题栏中附加动作挤开关闭按钮、固定尺寸卡片操作被裁切、角色详情贴边和邮件预览错行。统一标题与工具栏，调整模板档位优先级、轮播与兜底的主次、媒体预览、日志列宽及指标视觉层级。保留两级导航、原卡片尺寸、字段条件、上传及独立保存。具体规则见 [STYLE-LAYOUT-HANDOFF.json](STYLE-LAYOUT-HANDOFF.json)。
+
+[查看当前 style2 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=style2#/workspace?module=discovery)。
+
+上一轮 **content1**：落实全站内容审查的 13 项精简与组合。权限合并“可访问/查看”，双人模板档位售价跟随规格只读，时长配置改为档位表；去除报表重复导出、素材双重选择及目录重复标签；统一角色备注记录入口，组合轮播兜底、邮件模板预览测试和三组商品字段。活跃报表可切换指标主题，导出与当前视图一致。业务字段、条件分支和独立保存边界保留，完整实施对应见 [CONTENT-SIMPLIFICATION.json](CONTENT-SIMPLIFICATION.json)。
 
 [查看当前 content1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=content1#/workspace?module=overview)。
 

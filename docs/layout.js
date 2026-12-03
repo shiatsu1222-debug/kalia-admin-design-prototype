@@ -33,8 +33,9 @@ window.KaliaLayout=(()=>{
     const rect=trigger.getBoundingClientRect(),box=menu.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(innerWidth-box.width-8,rect.right-box.width))+'px';menu.style.top=Math.max(8,Math.min(innerHeight-box.height-8,rect.bottom+5))+'px';$('button:not([disabled])',menu)?.focus();
   }
   function packActions(main){
-    for(const root of main.querySelectorAll('.ws-row-actions')){
-      const secondary=[...root.querySelectorAll(':scope>button')].filter(b=>b.matches('[data-ws-action=remove],[data-cc-action=price-remove]')||api.state().id==='admins'&&b.dataset.wsAction==='extra'||api.state().id==='providers'&&api.state().tab==='providers'&&b.matches('[data-ws-action=extra],[data-cc-action=provider-credential]'));
+    for(const root of main.querySelectorAll('.ws-row-actions,.ws-media-grid article>div>.actions')){
+      const card=!!root.closest('.ws-media-grid');
+      const secondary=[...root.querySelectorAll(':scope>button')].filter(b=>b.matches('[data-ws-action=remove],[data-cc-action=price-remove]')||card&&b.matches('[data-ws-action=move],[data-ws-action=template-media]')||api.state().id==='admins'&&b.dataset.wsAction==='extra'||api.state().id==='providers'&&api.state().tab==='providers'&&b.matches('[data-ws-action=extra],[data-cc-action=provider-credential]'));
       secondary.forEach(b=>b.classList.add('ui-menu-only'));
       if(secondary.length&&!$(':scope>[data-layout-action=more]',root)){const more=document.createElement('button');more.type='button';more.className='button ghost small ui-more-trigger';more.dataset.layoutAction='more';more.setAttribute('aria-haspopup','menu');more.setAttribute('aria-expanded','false');more.textContent='更多';root.append(more);}
     }
@@ -62,12 +63,21 @@ window.KaliaLayout=(()=>{
   function department(main){const panel=$('.ws-directory-layout',main);if(!panel)return;const form=$('#ws-filter',panel);if(form&&!$('[data-layout-action=department]',form)){const b=document.createElement('button');b.type='button';b.className='button small ui-org-toggle';b.dataset.layoutAction='department';b.textContent='组织筛选';b.setAttribute('aria-expanded','false');form.prepend(b);}}
   function support(main){const head=$('.ws-chat-workspace>header',main);if(head&&!$('[data-layout-action=support-info]',head)){const b=document.createElement('button');b.type='button';b.className='button small ui-support-info';b.dataset.layoutAction='support-info';b.textContent='用户资料';head.append(b);}}
   function invalidImages(root){for(const img of root.querySelectorAll('.wf-mail img'))if(img.complete&&!img.naturalWidth&&!img.dataset.uiFailed){img.dataset.uiFailed='true';img.hidden=true;const placeholder=document.createElement('span');placeholder.className='ui-image-placeholder';placeholder.textContent='品牌 Logo';img.before(placeholder);}}
+  function taskLayout(main){
+    const s=api.state(),dialog=$('#ws-dialog');
+    if(s.id==='templates'&&s.modal&&s.modalTab===1){
+      const grid=$('#ws-row-form>.form-grid',dialog),tiers=$('.simp-tiers',grid),pricing=tiers?.closest('.ops-section');
+      if(grid&&pricing&&pricing.parentElement===grid){grid.classList.add('ui-template-generation');pricing.classList.add('ui-tier-pricing');if(grid.firstElementChild!==pricing)grid.prepend(pricing);}
+    }
+    for(const block of document.querySelectorAll('.simp-tiers')){const section=block.closest('.ops-section,.ws-settings-section'),heading=section&&$(':scope>h3',section),legend=$(':scope>legend',block);if(heading&&legend&&(heading.textContent===legend.textContent||section.classList.contains('ui-tier-pricing')))legend.classList.add('sr-only');}
+    const metrics=$('.ref-core-metrics',main);if(metrics){const groups=['投放与获客','投放与获客','投放与获客','订单与付款','订单与付款','订单与付款','订单与付款','活跃与创作','活跃与创作','活跃与创作','活跃与创作'];[...metrics.children].forEach((node,index)=>{node.dataset.metricGroup=groups[index]||'经营指标';node.classList.toggle('ui-key-metric',[0,1,4,7].includes(index));});}
+  }
   function refresh(){if(refreshing||!api||!app)return;refreshing=true;try{
     const main=$('#main');if(!main)return;main.dataset.uiSource=app.source();
     for(const dialog of document.querySelectorAll('dialog[open]'))if(dialog.classList.contains('dp-page-dialog'))dialog.classList.add('ui-detail-page');
     if(api.state().id==='overview'&&$('#ws-daily-result')){const head=$('.ref-core-heading',main),modes=$('.ops-mode-tabs',main);if(head&&modes&&!head.contains(modes))head.insertBefore(modes,head.lastElementChild);columnChooser();}
     packActions(main);configFooter(main);department(main);if(api.state().id==='support')support(main);
-    tables(main);for(const dialog of document.querySelectorAll('dialog[open]'))tables(dialog);mediaCards(document);invalidImages(document);
+    tables(main);for(const dialog of document.querySelectorAll('dialog[open]'))tables(dialog);mediaCards(document);invalidImages(document);taskLayout(main);
   }finally{refreshing=false;}}
   document.addEventListener('click',event=>{
     const node=event.target.closest('[data-layout-action]');if(!node)return;event.preventDefault();event.stopImmediatePropagation();const action=node.dataset.layoutAction;

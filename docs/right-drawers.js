@@ -23,7 +23,10 @@ window.KaliaRightDrawers=(()=>{
   function refresh(){
     for(const id of ids){const dialog=document.getElementById(id);if(!dialog?.open)continue;
       if(!eligible(dialog)){dialog.removeAttribute('data-right-drawer');continue;}
-      if(dialog.dataset.rightDrawer!=='true')dialog.dataset.rightDrawer='true';frameForm(dialog);const rich=dialog.querySelector('.ops-permissions,.center-permission-summary,.sp-translation-layout,.fc-input-parameter'),simple=['completion-dialog','wd-dialog','dx-measure-dialog','sp-dialog'].includes(id)&&!rich&&dialog.querySelectorAll('input:not([type=hidden]),textarea,select').length<=8;dialog.dataset.drawerSize=rich?'wide':simple?'compact':'regular';
+      if(dialog.dataset.rightDrawer!=='true')dialog.dataset.rightDrawer='true';frameForm(dialog);
+      const head=dialog.querySelector(':scope>.modal-head,:scope>form>.modal-head'),close=head?.querySelector(':scope>button[aria-label^="关闭"],:scope>button.icon-button,:scope>button[data-ws-action=close-modal],:scope>button[data-action=close-aux],:scope>button[data-series-action=close-dialog]');
+      if(close&&head.lastElementChild!==close)head.append(close);
+      const rich=dialog.querySelector('.ops-permissions,.center-permission-summary,.sp-translation-layout,.fc-input-parameter'),simple=['completion-dialog','wd-dialog','dx-measure-dialog','sp-dialog'].includes(id)&&!rich&&dialog.querySelectorAll('input:not([type=hidden]),textarea,select').length<=8;dialog.dataset.drawerSize=rich?'wide':simple?'compact':'regular';
     }
   }
   return {refresh};

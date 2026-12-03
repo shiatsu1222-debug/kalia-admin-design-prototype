@@ -1,0 +1,210 @@
+{
+  "version": "style2",
+  "date": "2026-12-03",
+  "baselineCommit": "b188a71839ad91f5b19cf758276c161e7f7a1279",
+  "changes": [
+    {
+      "id": "S01",
+      "priority": "P1",
+      "surface": "邮件模板",
+      "problem": "预览在右下方，右上留空。1440宽时表单从y270开始、预览框到y856才出现。",
+      "implementation": "明确邮件编辑和预览的网格行列，1120px以上顶部对齐，较窄时纵排，实时预览及保存保持原行为。",
+      "guardrail": "当前语言、草稿/保存版和SMTP保存范围分别保留"
+    },
+    {
+      "id": "S02",
+      "priority": "P1",
+      "surface": "角色详情",
+      "problem": "资料分区左右padding为0，标题及输入边缘贴着外框；同类模板、商品页却有内边距。",
+      "implementation": "修复旧编辑区padding:0优先级覆盖，统一22px桌面及16px小屏内边距。",
+      "guardrail": "不移动控件出原拥有表单，不增加全部字段的查看/编辑切换"
+    },
+    {
+      "id": "S03",
+      "priority": "P1",
+      "surface": "模板生成与价格",
+      "problem": "在1183x747首屏中关键时长档位从y957开始；标题、默认配置和输出设置占据上方。",
+      "implementation": "将完整价格条件区及档位表提前，保留原默认生成与输出配置；1183x747三档完整显示于保存栏上方。",
+      "guardrail": "原时长条件、原视频、默认及例外规格和价格来源全部保留"
+    },
+    {
+      "id": "S04",
+      "priority": "P2",
+      "surface": "模板素材与预览",
+      "problem": "封面仅96x128，多个素材槽重复堆叠选择、更换、查看、更多按钮，视觉主次不清。",
+      "implementation": "详情图片/视频预览统一184px高，原上传控件保持在所属组件与表单中；列表卡片尺寸不变。",
+      "guardrail": "190x330列表卡片不改，独立用途和各时长原视频不合并成一份"
+    },
+    {
+      "id": "S05",
+      "priority": "P2",
+      "surface": "发现页轮播与兜底",
+      "problem": "兜底开关及空名单占据大段首屏，常用轮播列表落在后面；出现连续分隔线。",
+      "implementation": "轮播列表优先，兜底规则与名单折叠摘要显示开关及数量；空名单不绘制空表，原独立保存与草稿继续保留。",
+      "guardrail": "名单与规则独立保存，编辑返回保留父草稿"
+    },
+    {
+      "id": "S06",
+      "priority": "P2",
+      "surface": "视频工具与复杂配置",
+      "problem": "时长档位标题重复，外卡片、字段组、档位框及表格多层边界同权重。",
+      "implementation": "档位组重复标题保留辅助语义，去掉同组多余内框。",
+      "guardrail": "保留字段语义标签与高级JSON，不能用删字段压缩页面"
+    },
+    {
+      "id": "S07",
+      "priority": "P2",
+      "surface": "模板卡片及列表工具栏",
+      "problem": "每张卡重复三个描边操作，筛选、选择和批量区域各有强边界，操作噪声抢占内容。",
+      "implementation": "卡片保留编辑入口，查看素材、移动、移除进入原共享顶层菜单，修复操作裁切；工具栏按标题/动作排列并支持换行。",
+      "guardrail": "保留上传、查看素材、移除和全部批量能力，保持卡片尺寸"
+    },
+    {
+      "id": "S08",
+      "priority": "P2",
+      "surface": "模板、商品和角色长表单",
+      "problem": "字段按等宽两列和固定节奏排布，名称、数字和长文案各占过多行；空白与密集段落并存。",
+      "implementation": "详情两列间距统一16/20px，价格来源和使用条件同排，低频配置后置；保留36px控件。",
+      "guardrail": "不通过缩小字体、强塞所有字段一行或更改业务分组边界压缩"
+    },
+    {
+      "id": "S09",
+      "priority": "P2",
+      "surface": "1183宽的日志和档位表",
+      "problem": "日志表958px放在883px容器、档位表860px放在805px容器，存在局部横滚。",
+      "implementation": "档位表最小宽760px，规格名优先显示；日志列间距和长编号换行适配，列与全文保留。",
+      "guardrail": "不截断不可查内容、不删列；全部视图和导出一致"
+    },
+    {
+      "id": "S10",
+      "priority": "P2",
+      "surface": "经营概览和活跃指标",
+      "problem": "不同任务指标数字、分隔和留白近似等权，首屏优先级弱。",
+      "implementation": "保留指标及卡片尺寸，按已有指标关系使用字重及轻量色阶突出主要数值。",
+      "guardrail": "保留原有指标、趋势及各自独立筛选，不重复新增同义看板"
+    },
+    {
+      "id": "S11",
+      "priority": "P3",
+      "surface": "邮件测试等右抽屉",
+      "problem": "邮件960px在1183宽屏占约81%，空间与字段量不匹配；普通记录720px布局可继续沿用。",
+      "implementation": "普通抽屉720px、短表单560px、复杂参数960px，邮件预览760px，小屏全宽；标题栏固定为标题/附加动作/关闭。",
+      "guardrail": "仍使用右抽屉，复杂编辑继续独立页面，小屏全宽"
+    }
+  ],
+  "sharedFixes": [
+    "所有右抽屉标题栏关闭按钮固定最右，附加多语言动作不会改变其位置",
+    "频道卡片152x294和模板卡片190x330保持，操作不换行裁切，更多菜单使用top layer",
+    "页头工具动作集中排列，窄屏允许换行"
+  ],
+  "preservation": {
+    "originalEntries": 33,
+    "states": 245,
+    "fieldDefinitionsMatch": true,
+    "parameterDefinitionsMatch": true,
+    "unexpectedRemovedFields": [],
+    "intentionallyRelocated": [
+      {
+        "state": "S185",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S186",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S187",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S188",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S189",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S190",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S191",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S192",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S193",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S194",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S195",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S196",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S197",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S198",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S199",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      },
+      {
+        "state": "S200",
+        "key": "operationNote|textarea|details",
+        "to": "角色详情统一的备注与记录抽屉"
+      }
+    ],
+    "intentionallyConsolidated": [
+      "权限可访问/查看合为一个入口，原权限编号与记录保留",
+      "商品三类赠送内容共用原选择器，去掉重复快捷下拉",
+      "角色备注与记录移至统一抽屉",
+      "素材下拉由原素材库选择器替代，原引用字段保留"
+    ]
+  },
+  "validation": {
+    "states": 245,
+    "representativeScreens": 61,
+    "viewports": [
+      "1900x950",
+      "1440x1000",
+      "1183x747",
+      "390x800"
+    ],
+    "browser": "Chrome / Playwright; Browser plugin not available"
+  },
+  "limits": [
+    "静态原型，数据保存在当前浏览器，不连接生产后台。",
+    "此轮调整布局与操作呈现，未修改支付、计费、授权和发布业务规则。"
+  ]
+}
