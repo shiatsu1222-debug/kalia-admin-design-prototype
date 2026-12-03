@@ -1,4 +1,4 @@
-.ws-page .page-head .actions>a{font-size:13px;display:inline-flex;align-items:center;min-height:34px;padding:5px 8px}
+/* Page-header action sizes and spacing are owned by design-system.css. */
 .ws-page :is(input,textarea,select):not([type=checkbox]):not([type=file]),.ws-dialog :is(input,textarea,select):not([type=checkbox]):not([type=file]){border:1px solid #dce4f0;border-radius:6px;background:white;color:#536d91;padding:9px 11px;line-height:1.5;min-height:36px;max-width:100%;font-size:13px}
 .ws-page :is(input,textarea)::placeholder,.ws-dialog :is(input,textarea)::placeholder{color:#8c9db6}
 .ws-page .subtitle{color:#6d819e}

@@ -1,6 +1,10 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 **actions1**：常用操作在所属对象旁直接展示。频道上移置于图片右上角，模板卡片直接查看素材，服务商连接检测直接显示，素材改名及视频封面截帧就近可用。移除、凭据维护及账号安全重置仍放更多；原确认、权限与保存范围保持。窄屏频道卡片为操作区预留空间。见 [ACTION-VISIBILITY.json](ACTION-VISIBILITY.json)。
+当前版本 **align1**：全站视觉对齐。统一常规36px、紧凑32px和固定卡片28px动作规格；标题基线、图标文字、筛选控件、分页与工具栏对齐；页面24px、内容面板20px内边距，长详情正文/标签/保存栏共享边界；卡片边框、圆角、间距和交互状态归同一规范。移除旧页头链接样式覆盖，保留既有菜单、字段、保存流程及媒体卡片尺寸。见 [VISUAL-ALIGNMENT.json](VISUAL-ALIGNMENT.json)。
+
+[查看当前 align1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=align1#/workspace?module=discovery)。
+
+上一轮 **actions1**：常用操作在所属对象旁直接展示。频道上移置于图片右上角，模板卡片直接查看素材，服务商连接检测直接显示，素材改名及视频封面截帧就近可用。移除、凭据维护及账号安全重置仍放更多；原确认、权限与保存范围保持。窄屏频道卡片为操作区预留空间。见 [ACTION-VISIBILITY.json](ACTION-VISIBILITY.json)。
 
 [查看当前 actions1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=actions1#/workspace?module=discovery)。
 

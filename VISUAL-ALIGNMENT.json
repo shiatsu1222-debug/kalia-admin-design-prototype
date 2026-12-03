@@ -1,0 +1,530 @@
+{
+  "version": "align1",
+  "date": "2026-12-03",
+  "baselineCommit": "71a2e6ff6844db6e407622bba22856327b4f47b1",
+  "tokens": {
+    "pagePadding": 24,
+    "panelPadding": 20,
+    "drawerPadding": 24,
+    "mobilePadding": 16,
+    "controlHeight": 36,
+    "compactHeight": 32,
+    "fixedCardActionHeight": 28,
+    "controlRadius": 6,
+    "cardRadius": 8,
+    "bodyFontSize": 14,
+    "compactFontSize": 13,
+    "cardActionFontSize": 12,
+    "pageTitleSize": 24,
+    "pageTitleLineHeight": 32,
+    "sectionGap": 20,
+    "cardGap": 16,
+    "actionGap": 8
+  },
+  "changes": [
+    "所有33个原始入口的页头标题位置与常规操作统一",
+    "常规按钮与输入框对齐；紧凑动作/固定尺寸卡片使用独立且统一的规格",
+    "图标与文字居中，清除旧动作栏3px顶部偏移",
+    "正文、标签栏、保存栏共享左右边界，移除详情1100px局部宽度造成的错位",
+    "表单列间距、卡片边框圆角间距、分页与表格边缘统一",
+    "移除旧工作区页头链接特例，避免后续页面恢复不同字号",
+    "保留隐藏条件，显式hidden组件不会被通用display覆盖",
+    "窄屏继续单列/换行，原抽屉固定头尾与局部表格滚动保持"
+  ],
+  "preserved": [
+    "桌面频道卡片152x294",
+    "模板卡片190x330",
+    "左侧最多两级与收起8图标",
+    "常用操作直接显示",
+    "全部原字段、分支、权限、上传和独立保存范围"
+  ],
+  "validation": {
+    "originalEntries": 33,
+    "representativeScreens": 61,
+    "states": 245,
+    "viewports": [
+      "1900x950",
+      "1440x1000",
+      "1183x747",
+      "390x800"
+    ],
+    "browser": "Browser plugin not available; Chrome / Playwright",
+    "fieldPreservation": {
+      "originalEntries": 33,
+      "states": 245,
+      "fieldDefinitionsMatch": true,
+      "parameterDefinitionsMatch": true,
+      "unexpectedRemovedFields": [],
+      "intentionallyRelocated": [
+        {
+          "state": "S185",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S186",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S187",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S188",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S189",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S190",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S191",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S192",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S193",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S194",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S195",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S196",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S197",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S198",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S199",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S200",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        }
+      ],
+      "intentionallyConsolidated": [
+        "权限可访问/查看合为一个入口，原权限编号与记录保留",
+        "商品三类赠送内容共用原选择器，去掉重复快捷下拉",
+        "角色备注与记录移至统一抽屉",
+        "素材下拉由原素材库选择器替代，原引用字段保留"
+      ]
+    },
+    "alignmentMeasurements": [
+      {
+        "id": "overview",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "discovery",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "characters",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [
+          {
+            "height": 36,
+            "font": "14px"
+          },
+          {
+            "height": 36,
+            "font": "14px"
+          },
+          {
+            "height": 36,
+            "font": "14px"
+          }
+        ],
+        "overlay": false
+      },
+      {
+        "id": "series",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [
+          {
+            "height": 36,
+            "font": "14px"
+          },
+          {
+            "height": 36,
+            "font": "14px"
+          }
+        ],
+        "overlay": false
+      },
+      {
+        "id": "assets",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "tools",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [
+          {
+            "height": 36,
+            "font": "14px"
+          }
+        ],
+        "overlay": false
+      },
+      {
+        "id": "functions",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "pricing",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [
+          {
+            "height": 36,
+            "font": "14px"
+          }
+        ],
+        "overlay": false
+      },
+      {
+        "id": "providers",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "jobs",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "translation",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "store",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "orders",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [
+          {
+            "height": 36,
+            "font": "14px"
+          },
+          {
+            "height": 36,
+            "font": "14px"
+          }
+        ],
+        "overlay": false
+      },
+      {
+        "id": "revenue",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "payments",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "users",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "behaviors",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "support",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "activity",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "transactions",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "generation-cost",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "publication",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "acquisition",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "order-logs",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "upload-logs",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "ai-logs",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "work-logs",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "chat-logs",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "rules",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [
+          {
+            "height": 36,
+            "font": "14px"
+          }
+        ],
+        "overlay": false
+      },
+      {
+        "id": "admins",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "roles",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "mail",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      },
+      {
+        "id": "audit",
+        "left": 24,
+        "right": 24,
+        "headHeight": 36,
+        "titleTop": 2,
+        "titleFont": "24px",
+        "actions": [],
+        "overlay": false
+      }
+    ]
+  },
+  "limits": [
+    "静态交互原型，修改保存在当前浏览器；不连接生产后台。",
+    "统一的是同类组件的视觉规格，不把媒体卡片、经营指标和普通面板强制设成同一尺寸。"
+  ]
+}
