@@ -1,6 +1,10 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 **align1**：全站视觉对齐。统一常规36px、紧凑32px和固定卡片28px动作规格；标题基线、图标文字、筛选控件、分页与工具栏对齐；页面24px、内容面板20px内边距，长详情正文/标签/保存栏共享边界；卡片边框、圆角、间距和交互状态归同一规范。移除旧页头链接样式覆盖，保留既有菜单、字段、保存流程及媒体卡片尺寸。见 [VISUAL-ALIGNMENT.json](VISUAL-ALIGNMENT.json)。
+当前版本 **direct1**：取消全站“更多”操作菜单，把原菜单中的按钮直接显示在所属卡片、列表行、素材、角色详情及批量工具栏中，包括移除、删除、访问凭据和账号重置。操作多时在原区域换行，保留原确认、权限、条件与保存流程；不改变媒体卡片尺寸。此规则取代旧版本把次要或危险操作收进“更多”的做法。详见 [DIRECT-OPERATIONS.json](DIRECT-OPERATIONS.json)。
+
+[查看当前 direct1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=direct1#/workspace?module=discovery)。
+
+上一轮 **align1**：全站视觉对齐。统一常规36px、紧凑32px和固定卡片28px动作规格；标题基线、图标文字、筛选控件、分页与工具栏对齐；页面24px、内容面板20px内边距，长详情正文/标签/保存栏共享边界；卡片边框、圆角、间距和交互状态归同一规范。移除旧页头链接样式覆盖，保留既有菜单、字段、保存流程及媒体卡片尺寸。见 [VISUAL-ALIGNMENT.json](VISUAL-ALIGNMENT.json)。
 
 [查看当前 align1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=align1#/workspace?module=discovery)。
 

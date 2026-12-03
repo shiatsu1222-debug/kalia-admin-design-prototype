@@ -3,7 +3,7 @@ window.KaliaLayout=(()=>{
   'use strict';
   const D=KaliaWorkspaceData,R=KaliaRestoration,C=KaliaConfiguration,Centers=KaliaCenters;
   const $=(s,r=document)=>r?.querySelector(s),e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let api,app,refreshing=false,menu=null,menuItems=[];
+  let api,app,refreshing=false;
   document.body.dataset.ui='layout1';
   const init=R.init;R.init=ctx=>{api=ctx;init(ctx);};
   const initApp=Centers.initApp;Centers.initApp=ctx=>{app=ctx;initApp(ctx);};
@@ -23,15 +23,6 @@ window.KaliaLayout=(()=>{
     node.innerHTML='<summary class="button small">选择指标</summary><div class="ui-column-panel"><div class="ui-column-toolbar"><b>逐日经营指标</b><button type="button" class="button ghost small" data-layout-action="columns-common">常用</button><button type="button" class="button ghost small" data-layout-action="columns-all">全部</button></div>'+groups.map(([label,keys])=>'<fieldset><legend>'+label+'</legend>'+keys.map(key=>{const col=all.find(c=>c[0]===key);return col?'<label><input type="checkbox" data-layout-column="'+key+'" '+(selected.includes(key)?'checked':'')+'>'+e(col[1])+'</label>':'';}).join('')+'</fieldset>').join('')+'</div>';
     head.append(node);
   }
-  function closeMenu(){if(menu){if(menu.matches(':popover-open'))menu.hidePopover();menu.hidden=true;}menuItems=[];document.querySelectorAll('[data-layout-action=more][aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));}
-  function openMenu(trigger){
-    const root=trigger.parentElement,items=[...root.querySelectorAll(':scope>button.ui-menu-only')];if(!items.length)return;
-    if(menu?.matches(':popover-open')&&trigger.getAttribute('aria-expanded')==='true'){closeMenu();return;}
-    closeMenu();menuItems=items;
-    if(!menu){menu=document.createElement('div');menu.id='ui-action-menu';menu.className='ui-action-menu';menu.setAttribute('popover','auto');menu.setAttribute('role','menu');menu.addEventListener('toggle',event=>{if(event.newState==='closed')document.querySelectorAll('[data-layout-action=more][aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));});}
-    (trigger.closest('dialog[open]')||document.body).append(menu);menu.innerHTML=items.map((item,index)=>'<button type="button" role="menuitem" data-layout-action="menu-item" data-index="'+index+'" class="'+(item.matches('[data-ws-action=remove],[data-cc-action=price-remove]')?'ui-danger':'')+'" '+(item.disabled?'disabled':'')+'>'+e(item.textContent.trim())+'</button>').join('');menu.hidden=false;menu.showPopover();trigger.setAttribute('aria-expanded','true');
-    const rect=trigger.getBoundingClientRect(),box=menu.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(innerWidth-box.width-8,rect.right-box.width))+'px';menu.style.top=Math.max(8,Math.min(innerHeight-box.height-8,rect.bottom+5))+'px';$('button:not([disabled])',menu)?.focus();
-  }
   function packActions(main){
     for(const root of main.querySelectorAll('.ws-row-actions,.ws-media-grid article>div>.actions')){
       const card=root.closest('.ws-media-grid article');
@@ -41,10 +32,10 @@ window.KaliaLayout=(()=>{
         if(move.dataset.direction==='-1'&&api.rowsFor().findIndex(row=>row.id===move.dataset.id)===0)move.disabled=true;
         card.append(move);
       }
-      const secondary=[...root.querySelectorAll(':scope>button')].filter(b=>b.matches('[data-ws-action=remove],[data-cc-action=price-remove]')||api.state().id==='admins'&&b.dataset.wsAction==='extra'||api.state().id==='providers'&&api.state().tab==='providers'&&b.matches('[data-cc-action=provider-credential]'));
-      for(const button of root.querySelectorAll(':scope>button:not([data-layout-action=more])'))button.classList.toggle('ui-menu-only',secondary.includes(button));
-      if(secondary.length&&!$(':scope>[data-layout-action=more]',root)){const more=document.createElement('button');more.type='button';more.className='button ghost small ui-more-trigger';more.dataset.layoutAction='more';more.setAttribute('aria-haspopup','menu');more.setAttribute('aria-expanded','false');more.textContent='更多';root.append(more);}
-      if(!secondary.length)$(':scope>[data-layout-action=more]',root)?.remove();
+      for(const button of root.querySelectorAll(':scope>button')){
+        button.classList.remove('ui-menu-only');
+        if(button.matches('[data-ws-action=remove],[data-cc-action=price-remove]'))button.classList.add('ui-danger');
+      }
     }
   }
   function tables(root){for(const table of root.querySelectorAll('table.data-table,table.series-table')){
@@ -56,11 +47,10 @@ window.KaliaLayout=(()=>{
     if(table.closest('#ws-daily-result'))table.classList.add('ui-date-table');
   }}
   function mediaCards(root){for(const card of root.querySelectorAll('.dp-media-card')){
-    const widget=$('.mu-widget',card),extra=$('.ui-media-more',card),actions=$('.dp-media-actions',card);
-    const rename=$('[data-wd-action=template-rename]',card),frame=$('[data-wd-action=template-frame]',card),line=widget&&$('.mu-actions',widget),more=line&&$('.mu-more',line);
-    if(rename){const target=line||actions,before=more||extra;if(target&&rename.parentElement!==target)target.insertBefore(rename,before?.parentElement===target?before:null);}
+    const widget=$('.mu-widget',card),actions=$('.dp-media-actions',card);
+    const rename=$('[data-wd-action=template-rename]',card),frame=$('[data-wd-action=template-frame]',card),line=widget&&$('.mu-actions',widget);
+    if(rename){const target=line||actions;if(target&&rename.parentElement!==target)target.append(rename);}
     if(frame&&widget){frame.classList.add('ui-media-frame');if(frame.parentElement!==widget)widget.append(frame);}
-    if(extra){const visible=[...extra.querySelectorAll('button')].some(b=>!b.classList.contains('mu-original-action'));extra.hidden=!visible;}
     if(widget){if(actions)actions.hidden=![...actions.children].some(c=>!c.hidden&&!c.classList.contains('mu-original-action'));continue;}
     const picker=$('[data-ops-media-picker]',card);if(picker&&actions&&picker.parentElement!==actions)actions.prepend(picker);
   }}
@@ -91,15 +81,11 @@ window.KaliaLayout=(()=>{
   }finally{refreshing=false;}}
   document.addEventListener('click',event=>{
     const node=event.target.closest('[data-layout-action]');if(!node)return;event.preventDefault();event.stopImmediatePropagation();const action=node.dataset.layoutAction;
-    if(action==='more')openMenu(node);
-    if(action==='menu-item'){const original=menuItems[Number(node.dataset.index)];closeMenu();if(original?.isConnected&&!original.disabled)original.click();}
     if(action==='department'){const layout=node.closest('.ws-directory-layout'),open=layout.classList.toggle('ui-org-open');node.setAttribute('aria-expanded',open);}
     if(action==='support-info'){const panel=$('.ws-support-context');if(panel){api.host.showAux('用户资料',panel.innerHTML);KaliaRightDrawers.refresh();}}
     if(action==='columns-common'||action==='columns-all'){const s=api.state();s.layoutDailyColumns=null;s.allDaily=action==='columns-all';s.layoutColumnsOpen=false;api.renderPage();}
   },true);
   document.addEventListener('change',event=>{const el=event.target;if(!el.dataset.layoutColumn)return;event.stopImmediatePropagation();const s=api.state(),selected=s.layoutDailyColumns||(s.allDaily?KaliaCoverageCompletion.dailyColumns(true).map(([key])=>key):commonColumns()),keys=new Set(selected);el.checked?keys.add(el.dataset.layoutColumn):keys.delete(el.dataset.layoutColumn);s.layoutDailyColumns=[...keys];s.layoutColumnsOpen=true;api.renderPage();},true);
   document.addEventListener('error',event=>{if(event.target.matches?.('.wf-mail img'))invalidImages(document);},true);
-  window.addEventListener('hashchange',closeMenu);
-  window.addEventListener('resize',closeMenu);
-  return {refresh,dailyColumns,dailyValue,bindings,closeMenu};
+  return {refresh,dailyColumns,dailyValue,bindings};
 })();

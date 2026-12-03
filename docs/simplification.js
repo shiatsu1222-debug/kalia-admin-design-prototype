@@ -38,7 +38,7 @@ window.KaliaSimplification=(()=>{
   }
   function roleActions(){
     const root=$('#editor-dialog[open]');if(!root)return;const head=$(':scope>.modal-head',root);if(!head)return;
-    if(!$('.simp-role-actions',head)){const actions=document.createElement('div');actions.className='actions simp-role-actions';actions.innerHTML='<button type="button" class="button small" data-simp-action="role-records">备注与记录</button><details class="simp-object-more"><summary class="button small">更多</summary><div><button type="button" class="button ghost small ui-danger" data-rd-action="delete-role">永久删除角色</button></div></details>';head.append(actions);}
+    if(!$('.simp-role-actions',head)){const actions=document.createElement('div');actions.className='actions simp-role-actions';actions.innerHTML='<button type="button" class="button small" data-simp-action="role-records">备注与记录</button><button type="button" class="button ghost small ui-danger" data-rd-action="delete-role">永久删除角色</button>';head.append(actions);}
     const live=$('.detail-live-heading',root);if(live&&!$('[data-rd-action=close-live]',live))live.insertAdjacentHTML('beforeend','<button type="button" class="button small" data-rd-action="close-live">关闭直播间</button>');
     const remove=$('[data-rd-action=delete-role]',head),close=live&&$('[data-rd-action=close-live]',live);if(remove)remove.disabled=!Centers.canFeature('characters','delete');if(close)close.disabled=!Centers.canFeature('characters','edit');
   }
