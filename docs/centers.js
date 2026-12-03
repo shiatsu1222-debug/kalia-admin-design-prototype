@@ -8,7 +8,7 @@ window.KaliaCenters=(()=>{
     ['overview','经营概览',['overview']],['discovery','发现页编排',['discovery']],['characters','角色中心',['characters']],['series','剧集与单集',['series']],['assets','素材库',['assets']],
     ['creation','创作配置',['tools']],['functions','AI业务设置',['functions']],['model-center','模型与计费',['providers','pricing']],['jobs','AI任务记录',['jobs']],['translation','多语言内容',['translation']],
     ['store','商品管理',['store']],['trade','交易与对账',['orders','revenue']],['payments','支付配置',['payments']],['users','用户中心',['users','behaviors']],['support','在线客服',['support']],
-    ['analytics','分析中心',['activity','transactions','generation-cost','publication','acquisition']],['flows','流程日志',['order-logs','upload-logs','ai-logs','work-logs','chat-logs']],
+    ...['activity','transactions','generation-cost','publication','acquisition','order-logs','upload-logs','ai-logs','work-logs','chat-logs'].map(id=>[id,N.items.find(item=>item.id===id).label,[id]]),
     ['rules','全站规则',['rules']],['access','账号与权限',['admins','roles']],['mail','邮件设置',['mail']],['audit','操作审计',['audit']]
   ];
   N.workspaces=definitions.map(([id,label,features])=>{const original=N.items.find(x=>x.id===features[0]);return {...original,id,label,features,route:id==='model-center'?'#/workspace?module=providers&tab=specs':original.route,aliases:[...new Set(features.flatMap(id=>{const item=N.items.find(x=>x.id===id);return [item.label,...(item.aliases||[])];}))]};});
@@ -17,8 +17,12 @@ window.KaliaCenters=(()=>{
   const workspaceFor=id=>N.workspaces.find(w=>w.features.includes(['templates','tool-settings'].includes(id)?'tools':id==='content-tags'?'characters':id))||N.workspaces[0];
   let api,app,scoping=false,restoring=false,contextBuild=false,previewRole=null;const snapshots=new Map(),frames=[];
   function canFeature(id,action='view'){if(!previewRole)return true;return (previewRole.permissions||[]).includes(id)&&(action==='view'||(previewRole.actionPermissions?.[id]||['view']).includes(action));}
-  function visibleWorkspaces(){return N.workspaces.filter(w=>w.features.some(id=>canFeature(id)));}
-  function visibleGroups(){return N.workspaceGroups.map(g=>({...g,items:g.items.filter(w=>w.features.some(id=>canFeature(id)))}));}
+  function visibleWorkspaces(){return N.workspaces.filter(w=>w.features.some(id=>canFeature(id))).map(w=>{
+    if(canFeature(w.features[0]))return w;
+    const first=w.features.find(id=>canFeature(id));
+    return {...w,route:w.id==='model-center'&&first==='pricing'?'#/workspace?module=providers&tab=specs&pane=pricing':N.items.find(item=>item.id===first).route};
+  });}
+  function visibleGroups(){const available=visibleWorkspaces();return N.workspaceGroups.map(g=>({...g,items:available.filter(w=>w.groupId===g.id)})).filter(g=>g.items.length);}
   function currentFeature(){const source=currentSource(),u=new URL(location.hash.slice(1),'https://prototype.invalid/');return source==='providers'&&u.searchParams.get('pane')==='pricing'?'pricing':source;}
   function allowedCurrent(){const source=currentSource(),params=new URL(location.hash.slice(1),'https://prototype.invalid/').searchParams;if(source==='map')return true;if(source==='providers'&&params.get('tab')==='specs')return params.get('pane')==='pricing'?canFeature('pricing'):canFeature('providers')||canFeature('pricing');return canFeature(['templates','tool-settings'].includes(source)?'tools':source==='content-tags'?'characters':source);}
   const init=R.init;R.init=ctx=>{api=ctx;try{if(!localStorage.getItem('kalia-centers-backup-20261201'))localStorage.setItem('kalia-centers-backup-20261201',JSON.stringify(Object.fromEntries(['kalia-workspaces-v1','kalia-design-prototype-v1','kalia-series-prototype-v1'].map(k=>[k,localStorage.getItem(k)]))));}catch{}init(ctx);};
@@ -34,9 +38,7 @@ window.KaliaCenters=(()=>{
   function discard(){const center=workspaceFor(currentSource()).id;for(const [key,s]of snapshots)if(s.center===center)snapshots.delete(key);}
   const destinations={
     'model-center':[['服务商','providers','providers'],['模型','providers','models'],['规格与价格','providers','specs']],
-    users:[['用户列表','users'],['全站活动记录','behaviors']],trade:[['订单处理','orders'],['收款汇总','revenue']],access:[['管理员','admins'],['权限角色','roles']],
-    analytics:[['用户与活跃','activity'],['支付分析','transactions'],['创作与AI成本','generation-cost'],['内容发布','publication'],['投放与归因','acquisition']],
-    flows:[['订单','order-logs'],['上传','upload-logs'],['AI任务','ai-logs'],['作品','work-logs'],['聊天与直播','chat-logs']]
+    users:[['用户列表','users'],['全站活动记录','behaviors']],trade:[['订单处理','orders'],['收款汇总','revenue']],access:[['管理员','admins'],['权限角色','roles']]
   };
   const specView=D.pages.providers.tabs.find(t=>t.id==='specs'),priceView=D.pages.pricing.tabs[0];
   specView.columns=[{key:'name',label:'规格名称'},{key:'model',label:'所属模型'},{key:'duration',label:'时长 / 秒'},{key:'resolution',label:'分辨率'},{key:'price',label:'金币售价'},{key:'salesStatus',label:'销售状态'},{key:'status',label:'生成状态'}];
@@ -60,7 +62,6 @@ window.KaliaCenters=(()=>{
       const nav=document.createElement('nav');nav.className='center-tabs';nav.setAttribute('aria-label',center.label+'任务');nav.innerHTML=destinations[center.id].filter(([,id,tab])=>canFeature(id)||id==='providers'&&tab==='specs'&&canFeature('pricing')).map(([label,id,tab])=>{const route=urlFor(id,tab)+(id==='providers'&&tab==='specs'&&!canFeature('providers')?'&pane=pricing':'');return '<a role="tab" class="'+(source===id&&(!tab||s?.tab===tab)?'active':'')+'" aria-selected="'+(source===id&&(!tab||s?.tab===tab))+'" href="'+route+'" data-route="'+route+'" data-center-source="'+id+'">'+label+'</a>';}).join('');(head||main.firstChild)?.after(nav);
     }
     if(center.id==='model-center')for(const node of main.querySelectorAll(':scope>.ws-tabs'))node.hidden=true;
-    if(center.id==='flows')main.querySelector('[aria-label="流程日志业务"]')?.remove();
     if(source==='store'&&s?.tab==='all')main.querySelector('.ref-product-types')?.remove();
     if(api&&s?.id===source&&!scoping&&!restoring){const snap=api.snapshot();snap.center=center.id;snap.pending=api.dirty();snapshots.set(scopeKey(s),snap);}
     decorateDetails();

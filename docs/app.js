@@ -65,6 +65,11 @@
   const Sidebar=window.KaliaSidebar;
   S.moduleId='overview';S.navQuery='';S.navGroup=null;S.navSearchOpen=false;S.navCompact=false;try{S.navCompact=localStorage.getItem('kalia-navigation-mode')==='icons'}catch{}
   function currentNavItem(){if(S.moduleId==='map'&&S.page==='workspace')return {id:'map',label:'全站功能地图',groupLabel:'工作台'};return KaliaCenters.navItem(S.page==='workspace'?S.moduleId:S.page);}
+  function navigateNavGroup(groupId,showPages=false){
+    const first=KaliaCenters.visibleGroups().find(group=>group.id===groupId)?.items[0];if(!first)return;
+    if(S.currentHash!==first.route)navigate(first.route);
+    if(showPages)requestAnimationFrame(()=>{if(currentNavItem().groupId===groupId&&!confirm.open)openCompactFlyout(groupId)});
+  }
   function syncNavigationLayout(panelHadFocus=false){
     closeCompactFlyout();
     const mobile=window.matchMedia('(max-width:800px)').matches,compact=S.navCompact&&!mobile;
@@ -195,10 +200,10 @@
   document.addEventListener('click',event=>{
     const route=event.target.closest('[data-route]');if(route){event.preventDefault();closeCompactFlyout();navigate(route.dataset.route);return}
     const target=event.target.closest('[data-action]');if(!target)return;const a=target.dataset.action;
-    if(a==='nav-compact-group'){openCompactFlyout(target.dataset.group,event.detail===0);return}
+    if(a==='nav-compact-group'){navigateNavGroup(target.dataset.group,true);return}
     if(a==='toggle-sidebar-mode'){S.navCompact=!S.navCompact;S.navQuery='';S.navSearchOpen=false;try{localStorage.setItem('kalia-navigation-mode',S.navCompact?'icons':'expanded')}catch{}syncNavigationLayout();$('.nav-collapse-toggle')?.focus();requestAnimationFrame(()=>$('.nav-icon-pages [aria-current="page"]')?.scrollIntoView({block:'nearest'}));return}
     if(a==='toggle-nav'){const open=!document.body.classList.contains('mobile-nav');syncMobileNavigation(open);if(open)($('.nav-domains [aria-pressed="true"]')||$('.nav-domain-home'))?.focus();else $('.mobile-toggle')?.focus();return}
-    if(a==='nav-group'){S.navGroup=target.dataset.group;S.navQuery='';S.navSearchOpen=false;refreshSidebar();return}
+    if(a==='nav-group'){navigateNavGroup(target.dataset.group);return}
     if(a==='nav-current-group'){S.navGroup=currentNavItem().groupId||null;S.navQuery='';S.navSearchOpen=false;refreshSidebar();return}
     if(a==='nav-clear'){S.navQuery='';refreshSidebar();$('#nav-search').focus();return}
     if(a==='share'){copyText(location.href).then(ok=>{if(!ok)return;const original=target.innerHTML,label=target.getAttribute('aria-label');target.innerHTML=icon('check')+(target.classList.contains('icon-button')?'':'<span>链接已复制</span>');target.setAttribute('aria-label','分享链接已复制');setTimeout(()=>{target.innerHTML=original;if(label)target.setAttribute('aria-label',label)},2200)});return}

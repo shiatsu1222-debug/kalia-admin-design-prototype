@@ -1,6 +1,10 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 **layout1**：统一列表、长详情、右抽屉、配置页、报表及专用工作区的布局。业务配置使用分组摘要表与逐项编辑；素材保留上传、素材库、预览，次要动作收进更多。修正账号及花费抽屉位置、模型参数宽度、指标文字和金额格式。保留两级侧栏、8 个主图标、原媒体卡片尺寸比例及独立保存边界。开发规则及本轮 17 项调整见 [LAYOUT-HANDOFF.json](LAYOUT-HANDOFF.json)。
+当前版本 **navpages1**：经营分析及运行日志各 5 个独立页面直接列在左侧二级菜单，移除原“分析中心”“流程日志”的重复顶部导航；页面标题、面包屑及菜单高亮对应实际页面。点击业务分区进入首个有权访问的页面；收起状态点击主图标也切页，同时可通过浮出菜单选择同组页面。保留未保存修改的离开确认、浏览器历史和原深链接。
+
+[查看当前 navpages1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=navpages1#/workspace?module=activity)。
+
+上一轮 **layout1**：统一列表、长详情、右抽屉、配置页、报表及专用工作区的布局。业务配置使用分组摘要表与逐项编辑；素材保留上传、素材库、预览，次要动作收进更多。修正账号及花费抽屉位置、模型参数宽度、指标文字和金额格式。保留两级侧栏、8 个主图标、原媒体卡片尺寸比例及独立保存边界。开发规则及本轮 17 项调整见 [LAYOUT-HANDOFF.json](LAYOUT-HANDOFF.json)。
 
 [查看当前 layout1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=layout1#/workspace?module=overview)。修改样式源文件后运行 `npm run build:css` 生成运行时样式，再运行 `npm run check`。
 
@@ -39,7 +43,7 @@
 
 - [本轮前 parity1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/parity1/index.html)
 
-- [当前统一布局版 layout1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=layout1)
+- [当前导航版 navpages1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=navpages1)
 - [本轮前 details2](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/details2/index.html)
 
 
@@ -74,8 +78,8 @@ npm run dev
 
 ## 主要入口
 
-- `#/workspace?module=overview`：经营指标看板。`#/workspace?module=map`：完整功能地图。经营概览独立置顶，其余 20 个工作区分为内容管理、创作与 AI、商品与交易、用户与客服、经营分析、运行日志、系统设置七组。原 33 个功能的权限编号与深链接继续保留。
-- 侧栏采用两栏导航：左栏始终展示七个业务分区，右栏显示所选分区的功能。切换分区不会离开当前编辑页，选择功能时才进入对应页面。
+- `#/workspace?module=overview`：经营指标看板。`#/workspace?module=map`：完整功能地图。经营概览独立置顶，其余 28 个页面入口分为七组；原 33 个功能的权限编号与深链接继续保留。
+- 左侧菜单最多两级：一级业务分区点击后进入该分区首个有权访问的页面，二级菜单直接切页。经营分析和运行日志各自直接展示 5 个二级页面，不再放置中间的“分析中心”或“流程日志”入口。
 - 桌面侧栏右上角的小图标用于收起 / 展开。收起为 64 px 图标栏，只保留经营概览和七个业务分区共 8 个图标；悬停或点击分区显示浮动页面菜单，方向键和 Enter 也可操作。切换页面不自动展开，刷新保留偏好，Ctrl/Cmd K 可临时搜索。手机继续使用完整抽屉菜单。
 - 经营概览默认隐藏二级菜单，只保留业务分区栏，为主区域释放空间；选择分区时显示对应菜单。Ctrl/Cmd K 可临时打开全站搜索，Esc 退出搜索后恢复简洁布局。
 - 支持按名称/分组/业务关键词搜索、Ctrl/Cmd K 快捷搜索；直接打开页面时自动定位所属分区。手机使用带关闭按钮、Esc 关闭与键盘焦点保护的导航抽屉。
