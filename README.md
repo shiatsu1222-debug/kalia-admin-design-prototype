@@ -1,6 +1,10 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 drawers1：各类业务表单和记录浮层统一为右侧全高抽屉，覆盖服务商、模型、支付通道、标签、角色子配置、素材选择、批量操作、频道管理、任务复核及测算设置。固定标题/底部操作，正文独立滚动；窄屏全宽。独立详情页继续保留，确认和图片预览维持原用途。范围见 [RIGHT-DRAWERS-HANDOFF.md](RIGHT-DRAWERS-HANDOFF.md)。
+当前版本 **layout1**：统一列表、长详情、右抽屉、配置页、报表及专用工作区的布局。业务配置使用分组摘要表与逐项编辑；素材保留上传、素材库、预览，次要动作收进更多。修正账号及花费抽屉位置、模型参数宽度、指标文字和金额格式。保留两级侧栏、8 个主图标、原媒体卡片尺寸比例及独立保存边界。开发规则及本轮 17 项调整见 [LAYOUT-HANDOFF.json](LAYOUT-HANDOFF.json)。
+
+[查看当前 layout1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=layout1#/workspace?module=overview)。修改样式源文件后运行 `npm run build:css` 生成运行时样式，再运行 `npm run check`。
+
+上一轮 drawers1：各类业务表单和记录浮层统一为右侧全高抽屉，覆盖服务商、模型、支付通道、标签、角色子配置、素材选择、批量操作、频道管理、任务复核及测算设置。固定标题/底部操作，正文独立滚动；窄屏全宽。独立详情页继续保留，确认和图片预览维持原用途。范围见 [RIGHT-DRAWERS-HANDOFF.md](RIGHT-DRAWERS-HANDOFF.md)。
 
 上一轮 detailpages1：角色、模板、商品、模型规格改为页内独立详情，剧集解除旧版弹窗覆盖；左侧保持 8 个主图标、最多两级。模板生成配置直接展开，售价来源显式选择，素材直接上传与预览。保留原字段、条件分支、草稿和独立保存范围。详情标签支持分享链接。变更及验证边界见 [DETAIL-PAGES-HANDOFF.md](DETAIL-PAGES-HANDOFF.md)。
 
@@ -35,7 +39,7 @@
 
 - [本轮前 parity1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/parity1/index.html)
 
-- [当前统一抽屉版 drawers1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=drawers1)
+- [当前统一布局版 layout1](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=layout1)
 - [本轮前 details2](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/versions/details2/index.html)
 
 

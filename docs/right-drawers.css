@@ -1,11 +1,11 @@
 /* The selectors also cover new dialogs before the shared layout refresh runs. */
-:is(#ws-dialog,#aux-dialog,#order-dialog,#wd-dialog,#rest-dialog,#sp-dialog,#series-dialog,#center-media-dialog,#dx-measure-dialog,#ops-media-picker):not(.dp-page-dialog):not(:has(.preview-large)){
+:is(dialog[data-right-drawer],#completion-dialog,#ws-dialog,#aux-dialog,#order-dialog,#wd-dialog,#rest-dialog,#sp-dialog,#series-dialog,#center-media-dialog,#dx-measure-dialog,#ops-media-picker):not(.dp-page-dialog):not(:has(.preview-large)){
   position:fixed!important;inset:0 0 0 auto!important;margin:0!important;padding:0!important;
-  width:min(720px,100vw)!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  width:min(var(--ui-drawer-width,720px),100vw)!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;
   border:0!important;border-left:1px solid #a7b6c9!important;border-radius:0!important;
   background:#fff;box-shadow:-12px 0 40px #16243a20!important;overflow:hidden!important;box-sizing:border-box;
 }
-:is(#ws-dialog,#aux-dialog,#order-dialog,#wd-dialog,#rest-dialog,#sp-dialog,#series-dialog,#center-media-dialog,#dx-measure-dialog,#ops-media-picker)[open]:not(.dp-page-dialog):not(:has(.preview-large)){display:flex!important;flex-direction:column}
+:is(dialog[data-right-drawer],#completion-dialog,#ws-dialog,#aux-dialog,#order-dialog,#wd-dialog,#rest-dialog,#sp-dialog,#series-dialog,#center-media-dialog,#dx-measure-dialog,#ops-media-picker)[open]:not(.dp-page-dialog):not(:has(.preview-large)){display:flex!important;flex-direction:column}
 dialog[data-right-drawer]::backdrop{background:#19283d45;backdrop-filter:none}
 body:has(dialog[data-right-drawer][open]){overflow:hidden}
 dialog[data-right-drawer]>form{display:flex;flex-direction:column;flex:1;min-height:0;height:100%;margin:0;overflow:hidden}
@@ -29,7 +29,7 @@ dialog[data-right-drawer] .table-scroll{max-width:100%;overflow:auto}dialog[data
 #aux-dialog:not(:has(.preview-large)):has(.ops-permissions,.center-permission-summary){width:min(960px,100vw)!important}
 dialog[data-right-drawer] .dx-translation-context{margin-top:0}
 @media(max-width:800px){
-  :is(#ws-dialog,#aux-dialog,#order-dialog,#wd-dialog,#rest-dialog,#sp-dialog,#series-dialog,#center-media-dialog,#dx-measure-dialog,#ops-media-picker):not(.dp-page-dialog):not(:has(.preview-large)){width:100vw!important;max-width:100vw!important;border-left:0!important}
+  :is(dialog[data-right-drawer],#completion-dialog,#ws-dialog,#aux-dialog,#order-dialog,#wd-dialog,#rest-dialog,#sp-dialog,#series-dialog,#center-media-dialog,#dx-measure-dialog,#ops-media-picker):not(.dp-page-dialog):not(:has(.preview-large)){width:100vw!important;max-width:100vw!important;border-left:0!important}
   dialog[data-right-drawer]>:is(.modal-head,.modal-foot),dialog[data-right-drawer]>form>:is(.modal-head,.modal-foot){padding:14px 16px!important}
   dialog[data-right-drawer]>:is(.aux-body,.ws-modal-body,.drawer-content),dialog[data-right-drawer]>form>:is(.aux-body,.ws-modal-body){padding:16px!important}
   dialog[data-right-drawer] .form-grid{grid-template-columns:1fr!important}

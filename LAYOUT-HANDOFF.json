@@ -1,0 +1,333 @@
+{
+  "version": "layout1",
+  "date": "2026-12-03",
+  "baselineCommit": "ec43e3b5b00a2516374587330497ceb76d120882",
+  "scope": "全站原型布局及操作层级；不连接生产接口",
+  "implementation": {
+    "styleSource": "docs/design-system.css + existing component CSS",
+    "runtimeStyle": "docs/ui.css (generated; npm run build:css)",
+    "sharedPresentation": "docs/layout.js",
+    "navigation": {
+      "maximumMenuLevels": 2,
+      "collapsedPrimaryIcons": 8
+    },
+    "form": {
+      "controlHeight": 36,
+      "bodyFont": 14,
+      "helperFont": 12,
+      "headers": [
+        24,
+        18,
+        15
+      ],
+      "longFormMaxWidth": 1100,
+      "shortNumberMaxWidth": 240
+    },
+    "drawers": {
+      "compact": 560,
+      "regular": 720,
+      "wide": 960,
+      "mobile": "全宽",
+      "headerFooter": "标题/底部固定；正文独立滚动",
+      "selector": "dialog[data-right-drawer]"
+    },
+    "media": "保留原列表卡片尺寸比例。上传、素材库、预览直接可见；改名、移除和取帧归更多。",
+    "actions": "主动作突出；次要及危险动作归更多，继续调用原权限、校验、确认和保存处理。",
+    "saveScope": "配置分组/单条记录/草稿/上线独立；没有改成全站保存。"
+  },
+  "pageFamilies": [
+    "列表及筛选",
+    "角色/模板/商品/规格长详情",
+    "业务配置摘要及编辑抽屉",
+    "用户/订单/日志只读详情",
+    "经营报表",
+    "组织/客服/翻译/邮件/权限专用布局"
+  ],
+  "changes": [
+    {
+      "id": "L01",
+      "priority": "P1",
+      "problem": "逐日数据按钮直接显示模板表达式；投放金额展示浮点尾数。",
+      "implemented": "修正按钮文本求值，并按指标币种和精度统一格式化数值。",
+      "modules": [
+        "overview"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L02",
+      "priority": "P1",
+      "problem": "模型输入约束展开后，名称、类型、最大最小值控件仅47px宽。",
+      "implemented": "参数编辑器独立占满分组宽度，内部两列排列；移除操作置于参数块底部。",
+      "modules": [
+        "providers"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L03",
+      "priority": "P1",
+      "problem": "个人中心、我的安全、花费录入实际仍为居中窗口。data-right-drawer标记没有对应到新增窗口的定位样式。",
+      "implemented": "统一按抽屉组件属性确定布局；检查实际右边缘贴合、顶部位置、高度和固定页脚。保留轻量确认对话框。",
+      "modules": [
+        "account-profile",
+        "account-security",
+        "acquisition",
+        "overview"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L04",
+      "priority": "P1",
+      "problem": "角色列表的示例入口比新增入口更突出；同一行多项编辑和删除操作争夺注意力。",
+      "implemented": "明确每页主要运营动作；示例入口归评审工具，危险操作归更多菜单并写明对象和影响。",
+      "modules": [
+        "characters",
+        "providers",
+        "pricing"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L05",
+      "priority": "P2",
+      "problem": "同一筛选栏混用40px搜索框与32px下拉；多组表单控件高度和基线不一致。",
+      "implemented": "统一常规控件36px、标签14px、字段上下间距及查询按钮基线；专用紧凑参数表单按独立组件规范处理。",
+      "modules": [
+        "characters",
+        "series",
+        "orders",
+        "tools",
+        "store"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L06",
+      "priority": "P2",
+      "problem": "多个外卡片、内分组、折叠区和字段集叠套；统计中10个状态出现至少3层边框嵌套。",
+      "implemented": "保留清晰的页面卡片和输入框边界；同一卡片内采用分组标题、细分隔线与留白组织，避免重复容器。",
+      "modules": [
+        "characters",
+        "series",
+        "templates",
+        "store",
+        "providers",
+        "rules",
+        "payments",
+        "mail"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L07",
+      "priority": "P2",
+      "problem": "长详情不论字段长短全部拉满两列，短字段过宽，说明与大文本穿插造成跳读。",
+      "implemented": "长表单阅读区约1000–1100px；普通字段两列，短数值限宽，大段文字单列；按任务顺序排列。",
+      "modules": [
+        "characters",
+        "series",
+        "templates",
+        "store",
+        "pricing"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L08",
+      "priority": "P2",
+      "problem": "业务配置以大量编辑态卡片、下拉框和独立蓝色保存按钮同时展开，首屏难以快速比较绑定情况。",
+      "implemented": "按业务分组呈现配置摘要或表格；编辑单项时进入右抽屉，保持每项独立保存和上线边界。",
+      "modules": [
+        "functions"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L09",
+      "priority": "P2",
+      "problem": "素材区上传、选素材、预览、查看、改名、移除、取封面同时堆叠，图片与视频布局不一致。",
+      "implemented": "统一素材组件：预览区域、文件信息、常用操作、更多操作；保留上传/素材库/预览，收纳改名/删除/取封面。",
+      "modules": [
+        "templates",
+        "characters",
+        "series",
+        "tools",
+        "assets",
+        "admins",
+        "mail"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L10",
+      "priority": "P2",
+      "problem": "页内工具选择、目录、版本、业务标签样式接近，多个横向选择区都像同一层导航。",
+      "implemented": "业务对象切换使用分段选择；详情同级内容使用标签；目录筛选归查询栏；形成明确的从属层级。",
+      "modules": [
+        "tools",
+        "templates",
+        "discovery",
+        "series",
+        "mail"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L11",
+      "priority": "P2",
+      "problem": "常用配置混入“其他配置”“高级”等笼统折叠区，完整功能存在但不易找到。",
+      "implemented": "常用及必填字段默认可见；低频字段按业务命名折叠，如高级展示、连接与超时；在校验失败时自动展开定位。",
+      "modules": [
+        "templates",
+        "characters",
+        "providers",
+        "store",
+        "rules"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L12",
+      "priority": "P2",
+      "problem": "指标、筛选、趋势与日表的视觉权重接近；大表字段多时横向阅读成本高。",
+      "implemented": "按筛选→核心指标→趋势→明细排列，统一时间范围和统计口径；常用列默认显示，其余分组选择，固定日期与关键识别列。",
+      "modules": [
+        "overview",
+        "activity",
+        "transactions",
+        "generation-cost",
+        "publication",
+        "acquisition"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L13",
+      "priority": "P2",
+      "problem": "只读详情缺少摘要与分组，浅色小字、编号和值平铺；重点金额、失败节点与用户身份不够突出。",
+      "implemented": "抽屉头展示对象与状态，正文按摘要、业务记录、时间线、技术信息分组；原始报文折叠，普通文本和可编辑控件明确区分。",
+      "modules": [
+        "users",
+        "jobs",
+        "behaviors",
+        "orders",
+        "audit",
+        "order-logs",
+        "upload-logs",
+        "ai-logs",
+        "work-logs",
+        "chat-logs"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L14",
+      "priority": "P2",
+      "problem": "组织树固定占宽，在1183px视口明显挤压管理员表格；操作列进入横向滚动区。",
+      "implemented": "窄桌面宽度下组织筛选收成下拉或可展开面板；识别列和操作列固定，权限矩阵独立占满内容区。",
+      "modules": [
+        "admins",
+        "roles"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L15",
+      "priority": "P2",
+      "problem": "会话、用户上下文、源文与译文、编辑与预览具有不同的比较任务，不能套用相同的普通两列表单。",
+      "implemented": "客服采用会话+聊天主区；用户上下文按宽度展示或收起。翻译和邮件采用对照布局，窄屏上下排列，保存对象保持明确。",
+      "modules": [
+        "support",
+        "translation",
+        "mail"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L16",
+      "priority": "P2",
+      "problem": "正文、链接、统计名称和辅助信息大量使用相近蓝色，字号、圆角、间距、边框强弱缺少共同层级。",
+      "implemented": "统一中性色正文、单一品牌蓝和状态色；建立标题24/18/15、正文14、辅助12–13及4/8/12/16/24/32间距规范。",
+      "modules": [
+        "overview",
+        "discovery",
+        "characters",
+        "series",
+        "assets",
+        "tools",
+        "functions",
+        "pricing",
+        "providers",
+        "jobs",
+        "translation",
+        "store",
+        "orders",
+        "revenue",
+        "payments",
+        "users",
+        "behaviors",
+        "support",
+        "activity",
+        "transactions",
+        "generation-cost",
+        "publication",
+        "acquisition",
+        "order-logs",
+        "upload-logs",
+        "ai-logs",
+        "work-logs",
+        "chat-logs",
+        "rules",
+        "admins",
+        "roles",
+        "mail",
+        "audit",
+        "templates",
+        "tool-settings",
+        "content-tags"
+      ],
+      "status": "已实现并验证本地原型"
+    },
+    {
+      "id": "L17",
+      "priority": "P2",
+      "problem": "保存、预览、返回与当前保存范围在不同详情中摆放不一致；长表单滚动时缺少统一锚点。",
+      "implemented": "顶部统一对象标题、状态、返回和辅助动作；页面/抽屉底部统一取消、保存与必要范围提示；草稿/发布和生成/计费分别保存。",
+      "modules": [
+        "characters",
+        "series",
+        "templates",
+        "store",
+        "rules",
+        "payments",
+        "mail"
+      ],
+      "status": "已实现并验证本地原型"
+    }
+  ],
+  "verification": {
+    "mainEntries": 33,
+    "capturedStates": 245,
+    "runtimeErrors": 0,
+    "inventoryOmissions": 0,
+    "browser": "Chrome via Playwright; Browser plugin not available",
+    "viewports": [
+      "1440x1000",
+      "1183x747",
+      "390x800"
+    ],
+    "preservation": "前后245状态对照，详情字段/条件分支无移除；业务首页39个内联下拉框移入13项独立编辑抽屉。",
+    "checks": [
+      "49项页面与业务冒烟",
+      "15项关键业务流程",
+      "18项布局及素材/保存流程",
+      "离线版33入口、账号抽屉验证"
+    ]
+  },
+  "limits": [
+    "静态交互原型，保存作用于当前浏览器；分享不携带本地修改与上传文件。",
+    "本轮布局验收不替代真实后端联调和生产功能验收。"
+  ]
+}
