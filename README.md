@@ -1,6 +1,10 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 **clarity1**：按清晰后台参考调整内容区，保留现有左侧边栏。列表的创建动作回到页头，筛选与数据保持一个工作区域；角色、模板、商品、规格、剧集与工具详情划分主要编辑区和辅助设置区，窄屏顺序排列；规格档位表优先使用整行宽度。短配置采用 560px 右抽屉，连接设置直接可见，减少内部重复套框。经营指标按获客、付款、活跃创作分组。原字段、上传、权限、确认与独立保存范围不变，编辑/移除继续直接显示。实施与验证见 [CONTENT-LAYOUT-HANDOFF.json](CONTENT-LAYOUT-HANDOFF.json)。
+当前版本 **utilities1**：补齐退出登录/演示重新进入、刷新当前页、工作区全屏、打开前台和主题设置。工具入口位于顶栏，退出位于账号菜单；刷新与退出保护未保存修改。主题设置支持本地预览、取消回滚与保存，左侧菜单保持现有样式。退出为演示会话，不接入真实认证。实施及验证见 [UTILITIES-HANDOFF.json](UTILITIES-HANDOFF.json)。
+
+[打开最新版原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=utilities1#/workspace?module=overview)。
+
+上一轮 **clarity1**：按清晰后台参考调整内容区，保留现有左侧边栏。列表的创建动作回到页头，筛选与数据保持一个工作区域；角色、模板、商品、规格、剧集与工具详情划分主要编辑区和辅助设置区，窄屏顺序排列；规格档位表优先使用整行宽度。短配置采用 560px 右抽屉，连接设置直接可见，减少内部重复套框。经营指标按获客、付款、活跃创作分组。原字段、上传、权限、确认与独立保存范围不变，编辑/移除继续直接显示。实施与验证见 [CONTENT-LAYOUT-HANDOFF.json](CONTENT-LAYOUT-HANDOFF.json)。
 
 [查看新版模板详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=clarity1#/workspace?module=templates&tab=face&detail=face-1) · [角色详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=clarity1#/characters?edit=celia&tab=base) · [剧集详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=clarity1#/series?edit=city&tab=base)。
 

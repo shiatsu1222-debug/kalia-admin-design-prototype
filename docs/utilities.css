@@ -1,0 +1,78 @@
+/* Auxiliary controls stay in the top bar; no sidebar rules are replaced. */
+.au-tools{display:flex;align-items:center;gap:4px;flex-shrink:0;padding-left:8px;border-left:1px solid #e3e9f1}
+.au-tool{color:#53657d;text-decoration:none;background:transparent;border:1px solid transparent;width:32px;height:32px;cursor:pointer}
+.au-tool:hover{background:#eef2f8;border-color:#d2dbe7}.au-tool[aria-pressed=true]{background:#eaf0ff;color:#3152ba;border-color:#c6d1ec}
+.app-header .header-right{gap:10px}.app-header .header-user.cc-account{display:flex}
+dialog#au-preferences[data-right-drawer]{--ui-drawer-width:480px;width:min(480px,100vw)!important}.au-preferences .modal-head{justify-content:space-between}.au-preferences .modal-head h2{margin-right:auto}
+.au-preference-section{border:0;margin:0 0 28px;padding:0;min-width:0}.au-preference-section legend{padding:0;margin:0 0 14px;font-size:15px;font-weight:600}
+.au-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.au-choice-grid label{display:flex;align-items:center;gap:9px;border:1px solid #c5d0dd;border-radius:6px;padding:12px;cursor:pointer;color:#334155}
+.au-choice-grid label:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}.au-choice-grid input{accent-color:var(--brand);width:16px;height:16px;min-height:16px;margin:0}.au-choice-grid i{width:15px;height:15px;border-radius:50%;flex:0 0 15px}
+.au-preference-note{font-size:13px;color:#64748b;line-height:1.7;margin:16px 0 0}#au-theme-error,#au-login-error{color:#b4233c;font-size:14px;margin-top:16px}
+.au-preferences .modal-foot .actions{margin-left:auto}.au-preferences form{min-width:0}.au-preferences .ws-modal-body{overflow-x:hidden!important}
+.au-signed-out #app,.au-signed-out #notifications,.au-signed-out>.skip-link{display:none!important}
+.au-login{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;overflow:auto;padding:24px;background:#f5f7fa}
+.au-login-card{width:min(420px,100%);border:1px solid #cbd5e1;border-radius:12px;background:#fff;box-shadow:0 12px 48px #2334510a;padding:32px}
+.au-login-card>img{width:40px;height:40px;margin-bottom:18px}.au-login-card h1{font-size:24px!important;line-height:1.4;margin:0 0 12px;color:#1e293b!important}.au-login-card>p{font-size:14px;color:#64748b;margin:0 0 24px}
+.au-login-card .field{margin-bottom:24px}.au-login-card input{width:100%;min-height:40px;border:1px solid #a4b0c0;border-radius:6px;padding:9px 12px;background:#f8fafc;color:#475569;font:inherit}.au-login-card>.button{width:100%;height:40px}
+.au-login-card>.au-preference-note{font-size:13px;margin:20px 0 0}
+.au-workspace-full #sidebar-navigation,.au-workspace-full .nav-backdrop,.au-workspace-full .mobile-toggle{display:none!important}
+.au-workspace-full .app-header,.au-workspace-full #main{margin-left:0!important;max-width:none}.au-workspace-full .app-header{padding-left:24px}
+/* Preferences belong to workspace regions, so the existing sidebar keeps its exact colors. */
+body[data-au-accent=teal] :is(#main,.app-header,dialog,.center-context,.au-login){--brand:#0f766e;--brand-hover:#115e59;--brand-soft:#e7f5f1}
+body[data-au-accent=violet] :is(#main,.app-header,dialog,.center-context,.au-login){--brand:#7c3aed;--brand-hover:#6d28d9;--brand-soft:#f1eaff}
+body[data-au-accent=slate] :is(#main,.app-header,dialog,.center-context,.au-login){--brand:#475569;--brand-hover:#334155;--brand-soft:#eef1f5}
+body[data-au-accent] #main :is(.ws-tabs,.ws-subtabs,.center-tabs,.editor-nav,.ws-modal-tabs,.center-spec-tabs)>:is(button,a):is(.active,[aria-selected=true],[aria-pressed=true]){color:var(--brand)!important;border-bottom-color:var(--brand)!important}
+body[data-au-theme=dark]{background:#111827;color-scheme:light}
+body[data-au-theme=dark] :is(#main,.app-header,dialog,.center-context,.au-login){--ink:#e5eaf1;--muted:#abb8ca;--subtle:#91a0b5;--line:#42516a;--ui-line:#42516a;--ui-divider:#334155;--ui-control-line:#60718b;--bg:#111827;--brand-soft:#263553;color:#dce4f0;background:#111827;color-scheme:dark}
+body[data-au-theme=dark] .app-header{background:#182235;border-bottom-color:#34445b}
+body[data-au-theme=dark] :is(#main,dialog,.center-context) :is(.surface,.ws-settings,.ws-modal-body,.aux-body,.drawer-content,.modal-head,.modal-foot,.ui-config-foot,.filters,.cl-main-column>.ops-section,.cl-side-column>.ops-section,.cl-main-column>.detail-section,.cl-side-column>.detail-section,.cl-main-column>.center-section,.cl-side-column>.center-section,.cl-full-section,.cl-main-column>.rest-block,.cl-side-column>.ops-group,.cl-side-column>.center-status-grid,.cl-side-column>.center-price-summary,.cl-side-column>.cfg-effective,.cl-side-column>#wf-product-summary,.cl-side-column>.cc-auto-name,.cl-series-primary,.cl-series-media,.ref-series-section,.series-savebar,.center-context-panel,.dp-media-grid,.dp-media-card,.ops-group,.detail-status,.ws-pairs,.series-tabs){background:#1b2638!important;border-color:#42516a!important;color:#dce4f0}
+body[data-au-theme=dark] :is(#main,dialog,.center-context) :is(h1,h2,h3,h4,legend,dt,dd,strong,b){color:#e5eaf1!important}
+body[data-au-theme=dark] :is(#main,dialog,.center-context) :is(p,small,label,summary,.wf-save-scope,.mu-name,.sp-source,.ws-summary-caption,.cfg-effective,.dp-file-name){color:#b9c5d7}
+body[data-au-theme=dark] :is(#main,dialog) :is(.field>label,.field>span:first-child,.fc-control){color:#cbd5e1!important}
+body[data-au-theme=dark] :is(#main,dialog) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]){background:#152034!important;border-color:#60718b!important;color:#e5eaf1!important}
+body[data-au-theme=dark] :is(#main,dialog) :is(input,select,textarea):disabled{background:#233044!important;color:#9aabc1!important}
+body[data-au-theme=dark] :is(#main,dialog) :is(input,textarea)::placeholder{color:#a0aec0}
+body[data-au-theme=dark] :is(#main,dialog,.app-header,.center-context) .button:not(.primary),body[data-au-theme=dark] .au-tool{color:#cbd5e1;background:transparent;border-color:#60718b}
+body[data-au-theme=dark] :is(#main,dialog,.app-header,.center-context) .button.ghost{border-color:transparent}
+body[data-au-theme=dark] :is(#main,dialog,.app-header,.center-context) .button.primary{color:#fff!important;background:var(--brand);border-color:var(--brand)}
+body[data-au-theme=dark] :is(#main,dialog,.app-header,.center-context) .ui-danger{color:#fda4af!important}
+body[data-au-theme=dark] :is(#main,dialog) :is(.data-table td,.data-table tbody tr,.ui-has-actions .ui-action-cell,.series-table td){background:#1b2638!important;color:#d2dceb;border-color:#34445b}
+body[data-au-theme=dark] :is(#main,dialog) :is(.data-table th,.ui-has-actions th.ui-action-cell,.series-table th){background:#233044!important;color:#b5c3d6!important;border-color:#42516a}
+body[data-au-theme=dark] :is(#main,dialog) .data-table td small{color:#a5b4c9}
+body[data-au-theme=dark] :is(#main,dialog) :is(.pagination,.ws-tabs,.ws-subtabs,.center-tabs,.editor-nav,.ws-modal-tabs,.center-spec-tabs,.cfg-tool-panels,.detail-toolbar,.ref-source-segments,.ops-mode-tabs){background:#182235!important;color:#b8c5d7;border-color:#42516a!important}
+body[data-au-theme=dark] :is(#main,dialog) :is(.badge,.tag,.capabilities span){background:#283a55;color:#cbd5e1;border-color:#486084}
+body[data-au-theme=dark] :is(#main,dialog) .badge.green{background:#173e36;color:#9ce0ca}
+body[data-au-theme=dark] :is(#main,dialog) .badge.amber{background:#4b371b;color:#f7d493}
+body[data-au-theme=dark] :is(#main,dialog) :is(.mu-widget,.sp-readiness,.cc-impact,.cl-metric-values>article,.ref-activity-metrics>article,.detail-live-heading,.ops-reference,.center-status-grid,.center-price-summary,.ws-summary,.ref-empty-media,.ref-empty-card-footer,.ws-media-grid article>div){background:#223047!important;border-color:#49617d!important;color:#c1ccde}
+body[data-au-theme=dark] #main :is(.cl-metric-values>article>b,.ref-core-metrics article>b){color:#e5eaf1!important}
+body[data-au-theme=dark] :is(#main,dialog) a:not(.button){color:#a5c7ff}
+body[data-au-theme=dark] .app-header :is(.breadcrumbs,.breadcrumbs b,.cc-account-button){color:#d1dcec}
+body[data-au-theme=dark] .cc-account-menu{background:#1b2638;border-color:#52637c}
+body[data-au-theme=dark] .cc-account-menu .button{color:#d1dcec}
+body[data-au-theme=dark] .au-choice-grid label{color:#d1dcec;border-color:#52637c}
+body[data-au-theme=dark] .au-choice-grid label:has(input:checked){background:#263553;border-color:#91a6eb}
+body[data-au-theme=dark] .au-login-card{background:#1b2638;border-color:#52637c}
+body[data-au-theme=dark] .au-login-card h1{color:#e5eaf1!important}
+body[data-au-theme=dark] .au-login-card input{background:#152034;color:#d1dcec;border-color:#60718b}
+/* Customer-facing email previews retain their original light canvas. */
+body[data-au-theme=dark] .wf-mail{background:#fff!important;color:#334155!important}
+body[data-au-theme=dark] .wf-mail :is(p,span,small,b,strong,h1,h2,h3){color:#334155!important}
+@media(max-width:1280px){.app-header .header-right{gap:6px}.au-tools{padding-left:6px;gap:2px}.app-header .header-user{padding-left:6px}.app-header [data-cc-nickname]{display:none}}
+@media(max-width:800px){.app-header{padding:0 12px;gap:8px}.app-header .header-user.cc-account{display:flex!important;padding-left:4px}.app-header .header-right{gap:3px}.app-header .header-right .button{padding:5px;width:28px;height:30px;min-height:30px}.app-header .au-tool{width:28px;height:30px;min-height:30px;padding:5px}.app-header .cc-account-button{padding:2px;font-size:0;gap:0}.app-header .cc-account-button .user-mark{width:28px;height:28px;font-size:12px}.au-tools{gap:0;padding-left:3px}.app-header .breadcrumbs{min-width:0;flex:1;overflow:hidden;white-space:nowrap}.app-header .breadcrumbs b{overflow:hidden;text-overflow:ellipsis}.app-header .breadcrumbs>span,.app-header .breadcrumbs>.icon{display:none}.au-preferences{width:100vw!important}.au-workspace-full .app-header{padding-left:12px}.au-login{padding:16px}.au-login-card{padding:24px}}
+
+body[data-au-theme=dark] :is(#main,dialog,.app-header,.center-context) .button:not(.primary){background:transparent!important;color:#cbd5e1!important}
+body[data-au-theme=dark] :is(#main,dialog) :is(.ws-tabs,.ws-subtabs,.center-tabs,.editor-nav,.ws-modal-tabs,.center-spec-tabs)>:is(button,a):is(.active,[aria-selected=true],[aria-pressed=true]){color:#b7cdff!important}
+body[data-au-theme=dark] .app-header .mobile-toggle{background:transparent;color:#cbd5e1;border-color:#60718b}
+body[data-au-theme=dark] #main .dp-page-dialog .cl-detail-grid .cl-side-column .mu-widget{background:#223047!important;border-color:#49617d!important}
+body[data-au-theme=dark] #main .dp-page-dialog .cl-detail-grid :is(.cl-main-column,.cl-side-column)>details.ops-group>summary{color:#cbd5e1!important}
+body[data-au-theme=dark] :is(#main,dialog) :is(label,summary):not(.button){color:#cbd5e1!important}
+body[data-au-theme=dark] #main .cl-metric-values>article>span{color:#b5c3d6!important}
+body[data-au-theme=dark] :is(#main,dialog) :is(.ui-column-panel,.ui-media-frame){background:#223047!important;color:#cbd5e1;border-color:#49617d!important}
+body[data-au-theme=dark] #main .dp-page-dialog .icon-button{background:transparent;color:#cbd5e1;border-color:#60718b}
+body[data-au-theme=dark] :is(#main,dialog,.center-context) :is(.ops-section,.detail-section,.center-section,.rest-block,.series-section-body,.wf-summary){background:#1b2638!important;border-color:#42516a!important;color:#cbd5e1}
+body[data-au-theme=dark] :is(#main,dialog) .ui-video-slot{background:#223047;border-color:#60718b;color:#b5c3d6}
+body[data-au-theme=dark] :is(#main,dialog) .wf-mail :is(p,span,small,b,strong,h1,h2,h3,footer){color:#334155!important}
+body[data-au-theme=dark] #main :is(.ref-real-card,.ws-media-grid>article,.ws-conversations,.ws-directory-layout,.ws-metrics,.ws-health-strip){background:#1b2638!important;border-color:#42516a!important;color:#cbd5e1}
+body[data-au-theme=dark] #main .ws-metrics>article{background:#223047!important;border-color:#49617d!important}
+body[data-au-theme=dark] #main .ws-metrics>article>span{color:#b5c3d6!important}
+body[data-au-theme=dark] #main .ws-chat-messages :is(p,li.agent p){background:#263a56;color:#dce4f0}

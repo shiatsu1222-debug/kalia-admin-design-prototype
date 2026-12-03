@@ -1,0 +1,93 @@
+{
+  "version": "utilities1",
+  "date": "2026-12-03",
+  "baseline": "89bdf7cb185726ceed8da221df44606e62bca96c",
+  "scope": "补齐最终审查确认的五项辅助功能，沿用原有左侧菜单、字段及保存范围。",
+  "findings": [
+    {
+      "id": "F01",
+      "title": "退出登录与重新进入",
+      "status": "implemented",
+      "location": "顶栏账号菜单 → 退出登录",
+      "behavior": "退出前确认并提示未保存修改；退出后隐藏工作区且关闭所有详情模态层，重新进入回到当前路由；已保存演示数据保留。",
+      "boundary": "仅演示会话状态，当前标签页有效，不是真实认证或跨设备退出。"
+    },
+    {
+      "id": "F02",
+      "title": "刷新当前页面",
+      "status": "implemented",
+      "location": "顶栏刷新图标",
+      "behavior": "重新加载当前路由；保留已应用的列表搜索、筛选、报表日期范围和页码；有未保存内容时先确认，取消保留草稿，确认恢复上次保存值。"
+    },
+    {
+      "id": "F03",
+      "title": "工作区全屏",
+      "status": "implemented",
+      "location": "顶栏全屏图标",
+      "behavior": "临时隐藏侧栏、展开工作区并请求浏览器全屏；再次点击或浏览器退出全屏恢复导航，草稿保留；不支持原生全屏时使用工作区展开。"
+    },
+    {
+      "id": "F04",
+      "title": "主题设置",
+      "status": "implemented",
+      "location": "顶栏主题图标 → 右抽屉",
+      "behavior": "浅色、深色、跟随系统；蓝色、青绿、紫色、青灰工作区主色。预览与保存分离，取消提示并回滚；保存失败保留预览与重试入口，设置仅存当前浏览器。左侧菜单配色保持原样。"
+    },
+    {
+      "id": "F05",
+      "title": "打开前台",
+      "status": "implemented",
+      "location": "顶栏外链图标",
+      "behavior": "以 noopener 新标签页打开 https://kilk.app/en，不离开当前编辑页。",
+      "verification": "只读浏览确认站点 HTTP 200、标题 Kalia；测试使用隔离请求验证新标签页与无 opener。"
+    }
+  ],
+  "preserved": {
+    "originalEntries": 33,
+    "capturedStates": 245,
+    "fieldsAndParametersMatch": true,
+    "unexpectedRemovedFields": 0,
+    "sidebar": {
+      "unchangedSources": [
+        "navigation.js",
+        "sidebar.js",
+        "sidebar.css",
+        "styles.css"
+      ],
+      "pixelStates": [
+        "内容分区展开",
+        "经营概览",
+        "收起图标"
+      ],
+      "menuDepth": 2,
+      "primaryIcons": 8
+    },
+    "channelCard": "152x294",
+    "templateCard": "190x330",
+    "businessStorageKeys": "保持原有；新增工作区偏好 localStorage 和当前演示会话/刷新临时 sessionStorage 键。"
+  },
+  "validation": {
+    "checks": {
+      "utilities": 15,
+      "content": 16,
+      "completion": 49,
+      "flow": 15,
+      "direct": 11
+    },
+    "shellChecks": 20,
+    "runtimeErrors": 0,
+    "viewports": [
+      "1440x1000",
+      "1183x800",
+      "390x800",
+      "320x800"
+    ],
+    "browser": "Chrome / Playwright; Browser plugin unavailable",
+    "coverage": "245 个业务页面状态与条件分支；33 个原入口均检查新增顶栏；未保存刷新/退出、原生全屏退出、主题持久化/回滚/存储失败、前台新页、详情路由退出等。"
+  },
+  "notes": [
+    "没有连接生产服务或真实认证；所有保存仍为本地原型操作。",
+    "分享链接不包含当前浏览器的本地业务修改或主题设置。",
+    "原后台业务规则中未能由记录确认的条件保持原值，本轮不编造新规则。"
+  ]
+}
