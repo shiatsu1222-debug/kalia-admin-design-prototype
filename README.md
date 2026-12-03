@@ -1,6 +1,10 @@
 # Kalia 运营后台 · 交互原型
 
-当前版本 **direct1**：取消全站“更多”操作菜单，把原菜单中的按钮直接显示在所属卡片、列表行、素材、角色详情及批量工具栏中，包括移除、删除、访问凭据和账号重置。操作多时在原区域换行，保留原确认、权限、条件与保存流程；不改变媒体卡片尺寸。此规则取代旧版本把次要或危险操作收进“更多”的做法。详见 [DIRECT-OPERATIONS.json](DIRECT-OPERATIONS.json)。
+当前版本 **clarity1**：按清晰后台参考调整内容区，保留现有左侧边栏。列表的创建动作回到页头，筛选与数据保持一个工作区域；角色、模板、商品、规格、剧集与工具详情划分主要编辑区和辅助设置区，窄屏顺序排列；规格档位表优先使用整行宽度。短配置采用 560px 右抽屉，连接设置直接可见，减少内部重复套框。经营指标按获客、付款、活跃创作分组。原字段、上传、权限、确认与独立保存范围不变，编辑/移除继续直接显示。实施与验证见 [CONTENT-LAYOUT-HANDOFF.json](CONTENT-LAYOUT-HANDOFF.json)。
+
+[查看新版模板详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=clarity1#/workspace?module=templates&tab=face&detail=face-1) · [角色详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=clarity1#/characters?edit=celia&tab=base) · [剧集详情](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=clarity1#/series?edit=city&tab=base)。
+
+上一轮 **direct1**：取消全站“更多”操作菜单，把原菜单中的按钮直接显示在所属卡片、列表行、素材、角色详情及批量工具栏中，包括移除、删除、访问凭据和账号重置。操作多时在原区域换行，保留原确认、权限、条件与保存流程；不改变媒体卡片尺寸。此规则取代旧版本把次要或危险操作收进“更多”的做法。详见 [DIRECT-OPERATIONS.json](DIRECT-OPERATIONS.json)。
 
 [查看当前 direct1 原型](https://shiatsu1222-debug.github.io/kalia-admin-design-prototype/?v=direct1#/workspace?module=discovery)。
 

@@ -1,0 +1,108 @@
+/* Content area only. Sidebar and app header retain their established rules. */
+#main[data-content-layout]{--ui-line:#cbd4df;--ui-divider:#e4e8ee;--ui-control-line:#a4b0c0;--ink:#1e293b;--muted:#64748b;background:#f7f8fa;color:var(--ink)}
+#main[data-content-layout] .surface{border-color:var(--ui-line);border-radius:8px}
+#main[data-content-layout] :is(.ws-tabs,.ws-subtabs,.center-tabs){background:transparent;border-radius:0;box-shadow:none}
+#main[data-content-layout] .data-table tbody tr:nth-child(even){background:#fff}
+#main[data-content-layout] .data-table tbody tr:hover{background:#f8fafc}
+#main[data-content-layout] .data-table th{background:#f5f7f9;color:#596579;border-bottom-color:#dce3eb}
+#main[data-content-layout] .data-table td{color:#334155;border-bottom-color:#e8edf2}
+#main[data-content-layout] .ui-has-actions .ui-action-cell{border-left:0;box-shadow:none}
+#main[data-content-layout] .filters{border-bottom-color:var(--ui-divider);background:#fff}
+#main[data-content-layout] .filters>.ref-filter-actions{margin-left:auto}
+#main[data-content-layout] .ws-row-actions>.button:not(.primary){border-color:transparent;background:transparent;padding-left:6px;padding-right:6px}
+#main[data-content-layout] .ws-row-actions>.button:hover:not(:disabled){background:#edf2f7}
+#main[data-content-layout] .ref-row-actions .button{border-color:transparent;background:transparent}
+#main[data-content-layout] .ref-tools-directory :is(.cfg-tool-directory,.center-directory,.cfg-tool-tabs){gap:6px}
+#main[data-content-layout] .cfg-tool-panels{background:#fff;border-radius:8px 8px 0 0}
+/* One task tab row; the content beneath it has a primary and a supporting column. */
+#main .dp-page-dialog :is(.editor-nav,.ws-modal-tabs,.center-spec-tabs){border:0!important;border-bottom:1px solid #d5dde7!important;border-radius:0!important;padding:0!important;margin-bottom:20px!important;background:#f7f8fa!important}
+#main .dp-page-dialog :is(#role-section,#ws-row-form>.form-grid,.center-spec-content).cl-detail-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(290px,340px)!important;gap:20px!important;align-items:start;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+#main .dp-page-dialog .cl-detail-grid.cl-single-column{grid-template-columns:minmax(0,1fr)!important}
+.cl-detail-grid>.cl-full-section{grid-column:1/-1}
+.cl-main-column,.cl-side-column{display:flex;flex-direction:column;gap:20px;min-width:0}
+.cl-side-column:empty{display:none}
+#main .dp-page-dialog .cl-detail-grid :is(.cl-main-column,.cl-side-column)>:is(.ops-section,.detail-section,.center-section,.ops-group,.rest-block){margin:0!important;padding:20px!important;border:1px solid var(--ui-line)!important;border-radius:8px!important;background:#fff!important}
+#main .dp-page-dialog .cl-detail-grid>.cl-full-section:not(.ws-error){padding:20px!important;margin:0!important;border:1px solid var(--ui-line)!important;border-radius:8px!important;background:#fff!important}
+#main .dp-page-dialog .cl-detail-grid :is(.cl-main-column,.cl-side-column)>:is(.ops-section,.detail-section,.center-section)>:is(h3,.detail-section-head){margin:0 0 18px!important}
+#main .dp-page-dialog .cl-detail-grid :is(.cl-main-column,.cl-side-column)>details.ops-group>summary{font-size:14px!important;font-weight:600!important;color:#334155!important}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .form-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column :is(input[type=number],select){width:100%;max-width:100%}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .field.full{grid-column:1}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .switch-line{padding:14px 0;border:0;border-top:1px solid #edf0f4;border-radius:0;background:transparent;gap:12px}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .switch-line strong{font-size:14px;color:#475569;font-weight:400}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .mu-widget{padding:12px!important;background:#f8fafc!important;min-height:0!important;border:1px solid #cbd5e1!important}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .mu-line{align-items:flex-start;gap:10px}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .mu-thumb{width:54px!important;height:68px!important}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .mu-actions{gap:6px;flex:1;min-width:0}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .mu-actions .button{height:30px;min-height:30px;font-size:12px;padding:4px 7px}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column :is(.cfg-effective,.center-status-grid,.center-price-summary,.cc-auto-name,#wf-product-summary,.sp-readiness){border:1px solid var(--ui-line)!important;border-radius:8px!important;background:#fff!important;padding:16px!important;margin:0!important;box-shadow:none;line-height:1.7}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .center-status-grid{display:flex;align-items:flex-start;flex-direction:column;gap:6px}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column #wf-product-summary{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .cc-auto-name summary{font-size:14px;cursor:pointer;color:#475569}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .cc-auto-name{overflow-wrap:anywhere}
+#main .dp-page-dialog .cl-detail-grid .cl-side-column .sp-readiness{border-left:3px solid #8c9fb8!important}
+/* A single panel for media. Existing upload and remove controls stay beside their media. */
+#main .dp-media-grid{gap:24px;border-color:var(--ui-line)}
+#main .dp-media-card .mu-thumb{background:#eef1f5;border-color:#b7c3d1}
+#main .dp-media-card .dp-media-actions{gap:6px}
+#main .dp-page-dialog .cl-detail-grid .ops-group .ops-group{padding:14px 0!important;border:0!important;border-top:1px solid var(--ui-divider)!important;background:transparent!important}
+#main .dp-page-dialog .cl-detail-grid .cl-main-column .ops-section:has(.simp-tiers){grid-column:1/-1}
+/* Tool settings: the original form still owns both columns and its save button. */
+#main .ws-settings:has(#ws-config-form.cl-detail-grid){border:0;background:transparent}
+#main .ws-settings>#ws-config-form.cl-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:20px;padding:0!important;margin-top:20px}
+#main .ws-settings>#ws-config-form.cl-detail-grid :is(.cl-main-column,.cl-side-column)>.ops-section{padding:20px!important;background:#fff;border:1px solid var(--ui-line);border-radius:8px;margin:0;max-width:none}
+#main .ws-settings>#ws-config-form.cl-detail-grid .cl-side-column .form-grid{grid-template-columns:1fr}
+#main .ws-settings:has(#ws-config-form.cl-detail-grid)>.ui-config-foot{margin-top:20px;border:1px solid var(--ui-line);border-radius:8px}
+#main .cl-config-form:not(.cl-detail-grid):not(.dx-mail-split #ws-config-form){max-width:1120px}
+#main .ws-settings .ops-group{background:#fff;border-color:var(--ui-line)}
+#main .ws-settings .ops-group .ops-group{border:0;border-top:1px solid var(--ui-divider);border-radius:0;padding:16px 0;background:transparent}
+/* Series uses the same content hierarchy while retaining its separate draft/publish controls. */
+#main .series-detail .series-tabs{padding:0;border:0;border-bottom:1px solid #d5dde7;border-radius:0;background:#f7f8fa}
+#main .series-detail #ref-series-base{background:transparent;border:0;overflow:visible}
+#main .series-detail :is(.series-section-body,#series-section).cl-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:20px;padding:0;border:0;background:transparent}
+#main .series-detail .cl-detail-grid :is(.cl-series-primary,.cl-series-media,.cl-side-column>.ops-group){padding:20px;border:1px solid var(--ui-line);border-radius:8px;background:#fff;margin:0}
+#main .series-detail .cl-series-primary>h2,#main .series-detail .cl-series-media>h3{margin:0 0 18px}
+#main .series-detail .cl-series-primary>.series-character-picks{margin-top:20px;border:0;padding:0}
+#main .series-detail .cl-series-media>.series-cover-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#main .series-detail .cl-series-media .series-cover-choices>button{min-width:0}
+#main .series-detail .cl-series-media .form-grid{grid-template-columns:1fr}
+#main .series-detail .cl-series-media .mu-widget{border-color:#cbd5e1!important}
+#main .series-detail .cl-detail-grid .cl-side-column>.ref-series-section{margin:0}
+#main .series-detail .cl-detail-grid .cl-side-column .form-grid{grid-template-columns:1fr}
+/* Metrics retain all values and drill-down links, grouped by the decision they support. */
+#main .ref-core-metrics.cl-grouped-metrics{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;padding:0 20px 20px!important}
+#main .cl-metric-group{padding:0 16px;border-right:1px solid var(--ui-divider);min-width:0}
+#main .cl-metric-group:first-child{padding-left:0}#main .cl-metric-group:last-child{padding-right:0;border-right:0}
+#main .cl-metric-group>h3{font-size:13px;font-weight:500;color:#64748b;margin:0 0 10px}
+#main .cl-metric-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#main .cl-metric-values>article{height:104px!important;min-height:104px!important;padding:10px!important;border:0!important;background:#f8fafc!important;border-radius:6px!important}
+#main .cl-metric-values>article>b{font-size:24px!important;line-height:32px!important;color:#26354d!important}
+#main .cl-metric-values>article>span{font-size:12px!important;color:#596579!important}
+#main .ref-activity-metrics{padding:16px!important;gap:12px!important}
+#main .ref-activity-metrics>article{border:0!important;background:#f8fafc;min-height:112px!important;height:112px!important;padding:14px!important;border-radius:6px}
+/* Short drawers show one readable form, using dividers instead of nested cards. */
+#ws-dialog[data-right-drawer].cl-short-drawer{width:min(560px,100vw)!important}
+dialog[data-right-drawer].cl-short-drawer #ws-row-form>.form-grid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+dialog[data-right-drawer].cl-short-drawer #ws-row-form>.form-grid>:is(.ops-section,.detail-section,.ops-group){border:0!important;border-radius:0!important;border-bottom:1px solid #e4e8ee!important;padding:0 0 24px!important;margin:0!important;background:transparent!important}
+dialog[data-right-drawer].cl-short-drawer #ws-row-form>.form-grid>:last-child{border-bottom:0!important;padding-bottom:0!important}
+dialog[data-right-drawer].cl-short-drawer #ws-row-form>.form-grid .form-grid{grid-template-columns:1fr!important;gap:16px!important}
+dialog[data-right-drawer].cl-short-drawer #ws-row-form .field :is(input:not([type=checkbox]):not([type=file]),select,textarea){width:100%}
+dialog[data-right-drawer] :is(.modal-head,.modal-foot){border-color:#dce3eb!important}
+dialog[data-right-drawer] .ops-section :is(.ops-section,.detail-section,.rest-block){border:0!important;border-top:1px solid #e4e8ee!important;border-radius:0!important;padding:16px 0 0!important;background:transparent!important}
+@media(max-width:1280px){
+ #main .dp-page-dialog :is(#role-section,#ws-row-form>.form-grid,.center-spec-content).cl-detail-grid,#main .ws-settings>#ws-config-form.cl-detail-grid{grid-template-columns:minmax(0,1fr)!important}
+ #main .series-detail :is(.series-section-body,#series-section).cl-detail-grid{grid-template-columns:minmax(0,1fr)}
+ #main .cl-side-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#main .cl-side-column:empty{display:none}
+ #main .cl-side-column>:only-child{grid-column:1/-1}
+ #main .ref-core-metrics.cl-grouped-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:800px){
+ #main .dp-page-dialog :is(#role-section,#ws-row-form>.form-grid,.center-spec-content).cl-detail-grid,#main .ws-settings>#ws-config-form.cl-detail-grid{gap:16px!important}
+ #main .cl-main-column,#main .cl-side-column{display:flex;flex-direction:column;gap:16px}
+ #main .dp-page-dialog .cl-detail-grid :is(.cl-main-column,.cl-side-column)>:is(.ops-section,.detail-section,.center-section,.ops-group,.rest-block),#main .dp-page-dialog .cl-detail-grid>.cl-full-section:not(.ws-error){padding:16px!important}
+ #main .series-detail .cl-detail-grid :is(.cl-series-primary,.cl-series-media,.cl-side-column>.ops-group){padding:16px}
+ #main .dp-page-dialog :is(.editor-nav,.ws-modal-tabs,.center-spec-tabs){padding:0!important}
+ #main .ref-core-metrics.cl-grouped-metrics{grid-template-columns:1fr!important;padding:0 16px 16px!important}
+ #main .cl-metric-group{padding:16px 0!important;border-right:0;border-bottom:1px solid var(--ui-divider)}#main .cl-metric-group:last-child{border-bottom:0}
+ #ws-dialog[data-right-drawer].cl-short-drawer{width:100vw!important}
+}

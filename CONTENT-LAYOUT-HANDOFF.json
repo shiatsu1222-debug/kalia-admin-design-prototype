@@ -1,0 +1,216 @@
+{
+  "version": "clarity1",
+  "date": "2026-12-03",
+  "baseline": "45ddf7ff7b4891de0cb84398b63a448d320b8e4a",
+  "scope": "只改内容区及详情/右抽屉；现有左侧边栏保持原样。",
+  "references": [
+    {
+      "name": "Shadcn Admin",
+      "url": "https://shadcn-admin.netlify.app/tasks",
+      "adopt": "页头、筛选、数据、分页的稳定位置；减少重复边框。",
+      "adapt": "不采用省略号操作菜单，所有原操作继续直接显示。"
+    },
+    {
+      "name": "Medusa",
+      "url": "https://docs.medusajs.com/user-guide/products/edit",
+      "adopt": "对象资料与发布/状态分区，主要内容与辅助设置分列。",
+      "adapt": "保留高频字段直接编辑，避免额外增加逐区编辑点击；独立保存范围不合并。"
+    },
+    {
+      "name": "Directus",
+      "url": "https://directus.com/docs/guides/content/editor",
+      "adopt": "主内容与辅助记录不争夺同一编辑区域。",
+      "adapt": "不增加永久导航；沿用备注与记录入口和现有标签。"
+    },
+    {
+      "name": "Tabler",
+      "url": "https://preview.tabler.io/settings.html",
+      "adopt": "普通配置按标题与分隔线组织，素材动作就近排列。",
+      "adapt": "不采用其页面内侧菜单，左侧保留原两级结构。"
+    }
+  ],
+  "changes": [
+    {
+      "surface": "列表",
+      "detail": "创建动作从筛选行移到页头；行操作直接显示，降低边框强度，保留筛选与分页。"
+    },
+    {
+      "surface": "角色资料/聊天",
+      "detail": "公开资料/人设/开场白在主要区域；展示素材、状态、诊断和背景配置在辅助区域。"
+    },
+    {
+      "surface": "模板基础/生成",
+      "detail": "模板资料与展示发布分开；双人模板档位整行优先；生成与输出分区。"
+    },
+    {
+      "surface": "商品",
+      "detail": "实际价格权益与附加权益位于主要区域；展示发布、权益核对摘要和六语种名称置于辅助区域。"
+    },
+    {
+      "surface": "模型规格",
+      "detail": "规格输出和参数为主要区域；状态、成本、兼容 JSON 辅助显示。生成与计费仍分别保存。"
+    },
+    {
+      "surface": "剧集",
+      "detail": "资料、标签、关联角色与封面/预告分列；销售规则与发布设置分列；草稿、发布、分集独立处理仍保留。"
+    },
+    {
+      "surface": "工具基本设置",
+      "detail": "工具资料与示例/启用状态分列，使用原配置表单与保存按钮。"
+    },
+    {
+      "surface": "短配置抽屉",
+      "detail": "少量字段的记录编辑宽560px，单列阅读、分隔线分组；服务商连接字段直接展示。复杂表格/权限抽屉仍保留更大宽度。"
+    },
+    {
+      "surface": "经营指标",
+      "detail": "保留11项指标与详情入口，分为获客、付款、活跃创作三组。"
+    },
+    {
+      "surface": "窄屏",
+      "detail": "详情主次区域在1280px及以下改为纵向；手机单列；保留独立表格横向滚动、固定保存栏。"
+    }
+  ],
+  "preserved": {
+    "sidebar": {
+      "sourceFiles": [
+        "navigation.js",
+        "sidebar.js",
+        "sidebar.css",
+        "styles.css",
+        "app.js"
+      ],
+      "matchingPixelStates": [
+        "业务展开",
+        "经营概览",
+        "收起图标"
+      ],
+      "menuDepth": 2,
+      "compactPrimaryIcons": 8
+    },
+    "cardSizes": {
+      "channel": "152x294",
+      "template": "190x330"
+    },
+    "fieldsAndBranches": {
+      "originalEntries": 33,
+      "states": 245,
+      "fieldDefinitionsMatch": true,
+      "parameterDefinitionsMatch": true,
+      "unexpectedRemovedFields": [],
+      "intentionallyRelocated": [
+        {
+          "state": "S185",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S186",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S187",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S188",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S189",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S190",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S191",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S192",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S193",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S194",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S195",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S196",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S197",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S198",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S199",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        },
+        {
+          "state": "S200",
+          "key": "operationNote|textarea|details",
+          "to": "角色详情统一的备注与记录抽屉"
+        }
+      ],
+      "intentionallyConsolidated": [
+        "权限可访问/查看合为一个入口，原权限编号与记录保留",
+        "商品三类赠送内容共用原选择器，去掉重复快捷下拉",
+        "角色备注与记录移至统一抽屉",
+        "素材下拉由原素材库选择器替代，原引用字段保留"
+      ]
+    },
+    "actions": "编辑、移除、删除、凭据、批量操作直接显示；已有禁用和确认保留。",
+    "storage": "所有原存储键与业务保存处理函数保持；只重组原控件。"
+  },
+  "validation": {
+    "originalEntries": 33,
+    "states": 245,
+    "viewports": [
+      "1440x1000",
+      "1183x747",
+      "390x800"
+    ],
+    "checks": {
+      "clarity": 14,
+      "direct": 11,
+      "content": 16,
+      "completion": 49,
+      "flow": 15
+    },
+    "shellChecks": 20,
+    "browser": "Browser plugin not available; Chrome / Playwright",
+    "loop": "从左右两区编辑同一商品/工具/角色，包含真实本地PNG读取；保存并重开核对；短抽屉必填错误与保存；剧集保存草稿；全部页面无文档横向溢出。"
+  },
+  "limits": [
+    "静态交互原型，数据只在当前浏览器保存，未验证生产服务规则。",
+    "长表单在窄屏纵向滚动；宽参数/档位表使用局部横向滚动。"
+  ]
+}

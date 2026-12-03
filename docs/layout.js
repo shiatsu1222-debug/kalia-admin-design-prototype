@@ -70,7 +70,7 @@ window.KaliaLayout=(()=>{
       if(grid&&pricing&&pricing.parentElement===grid){grid.classList.add('ui-template-generation');pricing.classList.add('ui-tier-pricing');if(grid.firstElementChild!==pricing)grid.prepend(pricing);}
     }
     for(const block of document.querySelectorAll('.simp-tiers')){const section=block.closest('.ops-section,.ws-settings-section'),heading=section&&$(':scope>h3',section),legend=$(':scope>legend',block);if(heading&&legend&&(heading.textContent===legend.textContent||section.classList.contains('ui-tier-pricing')))legend.classList.add('sr-only');}
-    const metrics=$('.ref-core-metrics',main);if(metrics){const groups=['投放与获客','投放与获客','投放与获客','订单与付款','订单与付款','订单与付款','订单与付款','活跃与创作','活跃与创作','活跃与创作','活跃与创作'];[...metrics.children].forEach((node,index)=>{node.dataset.metricGroup=groups[index]||'经营指标';node.classList.toggle('ui-key-metric',[0,1,4,7].includes(index));});}
+    const metrics=$('.ref-core-metrics',main);if(metrics){const groups=['投放与获客','投放与获客','投放与获客','订单与付款','订单与付款','订单与付款','订单与付款','活跃与创作','活跃与创作','活跃与创作','活跃与创作'];[...metrics.querySelectorAll('article')].forEach((node,index)=>{node.dataset.metricGroup=groups[index]||'经营指标';node.classList.toggle('ui-key-metric',[0,1,4,7].includes(index));});}
   }
   function refresh(){if(refreshing||!api||!app)return;refreshing=true;try{
     const main=$('#main');if(!main)return;main.dataset.uiSource=app.source();

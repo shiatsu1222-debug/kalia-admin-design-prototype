@@ -21,7 +21,7 @@ window.KaliaOperations=(()=>{
   };
   function rowFields(fields,draw,s){let groups=specs[s.id];
     if(s.id==='payments'&&s.modal?.name==='Mock')groups=[['通道与接单',['name','status']],['适用账号',['mockAudience','mockWhitelist']],['奖励与统计',['mockRepeatBonus','mockAdConversion','mockBusinessStats']],['变更说明',['reason']]];
-    if(s.id==='providers')groups=s.tab==='providers'?[['服务商',['name','type','status']],['连接设置',['endpoint','timeout','reason'],true],['访问凭据',['apiKey'],true]]:s.tab==='models'?[['模型',['name','provider','capability','status']],['上游标识',['modelId'],true],['输入约束与字段映射',['inputConstraints'],true]]:[['规格',['name','model','status']],['输出设置',['duration','resolution','ratio','generationParameters']],['运行与交付',['requestTimeout','pollInterval','taskTimeout','responseSizeLimit','textReturnMode','delivery'],true],['兼容参数 JSON',['parameters'],true]];
+    if(s.id==='providers')groups=s.tab==='providers'?[['服务商资料',['name','type','status']],['连接设置',['endpoint','timeout']],['变更说明',['reason']],['访问凭据',['apiKey'],true]]:s.tab==='models'?[['模型',['name','provider','capability','status']],['上游标识',['modelId'],true],['输入约束与字段映射',['inputConstraints'],true]]:[['规格',['name','model','status']],['输出设置',['duration','resolution','ratio','generationParameters']],['运行与交付',['requestTimeout','pollInterval','taskTimeout','responseSizeLimit','textReturnMode','delivery'],true],['兼容参数 JSON',['parameters'],true]];
     if(s.id==='templates'){
       const current=['基础资料','生成与价格','素材与预览'][s.modalTab];fields=fields.map(f=>['faceMode','ratio'].includes(f.key)&&!KaliaFieldCompletion.previewOnly(s.modal)?{...f,group:'生成与价格'}:f);const subset=fields.filter(f=>f.group===current);
       groups=s.modalTab===0?[['模板资料',['name','type','usage','category','character','description']],['展示与发布',['sort','status','displayDuration','usageCount','showHot','showNew','hidden']]]:s.modalTab===1?[['生成配置',['model','method','faceMode','spec','motion']],['输出设置',['ratio']],['模板售价与使用条件',['overridePrice','price','memberOnly','chatFaceTarget','templateTiers']]]:[['媒体与布局',['ratio','previewLayout']]];
@@ -37,6 +37,7 @@ window.KaliaOperations=(()=>{
     return parts.join('');
   }
   function configSection(section,fields,draw,s){
+    if(s.id==='tool-settings'&&section.title==='基本信息'&&fields.some(f=>f.key==='name')){const side=['enabled','example'];return group('工具资料',fields.filter(f=>!side.includes(f.key)).map(draw).join(''))+group('示例与状态',fields.filter(f=>side.includes(f.key)).map(draw).join(''));}
     if(s.id==='tool-settings'&&s.tab==='home'){
       fields=fields.filter(f=>f.key!=='landing'); // The legacy value is retained and shown in the unified entry table.
     }
